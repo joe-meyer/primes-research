@@ -60,3 +60,13 @@
          arXiv paper (2412.14792) extends argument equidistribution to general imaginary quadratic fields but not number variance. No numerical or
          theoretical statement for other discriminants found. So the 24-field measurement (dependence on ln(|D| w^2), not on h, after null subtraction)
          appears new, though the analytic-conductor heuristic behind it is standard.
+- 02:00  QUATERNION PRIMES on S^3 (quat.rs, quat_bins.py). Validation: Monte Carlo vs exact pair sum within 1 sigma (l = 4..12); at X = 30000 the
+         z = 1000 model IS the primes (every n < 3e4 with no factor <= 1000 is prime) and the ratio comes out 0.99+-0.02, 1.04+-0.03, 1.01+-0.02
+         (pipeline unbiased). X = 60000 vs matched sieve models (z = 39 -> u = 3; z = 10 -> u = 4.6), averaging S(l)/S_Poisson(l) over
+         windows of degrees with populated symmetric harmonic space (S_Poisson >= 1.5; the per-l ratio is heavy-tailed because each l has only
+         a few symmetric modes):
+            primes / z39:  [12,24) 0.46+-0.18, [24,40) 0.57+-0.31, [40,64) 0.87+-0.21, [64,97) 0.63+-0.06  -> combined 0.63+-0.05
+            primes / z10:  0.27, 0.61, 0.50, 0.58 (same direction)
+         So prime-norm quaternion shells are ~0.6 as variable as random shells of matched sieve level (about 7 sigma below 1), the GL(2) analogue of the
+         Gaussian-angle result. The l dependence (conductor heuristic: (2 ln l + c)/ln X) is not resolved. Prior art: no numerics found for
+         Hurwitz/Lipschitz primes on S^3 (Knill's plots; BRS variance conjecture for S^2 lattice points). Running X = 100000, lmax 128, z = 10, 46.
