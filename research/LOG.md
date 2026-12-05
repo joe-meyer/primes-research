@@ -55,3 +55,8 @@
          Primes are more rigid than the matched sieve model by an amount that shrinks with K; the dependence on the field is through the
          conductor combination ln(|D| w^2) (the ln w coefficient is 2.2-2.6 x the ln|D| one at every K) and NOT through the class number
          (ln h coefficient consistent with 0 once the null is subtracted). The earlier "c = 6.27 - 0.40 ln h" is a null-shared effect.
+- 01:45  Prior-art recheck for the multi-field conductor dependence: the variance conjecture (Rudnick-Waxman 2017; Chen et al. 2019 refined with the
+         Ratios Conjecture; Huang-Liu-Rudnick almost-all-sectors) is stated for Gaussian primes (D = -4) only, plus a function-field analogue; a 2024
+         arXiv paper (2412.14792) extends argument equidistribution to general imaginary quadratic fields but not number variance. No numerical or
+         theoretical statement for other discriminants found. So the 24-field measurement (dependence on ln(|D| w^2), not on h, after null subtraction)
+         appears new, though the analytic-conductor heuristic behind it is standard.
