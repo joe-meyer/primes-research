@@ -75,3 +75,8 @@
          of hyperbolic angles. No number-variance measurement found. realquad.rs validated EXACT (prime-ideal count == 2 x split primes) for 20 fields.
          Running 20 class-number-1 fields at X=1e10 on the desktop (6 threads, ~4.5 min/field, run_rq_desktop.sh, out/rq/); analysis: rq_analyze.py
          (null-subtracted dy vs ln Q_real, Q_real = D_K (pi/2R)^2). Laptop: cn4 finishing class-group fields; quaternion X=1e5 ~03:05.
+- 02:50  Laptop cn4 finished: D=-187,-232,-267,-403,-427 added; final 36-field null-subtracted fit (delta_fit.py): K=30 ln|D| 1.00+-0.11, ln w 2.42+-0.44,
+         ln h -0.40+-0.22; K=300 0.59/1.45/-0.11; K=3000 0.16/0.44/+0.15. Same conclusions (conductor |D|w^2, no class number). REPORT 3.3 updated.
+         Quaternion X=1e5 done: primes/z46 = 0.34, 0.50, 0.66, 1.04 for l windows 12-24..64-97 (rises toward 1 with l); ln-l slope 5.4+-1.7 (X=1e5),
+         0.9+-1.3 (X=6e4) vs conductor-heuristic 2: direction right, slope unresolved. REPORT 3.4 updated.
+         Real quadratic: 8 of 20 fields done (d=2..14 at 1e10); first four give slope 1.96-2.07 for primes vs 1.1-1.5 for the null.

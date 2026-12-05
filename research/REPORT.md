@@ -111,8 +111,10 @@ null is subtracted. The size of the effect decays with K (it vanishes for arcs s
 viewed as unit vectors on S³, I measured the structure factor S(ℓ) = E_c|Σ U_ℓ(⟨x_i, c⟩)|²/N (Monte Carlo over random centers, summed over the
 384 symmetries; validated against the exact pair sum to 1σ). At X = 60,000 against sieve models matched at z = 10 and z = 39, averaging over
 windows of degrees ℓ = 12…96: primes ÷ model = 0.46 ± 0.18, 0.57 ± 0.31, 0.87 ± 0.21, 0.63 ± 0.06 (combined ≈ 0.63 ± 0.05), so quaternion-prime
-directions are about 40% more regular than random shells of the same sieve level. The ℓ-dependence is not resolved at this size (a larger run, X = 10⁵,
-was in progress). A check at X = 30,000, where the z = 1000 model coincides with the primes, gives 0.99–1.04, so the pipeline is unbiased.
+directions are about 40% more regular than random shells of the same sieve level. At X = 100,000 (ℓ ≤ 128, models z = 10 and z = 46, 60 centers) the ratio against z = 46 rises with the degree: 0.34 ± 0.21 (ℓ 12–24), 0.50 ± 0.11 (24–40),
+0.66 ± 0.11 (40–64), 1.04 ± 0.14 (64–97), i.e. the extra regularity is concentrated at low and medium degrees and is gone by ℓ ≈ 80, the direction the conductor
+heuristic predicts (rigidity ∝ (2 ln ℓ + c)/ln X). A fit of ln X · ratio against ln ℓ gives slope 5.4 ± 1.7 at X = 10⁵ and 0.9 ± 1.3 at X = 6·10⁴ (prediction 2):
+the sign is right, the slope is not resolved. Treat the quaternion result as suggestive, not a law. A check at X = 30,000, where the z = 1000 model coincides with the primes, gives 0.99–1.04, so the pipeline is unbiased.
 
 **3.5 Prior art and novelty.** The variance conjecture (Rudnick–Waxman 2017; refined with the Ratios Conjecture by Chen et al. 2019) is stated for
 Gaussian primes only, with a function-field analogue; I found no numerical or theoretical statement for other discriminants, for the
