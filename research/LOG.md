@@ -37,3 +37,13 @@
 - 01:05  Quaternion (Hurwitz/Lipschitz) primes on S^3: tool validated (Monte Carlo vs exact pair sum within 1 sigma, l=4..12); production
          run X=30000 on the laptop (primes, Granville z=100,1000, Poisson).
 - 00:37  Gap information (gap_info2) at 1e13 done; see REPORT section 2 (update with the 1e13 numbers).
+- 01:25  CORRECTION to the 01:05 entry. Control (h_control.py): the sieve models (same lattices, same reduced counts, no Hecke arithmetic)
+         show the same ln h dependence as the primes: at K=1000, coefficient on ln h = 0.37+-0.09 (primes) vs 0.49+-0.12 (z=4642),
+         0.38+-0.16 (z=1000), 0.35+-0.19 (z=100); at K=100: 0.33+-0.14 (primes) vs 0.87+-0.14 (z=4642). So c = 6.27 - 0.40 ln h is an
+         empirical regularity that is NOT specific to the primes' arithmetic (a finite-density effect of selecting 1/h of the lattice points).
+         It does not support a Hecke/class-group interpretation. What survives as arithmetic-specific: the dependence on |D| and w, since the
+         primes' coefficients at K=1000 (ln|D| 1.05+-0.07, ln w 2.05+-0.23) are 2-5x the models' (0.19-0.58, 0.53-1.10).
+         Lesson: every "law" needs the null model run through the same regression. The complex-only prediction was falsified; the ln h fit is
+         shared with the null.
+- 01:25  Quaternion X=30000 (first run): S_primes/S_granville(z=1000) = 1.00+-0.04 for l=12..64, but at X=30000 numbers with no factor <= 1000
+         ARE primes, so that model is the primes (trivial). z=100 too deep. Re-running at X=60000 with z=10 (u=4.6) and z=39 (u=3.0).

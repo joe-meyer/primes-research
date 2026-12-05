@@ -327,8 +327,11 @@ fn main() {
             sm.iter().take(6).map(|(l, m, e)| format!("{l}:{m:.3}±{e:.3}")).collect::<Vec<_>>().join(" "));
         set_summaries.push((name.clone(), sm, n_full, pts.len()));
     }
-    // Poisson null: uniform on S^3 folded into the domain, same number of points, generic weights 1
+    // Poisson null: uniform on S^3 folded into the domain, generic weights 1. S_pois = E|f|^2 / N_full does not depend on the
+    // number of points, so --null-m can be smaller than the prime set (it only controls the Monte Carlo noise).
     {
+        let null_m: usize = get("--null-m", "0").parse().unwrap();
+        let n_poisson_target = if null_m > 0 { null_m } else { n_poisson_target };
         let mut prng = Rng(seed ^ 0xABCDEF);
         let mut pts = Vec::with_capacity(n_poisson_target);
         let ws = vec![1.0; n_poisson_target];
