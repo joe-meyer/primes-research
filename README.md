@@ -317,6 +317,44 @@ for the GPU (megamath + gapsieve) streaming pipeline.
 - The floor argument covers independent-selection models over a fixed candidate
   set. It says nothing about models with correlated selection.
 
+## GPU pipeline (`gpu-angles/`, Rust + WGSL on megamath)
+
+**Dependencies.** The crate depends on megamath (bigmont-wgpu main, 11357e8,
+PR #53) by path, through a worktree at `N:\Programming\bigmont-wgpu-main`, and
+on the same pinned wgpu revision. `Cargo.lock` is seeded from bigmont-wgpu. The
+device is opened with SHADER_INT64 + SHADER_F64 and wrapped in megamath's `Gpu`
+(health checks, waits, read-back).
+
+**How a run works.**
+
+- Norms are processed in bands of 2³⁰ odd numbers.
+- The CPU sieves each band: a prime bitmap, plus z-rough bitmaps for the
+  Granville models.
+- One WGSL kernel walks every lattice row crossing the band, using exact i64
+  norms. It handles the unit sector for w = 4, 6 and the half plane for w = 2.
+- **Pass 0** counts primes and candidates per ring.
+- **Pass 1** bins each angle φ = wθ into 2²⁴ bins per (ring, set), with a
+  hand-written f64 atan (error 4.4×10⁻¹⁶ rad).
+- The models accept candidates with the band's measured probability, using a
+  deterministic hash as the random source.
+- `arcvar` turns the histograms into arc variances, using every bin position
+  and arcs of whole bins (so arc lengths are exact).
+
+**Validation.** `angles --cpu-check` re-enumerates the lattice on the CPU with
+`f64::atan2` and compares every bin. At 10⁸ (Z[i]) and 10⁹ (D = −4, −3, −163),
+all 117,440,512 bins are identical. The totals equal the Python runs
+(50,846,982 / 50,845,426 / 50,851,094 at 10⁹).
+
+**Speed (RTX 4070 Laptop).** About 10–13 s per field at 10⁹, against 5–7 min
+for the numba code. GPU tests run on the laptop (`meyer@192.168.0.134`,
+`~/pp/`), not on the desktop.
+
+**Estimator note.** On one histogram, the all-positions, random-position and
+disjoint-arc variances agree within about 0.01. A 200k-random-position estimate
+scatters by about ±0.01 at small arcs, more than √(2/K) suggests, because the
+lattice holes give heavy-tailed counts. The earlier Python small-arc values
+carry that noise. The GPU `arcvar` estimate uses every position.
+
 ## Caveats
 
 - The per-cell z-scores use Poisson variance. Overlapping consecutive pairs
@@ -409,9 +447,11 @@ Rubino's package: https://zenodo.org/records/20558075, file
 - [x] Third system Q(√−2), then all nine class-number-1 imaginary quadratic
   fields. The conductor ordering is real at large arcs but not yet separable
   from geometry.
-- [ ] GPU streaming pipeline (megamath + gapsieve sieve, banded norms,
-  per-ring angle histograms) for X = 10¹¹–10¹². Decide where it lives and
-  which megamath branch it builds on.
+- [x] GPU streaming pipeline (`gpu-angles`, on megamath main), validated
+  bin-for-bin against the CPU.
+- [ ] Nine fields at X = 10¹¹ on the laptop's 4070 (z = 100, 1000, 4642),
+  running (`~/pp/run_1e11.sh`). Then the conductor analysis at 80× the data,
+  and possibly 10¹².
 - [ ] Function fields F_q[T] (calibration against a known theorem).
 - [x] Ring analysis with matched z = X^(1/3) at 10⁸, 10⁹ and 10¹⁰. The primes
   are up to 15.7σ below the floor at 10¹⁰.
