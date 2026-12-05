@@ -21,7 +21,13 @@ import numpy as np
 
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "out", "gpu")
 E = sys.argv[1] if len(sys.argv) > 1 else "1e11"
-FIELDS = [(-4, 4), (-3, 6), (-7, 2), (-8, 2), (-11, 2), (-19, 2), (-43, 2), (-67, 2), (-163, 2)]
+FIELDS_CN1 = [(-4, 4), (-3, 6), (-7, 2), (-8, 2), (-11, 2), (-19, 2), (-43, 2), (-67, 2), (-163, 2)]
+FIELDS_CNH = [(-15, 2), (-20, 2), (-23, 2), (-24, 2), (-31, 2), (-35, 2), (-39, 2), (-40, 2), (-47, 2)]  # class number 2..5
+SET = sys.argv[2] if len(sys.argv) > 2 else "cn1"
+FIELDS = {"cn1": FIELDS_CN1, "cnh": FIELDS_CNH, "all": FIELDS_CN1 + FIELDS_CNH}[SET]
+SUF = "" if SET == "cn1" else f"_{SET}"
+if os.environ.get("KHI_ABS"):
+    SUF += f"_abs{os.environ['KHI_ABS']}"
 KLO = 30.0
 KHI_FRAC = 0.1  # fit K up to KHI_FRAC * sqrt(N_ring) * 3.3 (well below the bend at ~3.3 sqrt(N))
 
@@ -68,6 +74,8 @@ for d, w_units in FIELDS:
             y = vm * lnX
             err = np.sqrt(2.0 / K) * y
             khi = KHI_FRAC * 3.3 * math.sqrt(N)
+            if os.environ.get("KHI_ABS"):
+                khi = float(os.environ["KHI_ABS"])  # same absolute K window for every field and ring
             sel = (K >= KLO) & (K <= khi)
             if sel.sum() < 4:
                 continue
@@ -105,4 +113,4 @@ print("   D  " + "".join(f"{lx:9.2f}" for _, lx in hdr))
 for d in fields:
     vals = [next((r["kappa2"] for r in rows if r["D"] == d and r["set"] == "primes" and r["ring"] == ri), float("nan")) for ri, _ in hdr]
     print(f"{d:5d} " + "".join(f"{v:9.3f}" for v in vals))
-json.dump(rows, open(os.path.join(OUT, f"slope2_{E}.json"), "w"), indent=1)
+json.dump(rows, open(os.path.join(OUT, f"slope2_{E}{SUF}.json"), "w"), indent=1)

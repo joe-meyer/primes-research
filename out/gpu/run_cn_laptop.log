@@ -1,0 +1,16 @@
+=== D=-15 2026-12-04T23:48:12-05:00
+done: 2059003106 prime-ideal angles counted, 2059003106 binned (match); sieve 203.8s gpu 267.6s total 475.3s -> /home/meyer/pp/out/hist_D15_1e11.bin
+wrote /home/meyer/pp/out/hist_D15_1e11.arcvar.json (46 arc lengths)
+=== D=-23 2026-12-04T23:56:15-05:00
+done: 1372681050 prime-ideal angles counted, 1372681050 binned (match); sieve 203.8s gpu 186.0s total 393.7s -> /home/meyer/pp/out/hist_D23_1e11.bin
+wrote /home/meyer/pp/out/hist_D23_1e11.arcvar.json (46 arc lengths)
+=== D=-31 2026-12-05T00:02:57-05:00
+done: 1372672150 prime-ideal angles counted, 1372672150 binned (match); sieve 203.9s gpu 183.6s total 391.4s -> /home/meyer/pp/out/hist_D31_1e11.bin
+wrote /home/meyer/pp/out/hist_D31_1e11.arcvar.json (46 arc lengths)
+=== D=-39 2026-12-05T00:09:36-05:00
+done: 1029500262 prime-ideal angles counted, 1029500262 binned (match); sieve 203.6s gpu 148.1s total 355.6s -> /home/meyer/pp/out/hist_D39_1e11.bin
+wrote /home/meyer/pp/out/hist_D39_1e11.arcvar.json (46 arc lengths)
+=== D=-47 2026-12-05T00:15:40-05:00
+done: 823598622 prime-ideal angles counted, 823598622 binned (match); sieve 203.7s gpu 127.2s total 334.7s -> /home/meyer/pp/out/hist_D47_1e11.bin
+wrote /home/meyer/pp/out/hist_D47_1e11.arcvar.json (46 arc lengths)
+=== ALL DONE 2026-12-05T00:21:23-05:00
