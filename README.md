@@ -20,7 +20,7 @@ that sieve structure can be separated from anything else.
   cubic (rank 2) and quartic (rank 3) fields: primes are more regular than the sieve null, and the gap vanishes beyond about 3.3 sqrt(N) boxes.
   Across 13 cubic fields the gap depends on both the discriminant D and the regulator R (R matters at ~3 sigma), consistent with a D/R^2 law, but a
   one-parameter law fitted on the cyclic fields did **not** extrapolate (all out-of-sample fields were shallower; refuted as a quantitative law).
-  Closest prior art (Rudnick-Waxman, Kuperberg-Rodgers-Roditty-Gershon) has been identified but **not yet read**, so novelty is unconfirmed.
+  Closest prior art (Rudnick-Waxman, Chen et al., Kuperberg-Rodgers-Roditty-Gershon) has now been **read in part** (arXiv HTML versions; about the first third of each): the crossover scale at about sqrt(N) cells matches Rudnick-Waxman's conjecture, but a rank-2 slope prediction I made from it failed (measured 2.2-2.8 per ln K, not 4), and none of the parts read treat rank >= 2 unit tori or regulator dependence. Novelty remains unconfirmed.
   Exact-norm reruns for several fields were still running when this was published.
 - **Things that came out null** (each with a prediction written beforehand, see `research/LOG.md`): a torus neighbour-conditional test (a tiny repulsion
   that shrinks with size and is useless for search); a Walsh-Hadamard scan of 6.7e7 bitmasks of the binary representation (nothing beyond residues
