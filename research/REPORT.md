@@ -123,3 +123,54 @@ at 10¹¹ over 35 fields, with the null control and the correction above, appear
 **3.6 Caveats.** Errors on each field are ring-to-ring scatter from six rings, and the line fits scatter by about 0.14 in the constant between fields
 (real field-dependent terms or underestimated errors); the sieve-model comparison uses one model (Granville, z = X^(1/3)) and one realization;
 the quaternion windows rely on a Poisson reference that depends on the symmetric harmonic count; these are exploratory numbers, not theorems.
+
+## 4. Map of connections, with what was checked
+
+| Direction | Prior art (searched 2026-12-05) | What I did | Verdict |
+|---|---|---|---|
+| Other bases / digits | Mauduit–Rivat, Maynard, Bourgain; recreational classes | Exact information of base-b digits; 10 digit features with null | Closed: digits carry divisibility only (section 1) |
+| ML / learned patterns | Several papers, no sieve-model ceiling found | Information about the next gap vs sieve depth, real vs Granville model | Closed: no information beyond the sieve (section 2) |
+| Entropy / compressibility of gaps | Theory preprints, residue-gap dynamics | Measured bits about the next gap from wheel residues and survivor patterns, 10⁹–10¹³ | New numbers, null result |
+| Hecke / random-matrix rigidity of prime-ideal angles | Gaussian primes only (RW 2017, Chen et al. 2019) | 35 imaginary quadratic fields at 10¹¹, GPU pipeline, null-subtracted | Real, arithmetic-specific effect; depends on |D|w² (section 3) |
+| Quaternion (Hurwitz) primes on S³ | Plots only; variance conjecture for S² lattice points | Structure factor with sieve-model null, X up to 10⁵ | Rigidity present (≈ 0.63 of the null), ℓ-dependence unresolved |
+| Real quadratic fields (hyperbolic angles) | Theory sketched in Huang–Liu–Rudnick §4; no numerics found | Not run (needs a new kernel, 2–3 h) | Best next direction |
+| Arithmetic topology (primes as knots) | Conceptual; no computational work found | Not run | No route to sieving; low priority |
+| Visibility graphs of prime gaps | Done for d-primes; ordinary primes not found | Not run | Expected null (depends on the marginal and weak correlations the sieve explains) |
+| Function fields F_q[T] | Rudnick–Waxman prove their analogue | Not run | Calibration, not discovery |
+| Zeta zeros as a prime locator | Explicit formula, classical | Argued only | Needs ~x/H zeros to resolve a window of width H: no gain over sieving |
+
+## 5. What this means for finding primes and improving sieves
+
+**It does not give a shortcut, and the measurements say why.** Prime gaps and primality are predictable from a given amount of sieving (bits about the next gap grow
+slowly with the depth z: about 0.18 per doubling of z near z = 100 and under 0.1 beyond 10³), and *nothing else I tested adds information beyond
+that*: not other bases, not digit sums or binary digit counts, not the previous gaps, not the Gaussian/Hecke structure of the primes. The sieve
+models match the real primes to 0.001 bits at every depth.
+
+What would be useful:
+- The bits-versus-depth curve (`out/18_gap_info_vs_depth.png`) is a quantitative guide for gap hunters on how much pre-sieving to buy before deciding which
+  windows to test, and it can be computed from the Granville model without real primes (it agrees to 0.0005 bits).
+- Base choice affects only which small-prime tests are cheap to read from digits, along one curve (section 1). Base 34 has the highest cheap-test yield below
+  65; primorial bases do not.
+- The sieve itself is already at the practical limit (primesieve: wheel 210, segmented, bucket sieve); no practical sublinear sieve exists. Any
+  speed-up would be engineering (GPU, memory layout), not a pattern.
+
+**Where the primes really are different** is in the extra regularity inside number fields (section 3), which is about the distribution of primes
+over directions, not about locating primes. It is an arithmetic structure with a clean dependence on the field's conductor, but it does not predict
+where the next prime is.
+
+## 6. Summary of what is new and how confident I am
+
+| Result | Status |
+|---|---|
+| Base-b digits give exactly the divisibility information of b(b²−1); all bases on one curve | Follows from Dirichlet's theorem; the measurement is clean but not surprising |
+| Digit-sum / popcount features null once leakage removed | Consistent with Mauduit–Rivat; my first z-score (z = 15) was leakage, fixed |
+| Next-gap information vs sieve depth, real = model to 0.001 bits | New numbers; consistent with Hardy–Littlewood |
+| Gaussian-prime angles beat the independent-selection floor by up to 15.7σ | Matches the Rudnick–Waxman picture; floor argument is elementary |
+| Conductor dependence ln(|D|w²) of the null-subtracted rigidity, 35 fields | Appears new (numerics); heuristic standard |
+| Class-number dependence of the raw constant | Real but NOT arithmetic: shared by the null (a trap I fell into and caught) |
+| Quaternion primes on S³ about 0.63 of the null | Preliminary; appears new (numerics); ℓ-dependence unresolved |
+
+Nothing here is a theorem, nothing is peer reviewed, and the gap between "a measurement I could defend to a specialist" and "a result" is still
+wide. The most valuable next step, if you want to push, is the real quadratic field (hyperbolic angle) experiment, then showing the 35-field
+result to someone who works on Hecke angles (Rudnick or Waxman), who will know instantly whether the conductor dependence is already
+understood.
