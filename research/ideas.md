@@ -225,7 +225,7 @@ The one genuine "search tool" question (L11) is untouched by anything we have, a
 | Job | Purpose (idea, claim) | Needs | Status |
 |---|---|---|---|
 | Q1 | S_R z-scan on a second field: field 148, X = 1e9, z = 100 and 5000, `--raw-last` (I12b follow-up, C18; field 7 only so far) | cubictorus3 on host2, ~6 min per run at 28 threads, params_gen_148.json | **Queued 2026-12-05** behind 733 (queue2_h2.sh) |
-| Q2 | Second real cyclic quartic (conductor 17, I11b) to see whether the quartic offset delta ~ +1.2 (C15, I11) is a rank effect or a property of Q(zeta_16)^+ | quartictorus --params out/params_q_17.json (integral-basis support added; Q(zeta_15)^+, Q(zeta_20)^+ rejected for narrow class number 2); X = 1e10, M = 128 (--m-log2 7), ~2-4 h on host2 | **Development done 2026-12-05** (check EXACT MATCH at 1e6/1e7); run queued behind 733/Q1 |
+| Q2 | Second real cyclic quartic (conductor 17, I11b) to see whether the quartic offset delta ~ +1.2 (C15, I11) is a rank effect or a property of Q(zeta_16)^+ | quartictorus --params out/params_q_17.json (integral-basis support added; Q(zeta_15)^+, Q(zeta_20)^+ rejected for narrow class number 2); X = 1e10, M = 128 (--m-log2 7), ~2-4 h on host2 | **Development done 2026-12-05** (check EXACT MATCH at 1e6/1e7, also on host2); run **queued 2026-12-05** on host2 CT120 (queue3_h2.sh, waits for 733 and Q1; output /root/qt17/hist_QT17_1e10.*) |
 | Q3 | X = 1e11 on one cubic field (e.g. 404) to see whether the offset delta and the cusp rounding (C17) shrink with X | cubictorus3, ~10 h at 28 threads, ~0.5 GB histograms | Not queued (needs a decision; low priority) |
 | Q4 | Exact-norm reruns 733 (host2), 568, 756 (host1) | already running | In progress (E7) |
 
