@@ -245,3 +245,8 @@ Exact rerun of 404 (R = 3.76, X = 1e10, M = 2048) finished: 455,047,688 prime-no
 Consequence (inference, not verified for those fields): fields with regulator at or below about 4.1 and run on the same float code (473 R = 2.84, 469 R = 3.85, 785 R = 4.10, 316, 321, 148) probably need no exact rerun. Still unknown: 564 (R = 5.40, same size as 621) and 756 (float run still in progress on host1, > 5.5 h). The out/ctg copy of 621 is bit-identical to the exact ctgx copy, so it tells nothing about float vs exact there.
 The prime-side conductor law (C13) never depended on this: prime histograms are exact in both runs.
 Watcher still running for 733 (host2), 568 and 756 (host1).
+
+## 2026-12-05 - Offset anatomy (ct_hecke_delta.py + inline checks)
+
+delta = <S_p ln X_r - ln C>: cubic mean +0.39 +- 0.06 over 16 fields, no dependence on ln D (corr -0.03), weak on ln R (+0.33) and ln rho (+0.54, p ~ 0.03 uncorrected, three comparisons). Radial profile (fields 621, 404, 7): ~0.0-0.3 at |m| 16-128, +0.55-0.7 at 256-512, +0.9-1.0 at 512-1024: grows near the crossover n ~ N, so it is a cusp-rounding (finite-N) effect rather than a field constant. Parity classes agree within 0.1 (sign characters not the cause). Field 97 behaves differently (delta ~ 0 to +0.36 until |m| ~ 256, then -0.11, +1.28), so the profile is noisy per field.
+The quartic offset (+1.0-1.4) appears at low pred, so it is a separate, still unexplained effect.
