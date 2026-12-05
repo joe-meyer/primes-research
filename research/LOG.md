@@ -272,3 +272,7 @@ Fit of the 13 S_R exponents of C18 against u = ln X_r / ln z: b = 1 + 1.37 (u - 
 ## 2026-12-05 - Q1 / C20 test on field 148 (desktop, 8 threads)
 
 Ran field 148, X = 1e9, z = 100 and 5000 with --raw-last (38 s each), analysed with ct_hecke_SRz.py together with the existing z = 1000 run. First attempt used a stale cubictorus.exe (built 09:53, before --raw-last was added at 13:47): the flag was silently ignored and the stored set was the thinned null (b = 0.34 and 0.86, S ~ 0.5 at low pred, the thinning offset 1 - q). Caught by the implausible values; rebuilt, rerun. Result vs pre-registered C20: z = 100 b = 4.01 / 3.84 (band 3.95-4.75: ring 1 marginally below), z = 1000 2.37 / 2.15, z = 5000 1.56 / 1.49: passes. host2's queue2 (same job) was cancelled; queue3 (Q17 at 1e10) continues after 733. Lesson: rebuild local binaries before reuse (run_q1_local.sh).
+
+## 2026-12-05 - I13: closed-form dy(K) (pre-registered, passed)
+
+ct_hecke_dy.py (first run crashed with NaN: negative ln C at the smallest |m| raised to a non-integer power; fixed by clipping the S_R argument at 0, S_P left unclipped as in ct_hecke_yK.py; criteria untouched). Results, 17 fields, X = 1e10, 6 rings, vs measured delta_*.json: bias -0.46/-0.44/-0.35, rms 0.51/0.46/0.37, corr 0.88/0.92/0.93 at K = 20/30/50. Registered criteria met. Bias matches the cubic offset delta = +0.39 (post-hoc). C21.
