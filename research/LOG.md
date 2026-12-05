@@ -25,3 +25,15 @@
            h=6:   D=-87, -104:  5.68 | 5.72 | 5.5 | 5.7       (r=2)
            h=7:   D=-71:        5.52 | 5.33 | 5.4 | 5.7       h=8: D=-95: 5.61 | 5.27 | 5.3 | 5.7       h=10: D=-119: 5.57 | 5.17 | 5.1 | 5.7
          Queued: laptop run_cn2.sh (-84 -55 -120 -68 -132 -56 -195 -59 -83 -79 -103 -87), desktop run_cn3 after run_cn (-71 -95 -119 -104).
+- 01:05  RESULT of the pre-registered class-group test (24 fields): the "complex characters only" models (M2, M4) are FALSIFIED.
+         Z/2 x Z/2 fields (all characters real): D=-84: 5.80+-0.28, -120: 5.71+-0.26, -132: 5.93+-0.36 (mean 5.80+-0.18) vs the
+         predicted 6.23 for M2/M4 (2.4 sigma too high) and 5.7 for M1/M3 (consistent). Cyclic Z/4: -55 5.73, -56 5.28, -68 5.47, -39 5.73.
+         Best simple model M1: c = 6.27 - 0.42 ln h (chi2 24.8/22 on 24 fields); M2 27.8, M4 30.3, M3 32.0, no effect 93.3.
+         Free fit kappa = c0 + x ln|D| + y ln w + z ln h: x = -1.03+-0.05, y = -2.04+-0.18, z = -0.40+-0.07 (chi2 24.4/20): the integer
+         exponents of the conductor law (1 and 2) are confirmed, and the class number adds -0.40 ln h. (ln L(1,chi) in place of ln h is
+         algebraically the same family but gives non-integer exponents 1.23, 2.44, so h is the natural variable.)
+         New PRE-REGISTERED predictions (c = 6.27 - 0.40 ln h, +-0.15 field scatter): h=3 (D=-59,-83): 5.83; h=5 (-79,-103): 5.63;
+         h=6 (-87,-104): 5.55; h=7 (-71): 5.49; h=8 (-95): 5.44; h=10 (-119): 5.35; h=4 (-195): 5.72.
+- 01:05  Quaternion (Hurwitz/Lipschitz) primes on S^3: tool validated (Monte Carlo vs exact pair sum within 1 sigma, l=4..12); production
+         run X=30000 on the laptop (primes, Granville z=100,1000, Poisson).
+- 00:37  Gap information (gap_info2) at 1e13 done; see REPORT section 2 (update with the 1e13 numbers).
