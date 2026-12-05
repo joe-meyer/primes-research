@@ -118,18 +118,20 @@ the sign is right, the slope is not resolved. Treat the quaternion result as sug
 
 **3.4b Real quadratic fields** (`gpu-angles/src/bin/realquad.rs`, `rq_analyze.py`, `rq_plot.py`, figure `out/21_real_quadratic_conductor.png`). For
 Q(√d) with class number 1 the prime ideals of norm ≤ X have generators in a fundamental domain of the unit group; the "angle" is the hyperbolic angle
-u = ln(x/|y|) mod 2 ln ε, wrapped onto a circle. The CPU/GPU tool was validated by an exact count: the number of prime-ideal points equals twice the
-number of split primes for 20 fields. I ran 20 fields (d = 2…93, regulators 0.48–4.16) to X = 10¹⁰, same arc-count variance statistic and same null
-(Granville model at z = 2154 ≈ X^(1/3)) as for the imaginary fields.
-- Slope of y = (Var/mean) ln X_r against ln K: **1.985 ± 0.030 for the primes** (prediction 2), 1.364 ± 0.035 for the sieve null (which should not reach 2).
-- Null-subtracted gap, regressed on ln D_K and ln R (K = 30): **+1.03 ± 0.34 per ln D_K** (imaginary fields: +1.00 ± 0.11 per ln|D|) and −1.59 ± 0.47 per
-  ln R (prediction for a conductor D_K/R²: −2.06). Against the single combination ln Q_real, Q_real = D_K (π/2R)²: slope +0.62 ± 0.21 (K = 30),
-  +0.46 ± 0.15 (K = 300), −0.01 ± 0.13 (K = 3000), i.e. the same decay with K as the imaginary case (χ² 23.5/18, 15.8/18, 10.4/18).
-So the arithmetic rigidity of prime ideals is not special to imaginary quadratic fields: the same law with the same size of the discriminant
-coefficient appears on the hyperbolic circle of real quadratic fields, with the regulator playing the role of w. Caveats: 20 fields, class number 1 only,
-a single X, and the ln R coefficient is only ~1σ from the prediction (and 3σ from 0), so the "conductor D_K/R²" form is supported, not proven. Prior art:
-Rudnick–Waxman (arXiv 1903.04005) only mention the real quadratic analogue in a short section; Baier–Roy (2024) treat equidistribution in sectors; I found no
-variance measurement.
+u = ln(x/|y|) mod 2 ln ε, wrapped onto a circle. The tool was validated by an exact count: the number of prime-ideal points equals twice the number of
+split primes, for 20 fields plus d = 43, 67 (regulators up to 11.5). I ran 30 fields (d = 2…97, regulators 0.48–11.5, D_K 5–284) to X = 10¹⁰ with the
+same arc-count variance statistic and the same null (Granville model at z = 2154 ≈ X^(1/3)) as for the imaginary fields. The second batch of ten
+(d = 19, 31, 43, 47, 59, 67, 71, 73, 89, 97) was added to pull D_K and R apart.
+- Slope of y = (Var/mean) ln X_r against ln K: **1.953 ± 0.024 for the primes** (prediction 2), 1.313 ± 0.033 for the sieve null (which should not reach 2).
+- Null-subtracted gap Δy, regressed on ln D_K and ln R (K = 30): **+0.86 ± 0.21 per ln D_K** (imaginary fields: +1.00 ± 0.11 per ln|D|) and
+  **−1.47 ± 0.29 per ln R**; a conductor D_K/R² predicts a ratio of −2, found −1.7 ± 0.5. Against the single combination ln Q_real, Q_real = D_K(π/2R)²:
+  slope **+0.64 ± 0.13** (K = 30, 5σ), +0.42 ± 0.09 (K = 300), +0.06 ± 0.08 (K = 3000), the same decay with K as in the imaginary case
+  (χ² 34/28, 22/28, 14/28).
+So the arithmetic rigidity of prime ideals is not special to imaginary quadratic fields: the same law with the same size of the discriminant coefficient
+holds on the hyperbolic circle of real quadratic fields, with the regulator playing the role of w. Caveats: 30 fields, class number 1 only, a single X,
+and the single-Q slope (0.64) is lower than the imaginary one (about 1.0), which I have not explained (the K=30 window may sit closer to the
+saturation point in these fields). Prior art: Rudnick–Waxman (arXiv 1903.04005) only mention the real quadratic analogue in a short section; Baier–Roy
+(2024) treat equidistribution in sectors; I found no variance measurement.
 
 **3.5 Prior art and novelty.** The variance conjecture (Rudnick–Waxman 2017; refined with the Ratios Conjecture by Chen et al. 2019) is stated for
 Gaussian primes only, with a function-field analogue; I found no numerical or theoretical statement for other discriminants, for the

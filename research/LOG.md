@@ -83,3 +83,6 @@
 - 03:25  REAL QUADRATIC DONE (20 fields, X=1e10; desktop d=2..29, laptop d=33..93, laptop run ~2.6 min/field vs desktop ~5). Primes slope in ln K = 1.985+-0.030,
          null 1.364+-0.035. Null-subtracted dy: ln D_K +1.03+-0.34 (imag: +1.00+-0.11), ln R -1.59+-0.47 (prediction -2.06), K=30; vs ln Q_real slope
          +0.62+-0.21, +0.46+-0.15, -0.01+-0.13 for K=30,300,3000. REPORT 3.4b; figure out/21_real_quadratic_conductor.png.
+- 03:50  Real quadratic extended to 30 fields (added d=19,31,43,47,59,67,71,73,89,97 on the laptop, 2-3 min each; regulators to 11.5). Primes slope
+         1.953+-0.024, null 1.313+-0.033. K=30: ln D_K +0.86+-0.21, ln R -1.47+-0.29 (ratio -1.7+-0.5, conductor D_K/R^2 predicts -2); vs ln Q_real
+         +0.64+-0.13 (K=30), 0.42+-0.09 (K=300), 0.06+-0.08 (K=3000). REPORT 3.4b rewritten. (Earlier log timestamps in this section are approximate.)
