@@ -126,3 +126,8 @@
 - Result (X=1e9, M=1024, ring 0, windows w=1..64 cells = 39..1.6e5 candidates): corr = -0.0003 .. -0.0013, 3-23 sigma below the null-redraw level (null noise ~ +-0.0003) for Q(zeta7)+ (D=49), D=473, D=148, same sign everywhere, strongest at w~8-32. Consistent with the rigidity (slight repulsion) found in the variance statistic. So a real but tiny dependence beyond the sieve model exists.
 - Size: explained variance R^2 ~ 1e-6 (mutual information ~ 1e-6 bit per candidate). Selecting the 1% of candidates with the most neighbour-deficit raises their hit rate by ~0.0012-0.0017 absolute (0.2-0.3% relative, p~0.6). Using it requires already knowing the neighbours' primality, i.e. having done the work. Verdict: useless as a search tool; it is a measurement of the same weak anti-correlation, not an exploitable bias.
 - Also: D=404 (R=3.76) out-of-sample dy(K~30) = -2.03+-0.30 vs predicted -2.80 (again shallower, 2.6 sigma).
+
+## 2026-12-05 ~12:10 ET - finished background runs
+- Cyclic q=79 (D=6241, R=4.70) at X=1e11 (z=4642): dy(K=30) = -1.43 (vs -0.95 at 1e10); gap deeper at fixed K, as for q=7,9 at 1e11 (-2.3, -2.6 vs -1.55, -1.92) - consistent with the K^2/sqrt(N) cutoff scaling.
+- Quartic Q(zeta16)+ at X=1e10 (z=2154): dy = -2.94+-0.36 at 41 boxes, -1.93+-0.27 at 955, -0.67+-0.11 at 16777, -0.08+-0.04 at 2.6e5 boxes (X=1e9: -2.3+-0.6 at 41, ~0 beyond 3e4). Gap persists to more boxes at larger X, same cutoff behaviour (K^3/sqrt(N)).
+- Desktop: fields 473, 785, 148, 321, 404 done; 316 running. host1: field 756 still in progress after >2h (slow CPU, large regulator).
