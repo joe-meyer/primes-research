@@ -219,6 +219,17 @@ The one genuine "search tool" question (L11) is untouched by anything we have, a
 
 ---
 
+## 4b. Compute queue (host1 / host2 / GPU), kept in step with the grid
+
+| Job | Purpose (idea, claim) | Needs | Status |
+|---|---|---|---|
+| Q1 | S_R z-scan on a second field: field 148, X = 1e9, z = 100 and 5000, `--raw-last` (I12b follow-up, C18; field 7 only so far) | cubictorus3 on host2, ~6 min per run at 28 threads, params_gen_148.json | **Queued 2026-12-05** behind 733 (queue2_h2.sh) |
+| Q2 | Second real cyclic quartic with narrow class number one (candidates to check: Q(zeta_15)^+, Q(zeta_20)^+) to see whether the quartic offset delta ~ +1.2 (C15, I11) is a rank effect or a property of Q(zeta_16)^+ | **Development first**: make quartictorus params-driven (unit search in 4 places as cubic_params_general.py does, signature check); then ~2 h on host2 at X = 1e10, M = 128 | Not started |
+| Q3 | X = 1e11 on one cubic field (e.g. 404) to see whether the offset delta and the cusp rounding (C17) shrink with X | cubictorus3, ~10 h at 28 threads, ~0.5 GB histograms | Not queued (needs a decision; low priority) |
+| Q4 | Exact-norm reruns 733 (host2), 568, 756 (host1) | already running | In progress (E7) |
+
+GPU note (2026-12-05): the torus enumeration is integer norm arithmetic and a sieve over a box, bound by memory and by 128-bit integers; the current code is CPU threads only. A port to wgpu compute shaders is a project of its own (days, not hours) and only pays off at X >= 1e11 or for many fields; for the jobs above CPU on host2 is fine.
+
 ## 5. Literature check, 2026-12-05
 
 One standard-mode web search per topic. These are *not* exhaustive; "found nothing" means "nothing in one search".
