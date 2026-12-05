@@ -348,6 +348,14 @@ device is opened with SHADER_INT64 + SHADER_F64 and wrapped in megamath's `Gpu`
 all 117,440,512 bins are identical. The totals equal the Python runs
 (50,846,982 / 50,845,426 / 50,851,094 at 10⁹).
 
+**Cross-vendor check.** The same runs on the desktop's Radeon RX 6700 XT
+(Vulkan, AMD proprietary 26.10.1, Windows) also match the CPU exactly (D = −4
+and −163 at 10⁹). The full output files, models included, are byte-identical
+to the laptop's (md5 `58a49d0d…` for D = −4, `87fc6be8…` for D = −163). So the
+kernel, the f64 atan and the hash-based model sampling are deterministic across
+NVIDIA and AMD. The 6700 XT's GPU time is about 1.7× shorter than the 4070's
+(2.5 s vs 4.2 s for D = −4 at 10⁹).
+
 **Speed (RTX 4070 Laptop).** About 10–13 s per field at 10⁹, against 5–7 min
 for the numba code. GPU tests run on the laptop (`meyer@192.168.0.134`,
 `~/pp/`), not on the desktop.
