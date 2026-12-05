@@ -1,0 +1,9 @@
+[21:02:52] X=1e+09: sieves ready (8s)
+[21:03:15] visible odd-norm points: 225,079,020; prime points: 25,423,560 (31s)
+[21:03:15] floors: granville_z100=0.5618, granville_z1000=0.3709, cramer2d=0.8867
+[21:04:03]          primes: N=50,847,120 min gap=0.0229 P(s<0.05)=0.0129 var(s)=1.1565 acf1=+0.00029
+[21:04:46]        cramer2d: N=50,848,810 min gap=0.0229 P(s<0.05)=0.0201 var(s)=1.2623 acf1=-0.00219
+[21:05:36]  granville_z100: N=50,853,748 min gap=0.0229 P(s<0.05)=0.0129 var(s)=1.1869 acf1=-0.00996
+[21:06:28] granville_z1000: N=50,855,698 min gap=0.0229 P(s<0.05)=0.0129 var(s)=1.1922 acf1=-0.01424
+[21:07:04]         poisson: N=50,847,120 min gap=0.0000 P(s<0.05)=0.0487 var(s)=0.9997 acf1=-0.00008
+[21:07:04] done (259s)

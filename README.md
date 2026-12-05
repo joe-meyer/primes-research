@@ -270,6 +270,45 @@ symmetry type, and their zero statistics control the large scales. Measured
 against the leading-order formula min(1, 2(1 − ln m/ln N)), both systems lie well
 below it at 10⁹.
 
+### Nine fields: does the conductor set the curve's position? (`imag_quad_angles.py`, `conductor_shift.py`, `conductor_fixed_m.py`)
+
+**Setup.** All class-number-1 imaginary quadratic fields:
+
+- D = −3 (Z[ω], 6 units) and D = −4 (Z[i], 4 units);
+- D = −7, −8, −11, −19, −43, −67, −163, with units ±1.
+
+`imag_quad_angles.py` handles any field with units ±1 from its norm form.
+Its D = −8 output reproduces `sqrt2_angles.py` exactly. Its angle counts
+equal 2 × the split primes for every D. Each field has N ≈ 5.08×10⁷ angles at
+X = 10⁹.
+
+**Hypothesis.** In leading-order Hecke/RMT theory the rigidity at φ-frequency k
+depends on ln(analytic conductor) ~ ln(|D|·(w k/2)²). So the curves should be
+ordered by Q = |D|(w/2)², with d(Var/mean)/d ln Q ≈ plateau / ln X ≈ +0.043
+below the transition.
+
+**Results.**
+
+- **Shifts track the conductor, but loosely.** Fitted horizontal shifts in
+  ln m against Z[i] correlate best with ln Q (R² 0.74; ln|D| alone 0.28, ln w
+  alone 0.05). The slope is +0.26, against the naive +0.5, and the trend is not
+  smooth.
+- **Small and medium arcs (m ≤ 10⁴) are geometry.** The Var/mean dependence on
+  ln Q is shared by the sieve model: primes − Granville gives a slope of
+  +0.001 ± 0.003 and −0.009 ± 0.007. Large-|D| lattices are very elongated
+  (spacing variance 2.4 for D = −163), and that inflates variance. The Z[√−2]
+  offset seen earlier is at least partly this.
+- **Large arcs (m = 3×10⁴–10⁵, the zeros-controlled regime).** The primes are
+  cleanly linear in ln Q: slope +0.028 ± 0.007 and +0.031 ± 0.009, χ²/dof 0.7–0.8,
+  about 0.7× the leading-order prediction. The sieve model's slope is smaller
+  (+0.021 ± 0.008 and +0.015 ± 0.012). The difference, +0.007 ± 0.010 and
+  +0.016 ± 0.015, is not yet significant.
+
+**Status.** Consistent with conductor control at large scales, but not
+established. Separating the zeros' effect from geometry field by field needs
+about 5× smaller large-arc errors, which means X ≈ 10¹¹–10¹². That is the case
+for the GPU (megamath + gapsieve) streaming pipeline.
+
 **Caveats.**
 
 - Each variance comes from one realization, so the precision is only about
@@ -367,8 +406,13 @@ Rubino's package: https://zenodo.org/records/20558075, file
   Conjecture 1.2. Needs the Section 9 constants from their paper.
 - [x] Universality: Eisenstein integers Z[ω] at 10⁹. The prime curves agree
   with Z[i] (χ² 1.9/8).
-- [ ] Third system: Q(√−2), with units ±1 and angles mod π. Then function
-  fields F_q[T].
+- [x] Third system Q(√−2), then all nine class-number-1 imaginary quadratic
+  fields. The conductor ordering is real at large arcs but not yet separable
+  from geometry.
+- [ ] GPU streaming pipeline (megamath + gapsieve sieve, banded norms,
+  per-ring angle histograms) for X = 10¹¹–10¹². Decide where it lives and
+  which megamath branch it builds on.
+- [ ] Function fields F_q[T] (calibration against a known theorem).
 - [x] Ring analysis with matched z = X^(1/3) at 10⁸, 10⁹ and 10¹⁰. The primes
   are up to 15.7σ below the floor at 10¹⁰.
 - [ ] Restate the angle results in hyperuniformity language (structure factor

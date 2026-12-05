@@ -1,0 +1,9 @@
+[21:19:13] D=-43 (n = a^2 + 1ab + 11b^2), X=1e+09: sieves ready (8s)
+[21:20:11] visible points: 284,631,712; prime-ideal points: 50,847,568 (66s)
+[21:20:11] floors: granville_z100=0.5727, granville_z1000=0.3634, cramer2d=0.8207
+[21:21:29]          primes: N=50,847,568 min gap=0.0531 var(s)=1.5568 acf1=+0.03178
+[21:22:39]        cramer2d: N=50,835,211 min gap=0.0531 var(s)=1.6225 acf1=+0.03746
+[21:23:55]  granville_z100: N=50,848,654 min gap=0.0531 var(s)=1.6573 acf1=+0.00186
+[21:25:17] granville_z1000: N=50,849,966 min gap=0.0531 var(s)=1.6987 acf1=-0.01227
+[21:26:04]         poisson: N=50,847,568 min gap=0.0000 var(s)=1.0004 acf1=+0.00022
+[21:26:04] done (420s)

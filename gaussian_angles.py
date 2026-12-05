@@ -28,7 +28,16 @@ from numba import njit
 
 from experiments import odd_window_mask, simple_sieve
 
-X = int(float(sys.argv[1])) if len(sys.argv) > 1 else 10**9
+def _arg_x():
+    """X from argv[1] when run as a script; tolerate other scripts' argv when imported."""
+    try:
+        v = int(float(sys.argv[1]))
+        return v if v > 1 else 10**9
+    except (IndexError, ValueError):
+        return 10**9
+
+
+X = _arg_x()
 Z_VALUES = [100, 1000]
 NBINS = 4000  # radius bins for density matching
 SEED = 4242
