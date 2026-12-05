@@ -104,3 +104,5 @@
          +0.72+-0.29 ln D, -1.26+-0.65 ln R; vs ln(D/R^2): +0.80+-0.28 (chi2 1.5/4). Same structure as rank 1 and rank 0. REPORT 3.4c-ter. Quartic 1e10 running on host2 (28 threads);
          q=97 on host1; laptop 1e11 Q(zeta9)+ in progress (Q(zeta7)+ done, exact). Spare CPU now: desktop idle.
 - 09:50  Rank-2 scaling in X: Q(zeta7)+ 1e11 vs 1e10 collapse when K -> K*10^(1/4) (dy -2.8..-0.26 vs -2.6..-0.34, all within 1 sigma). The gap is a function of K^2/sqrt(N). REPORT 3.4c-quater.
+- 10:30  omegastats.rs / omega_analyze.py: omega(n) statistics on 2e9-integer windows at 1e7..1e11. Var(omega) - lnln A = -1.44..-1.71 -> approaches B1 - sum p^-2 - pi^2/6 = -1.836 (large-prime coupling, derived);
+         lag covariances match sum_{p|h}1/p - sum p^-2 to a few 1e-3 (h=1: +0.073 -> +0.058); interval variance test not informative (needs lag covariances to 1e-6). Null result, classical theory. REPORT 3.6.

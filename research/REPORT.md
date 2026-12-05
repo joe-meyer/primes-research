@@ -184,6 +184,16 @@ S(m) = |Σ e^{−2πi m·x}|²/N from the point histogram (Poisson = 1; values a
 - This agrees with the 2024 finding that the primes on the line have a purely diffuse (absolutely continuous) diffraction spectrum (arXiv 2406.13687), contradicting earlier claims of
   Bragg-like peaks; I found no prior work on the diffraction of prime ideals of other quadratic or cubic fields, but this is the same information as the box variance in different language.
 
+**3.6 Factor structure of the number line** (`gpu-angles/src/bin/omegastats.rs`, `omega_analyze.py`; windows of 2·10⁹ integers starting at 10⁷ … 10¹¹, ω(n) = distinct prime factors, segmented prime-power sieve).
+Asked in the brainstorm: "how often do factors show up, and what changes as we scale up?" Single-prime frequencies are exactly 1/q; the content is in the joint statistics.
+- **Variance of ω.** Observed Var(ω) − ln ln A = −1.44, −1.56, −1.65, −1.69, −1.71 (A = 10⁷ … 10¹¹). The independent-prime (Kubilius) model would give ln ln x + B₁ − Σp⁻² = ln ln x − 0.19; the observed value is
+  lower by almost exactly π²/6 = 1.645: Cov(1_p, 1_q) = −1/(pq) for the pairs of primes with pq > x (they can never both divide the same n ≤ x), and Σ_{pq > x, p,q ≤ x} 1/(pq) → ∫₀¹ ln(1/(1−t)) dt/t = π²/6.
+  So Var ω → ln ln x + B₁ − Σp⁻² − π²/6 = ln ln x − 1.836, approached slowly (the gap is 0.13 at 10¹¹, about 3/ln x). This is where π enters the factor statistics; I derived it myself and have not checked whether it appears in the literature in this form.
+- **Lag covariances.** Cov(ω(n), ω(n+h)) = Σ_{p|h} 1/p − Σ_p p⁻² (independent-prime model: p ≠ q terms vanish by CRT, p = q gives 1/p if p | h and 0 otherwise). Observed − model at h = 1: +0.073, +0.071, +0.068, +0.063, +0.058 (10⁷ … 10¹¹);
+  averaged over h ≤ 64: +5.7·10⁻³ → +2.9·10⁻³. The residual is small, decays with scale, and has the h-dependence of the model's own terms (e.g. h = 6, 10, 12 negative, h = 7, 11 positive, a finite-size large-prime effect); no sign of anything beyond CRT.
+- **Interval variances.** The variance of Σ_{n∈I} ω(n) over H consecutive integers cannot be tested against a model without knowing every lag covariance to about 10⁻⁶ (the H² Σ cov terms cancel against H Var), so with the first-order model the ratio is meaningless for H ≳ 64. I report no result here.
+Conclusion: the factor-structure statistics follow the classical (Kubilius/Erdős–Kac) picture with large-prime corrections, converging at a 1/ln x rate; no anomalies; nothing here is new apart from the explicit check and the π²/6 explanation above.
+
 **3.5 Prior art and novelty.** The variance conjecture (Rudnick–Waxman 2017; refined with the Ratios Conjecture by Chen et al. 2019) is stated for
 Gaussian primes only, with a function-field analogue; I found no numerical or theoretical statement for other discriminants, for the
 class-number question, or for quaternion primes (only plots of Hurwitz primes on S³ and a variance conjecture for lattice points on S²). The
