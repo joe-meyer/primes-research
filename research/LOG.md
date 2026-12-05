@@ -106,3 +106,4 @@
 - 09:50  Rank-2 scaling in X: Q(zeta7)+ 1e11 vs 1e10 collapse when K -> K*10^(1/4) (dy -2.8..-0.26 vs -2.6..-0.34, all within 1 sigma). The gap is a function of K^2/sqrt(N). REPORT 3.4c-quater.
 - 10:30  omegastats.rs / omega_analyze.py: omega(n) statistics on 2e9-integer windows at 1e7..1e11. Var(omega) - lnln A = -1.44..-1.71 -> approaches B1 - sum p^-2 - pi^2/6 = -1.836 (large-prime coupling, derived);
          lag covariances match sum_{p|h}1/p - sum p^-2 to a few 1e-3 (h=1: +0.073 -> +0.058); interval variance test not informative (needs lag covariances to 1e-6). Null result, classical theory. REPORT 3.6.
+- 10:50  q=97 (host1, 50 min) added: rank-2 regression at K=30: +0.64+-0.25 ln D, -1.13+-0.60 ln R; K=20: +1.04, -1.93. host1 idle, desktop idle; laptop q=79 at 1e11 running; host2 quartic 1e10 running (28 threads).
