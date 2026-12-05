@@ -48,22 +48,48 @@ fn main() {
     let t0 = Instant::now();
 
     let tau = std::f64::consts::TAU;
-    let (th, u1, u2, disc, modulus): ([f64; 3], [i64; 3], [i64; 3], u64, u64) = match field {
-        7 => ([2.0 * (tau / 7.0).cos(), 2.0 * (2.0 * tau / 7.0).cos(), 2.0 * (3.0 * tau / 7.0).cos()], [0, 1, 0], [1, 1, 0], 49, 7),
-        9 => ([2.0 * (tau / 9.0).cos(), 2.0 * (2.0 * tau / 9.0).cos(), 2.0 * (4.0 * tau / 9.0).cos()], [0, 1, 0], [-2, 0, 1], 81, 9),
-        _ => panic!("field must be 7 or 9"),
+    let params_path = arg(&args, "--params", "");
+    let jarr = |js: &str, key: &str| -> Vec<f64> {
+        let k = format!("\"{key}\": [");
+        let i = js.find(&k).unwrap_or_else(|| panic!("missing {key}")) + k.len();
+        let rest = &js[i..];
+        rest[..rest.find(']').unwrap()].split(',').map(|t| t.trim().parse::<f64>().unwrap()).collect()
     };
-    let emb = |a: i64, b: i64, c: i64| -> [f64; 3] {
+    let mut field = field;
+    let (th, l1, l2, disc, modulus, cube_mode): ([f64; 3], [f64; 3], [f64; 3], u64, u64, bool);
+    let emb_th = |th: [f64; 3], a: i64, b: i64, c: i64| -> [f64; 3] {
         let (a, b, c) = (a as f64, b as f64, c as f64);
         [a + b * th[0] + c * th[0] * th[0], a + b * th[1] + c * th[1] * th[1], a + b * th[2] + c * th[2] * th[2]]
     };
-    // log vectors of the units, doubled (totally positive unit lattice)
-    let lg = |u: [i64; 3]| -> [f64; 3] {
-        let e = emb(u[0], u[1], u[2]);
-        [2.0 * e[0].abs().ln(), 2.0 * e[1].abs().ln(), 2.0 * e[2].abs().ln()]
-    };
-    let l1 = lg(u1);
-    let l2 = lg(u2);
+    if !params_path.is_empty() {
+        let js = std::fs::read_to_string(&params_path).expect("params file");
+        let v = |k: &str| -> [f64; 3] { let a = jarr(&js, k); [a[0], a[1], a[2]] };
+        th = v("th");
+        l1 = v("l1");
+        l2 = v("l2");
+        let qq = js.find("\"q\": ").map(|i| { let r = &js[i + 5..]; r[..r.find(',').unwrap()].trim().parse::<u64>().unwrap() }).unwrap();
+        modulus = qq;
+        disc = qq * qq;
+        field = qq as i64;
+        cube_mode = true;
+    } else {
+        let (t, u1, u2, d, m): ([f64; 3], [i64; 3], [i64; 3], u64, u64) = match field {
+            7 => ([2.0 * (tau / 7.0).cos(), 2.0 * (2.0 * tau / 7.0).cos(), 2.0 * (3.0 * tau / 7.0).cos()], [0, 1, 0], [1, 1, 0], 49, 7),
+            9 => ([2.0 * (tau / 9.0).cos(), 2.0 * (2.0 * tau / 9.0).cos(), 2.0 * (4.0 * tau / 9.0).cos()], [0, 1, 0], [-2, 0, 1], 81, 9),
+            _ => panic!("field must be 7 or 9 (or give --params)"),
+        };
+        let lg = |u: [i64; 3]| -> [f64; 3] {
+            let e = emb_th(t, u[0], u[1], u[2]);
+            [2.0 * e[0].abs().ln(), 2.0 * e[1].abs().ln(), 2.0 * e[2].abs().ln()]
+        };
+        th = t;
+        l1 = lg(u1);
+        l2 = lg(u2);
+        disc = d;
+        modulus = m;
+        cube_mode = false;
+    }
+    let emb = |a: i64, b: i64, c: i64| -> [f64; 3] { emb_th(th, a, b, c) };
     let det = l1[0] * l2[1] - l1[1] * l2[0];
     let regulator = det.abs() / 4.0;
     // inverse of [[l1[0], l2[0]], [l1[1], l2[1]]]
@@ -229,11 +255,13 @@ fn main() {
 
     if check {
         let mut split = 0u64;
-        // count odd primes p <= X with p = +-1 mod modulus straight from the prime bitmap (primes_up_to is u32 only)
+        // count odd primes p <= X that split completely, straight from the prime bitmap (primes_up_to is u32 only)
+        let cube: Vec<bool> = { let mut c = vec![false; modulus as usize]; for t in 1..modulus { c[((t * t % modulus) * t % modulus) as usize] = true; } c };
         let mut n = 3u64;
         while n <= x {
             let r = n % modulus;
-            if (r == 1 || r == modulus - 1) && bit(&pbits, n) {
+            let sp = if cube_mode { r != 0 && cube[r as usize] } else { r == 1 || r == modulus - 1 };
+            if sp && bit(&pbits, n) {
                 split += 1;
             }
             n += 2;

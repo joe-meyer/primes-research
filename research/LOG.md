@@ -92,3 +92,7 @@
          EXACT at 3e6, 1e9, 5e9 (the 1e10 "MISMATCH" was the check using a u32 prime list; fixed to read the bitmap). X=1e10 (desktop, ~8-10 min/field):
          primes slope 2.83+-0.06 / 2.86+-0.02 vs null 2.23 / 2.09; dy(K=30) = -1.55+-0.25 / -1.92+-0.32, vanishing near K^2 ~ 3.3 sqrt(N). Laptop 1e11 runs
          died in the old check (u32 primes_up_to at 1e11) and were relaunched at 08:27. Prior-art search for rank>=2 variance: nothing found. REPORT 3.4c.
+- 08:45  Compute fleet: user allowed containers on host1/host2. Created LXC 120 (host2, 16 cores, low priority) and 121 (host1, 7 cores) running generic x86-64 builds of
+         cubictorus. cubictorus now takes --params (cyc_cubic_params.py: cyclic cubic fields of prime conductor via Gaussian periods + cyclotomic-unit lattice);
+         EXACT count at 3e7 for q = 7, 13, 19, 37, 79, 97 (regulators 0.53, 1.37, 1.95, 3.13, 4.70, 5.17). Running q = 13, 19, 37 (host2) and 97, 79 (host1) at X=1e10,
+         laptop Q(zeta7)+/Q(zeta9)+ at 1e11, desktop Q(zeta16)+ quartic (rank 3) at 1e9.
