@@ -3,7 +3,7 @@
 cd /n/Programming/prime-patterns
 S="-i $HOME/.ssh/id_rsa -o IdentitiesOnly=yes -o BatchMode=yes -o ConnectTimeout=10"
 declare -A done_
-items=("host2.joemeyer.me:120:621:ctg:run_621_h2.log:ctgx" "host2.joemeyer.me:120:404:ctgx:queue_h2.log:ctgx" "host2.joemeyer.me:120:733:ctgx:queue_h2.log:ctgx" "host1.joemeyer.me:121:568:ctgx:queue_h1.log:ctgx" "host1.joemeyer.me:121:756:ctg:run_ctg.log:ctg756")
+items=("host2.joemeyer.me:120:404:ctgx:queue_h2.log:ctgx" "host2.joemeyer.me:120:733:ctgx:queue_h2.log:ctgx" "host1.joemeyer.me:121:568:ctgx:queue_h1.log:ctgx" "host1.joemeyer.me:121:756:ctg:run_ctg.log:ctg756")
 while true; do
   for it in "${items[@]}"; do
     IFS=: read host ct d rdir rlog ldir <<< "$it"

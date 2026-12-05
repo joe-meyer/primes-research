@@ -177,3 +177,9 @@
 - Literature: NFS Murphy alpha / root optimisation / smooth-ideal density lambda_K (Dedekind residue) / Bernstein batch smoothness; added to ideas.md section 5 and I9. lambda_K connects to I1 (kappa).
 - Forum second pass (newest first, back to June 2026; partial coverage listed in ideas.md section 7).
 
+## 2026-12-05 ~21:30 ET - field 621 (D=621, R=5.400) at X=1e10 with EXACT norms (host2)
+- Prediction (written before data, from the 7-cyclic-field ln(D/R^2) law): dy(K~30) = -3.03.
+- Result: dy(K=30) = -1.81 +- 0.28 (6 rings); slope in [8,40] +1.42 +- 0.20. Shallower than predicted by 1.2 (~4 sigma), the largest miss so far: 8/8 out-of-sample fields are shallower than the cyclic-only law, confirming C3 (REFUTED as an extrapolating law).
+- Exact build reported 111,099,083 float-vs-exact disagreements among 455,043,856 prime-norm points (24%): the float code would have been wrong for a large fraction of this field, so the exact rerun mattered. 621 is clean for the regression; float-warning fields (564, 404, 469, 785, 473) still need exact reruns (404 running on host2).
+- Still running: 404 (host2, exact), 733 (queued host2), 568 (queued host1), 756 (host1, float, >5.5 h).
+
