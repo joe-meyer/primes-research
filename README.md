@@ -3,6 +3,20 @@
 Pattern tests on consecutive prime gaps, each compared against null models so
 that sieve structure can be separated from anything else.
 
+## Summary (read this first; details and corrections in `research/REPORT.md`, timeline in `research/LOG.md`)
+
+- **Real line.** Every pattern tested (gap histograms, equal gaps, lag matrices, autocorrelation, recurrence plots, digit statistics in other bases) is
+  reproduced by a sieve null model (Granville) to within noise. Nothing here helps find primes or predict gaps beyond what sieving already encodes.
+  The gap autocorrelation follows rho_k ~ -1/(2k(ln p - ln ln p + B)) (Hardy-Littlewood plus point-process duality).
+- **Other bases.** Primality does not depend on the base; digits only leak information through divisibility by primes dividing b(b^2-1).
+- **Number fields (the only place arithmetic beats the null).** Angles of prime ideals in quadratic fields are more regular than any sieve model.
+  Measured on a GPU pipeline: slope 2 in ln K (primes) vs ~1.0-1.5 (null); the null-subtracted rigidity grows with ln(|D| w^2) for 36 imaginary
+  quadratic fields (class number does not matter once the null is subtracted: an earlier "c = 6.27 - 0.40 ln h" was a finite-density artifact shared
+  with the null), the same law holds on the hyperbolic circle of real quadratic fields with conductor D_K/R^2, and quaternion primes on S^3 are
+  ~0.6x as variable as random shells at low degree. A previous claim of a "2 sqrt N departure" from a provable floor was wrong and is retracted.
+- **Status.** Prior art found only for Gaussian primes (Rudnick-Waxman, Chen et al.); the multi-field measurements appear new numerically but follow
+  the standard analytic-conductor heuristic. None of this is a sieve improvement.
+
 ## Setup
 
 - Three windows of width 1e9, at 1e9, 1e11 and 1e13: 47.4M, 39.5M and 33.4M primes.
@@ -517,41 +531,16 @@ Rubino's package: https://zenodo.org/records/20558075, file
   - the virtual-L method showing lag 1 tends to −1/2.
 
   That is a short note or comment, not a paper on its own.
-- **Part 4.** The most promising: sieve and lattice models reproduce the
-  angular statistics only up to arc sizes of about 2√N. Beyond that, primes
-  break a provable independent-selection floor. This needs the robustness steps
-  below before it can be claimed.
+- **Part 4.** The multi-field, null-subtracted conductor law (imaginary and real quadratic fields, plus the quaternion check) appears new as numerics;
+  the heuristic behind it is standard. An earlier version of this README claimed primes "break a provable floor" beyond arcs of ~2 sqrt N; that was
+  an artifact of comparing against the wrong floor and has been retracted (see `research/REPORT.md` section 3).
 
-## Status and next steps (2026-12-04)
+## Status and next steps (2026-12-05)
 
-- [x] Gaussian angles at 10¹⁰. The primes are about 6σ below the floor. The
-  sieve-departure point does not scale with √N, but the primes' own onset
-  roughly does.
-- [x] Match the sieve level across scales (z = X^(1/3)) and use disjoint norm
-  rings as independent realizations. Done in `gaussian_rings.py`.
-- [ ] Implement Chen et al.'s weighted, smoothed statistic and test their
-  Conjecture 1.2. Needs the Section 9 constants from their paper.
-- [x] Universality: Eisenstein integers Z[ω] at 10⁹. The prime curves agree
-  with Z[i] (χ² 1.9/8).
-- [x] Third system Q(√−2), then all nine class-number-1 imaginary quadratic
-  fields. The conductor ordering is real at large arcs but not yet separable
-  from geometry.
-- [x] GPU streaming pipeline (`gpu-angles`, on megamath main), validated
-  bin-for-bin against the CPU.
-- [x] Nine fields at X = 10¹¹ on the laptop's 4070 (z = 100, 1000, 4642). Found:
-  slope 2 in ln K and an intercept that follows ln Q (see above).
-- [ ] Class number above 1 (D = −15, −20, −23, −24, −31, −35, −39, −40, −47):
-  does y = ln(Q K²) − c still hold with the same c? Only principal prime ideals
-  have angles, so the count drops by 1/h and the variance averages over class
-  characters.
-- [ ] Literature check for the field-dependent law; then the write-up.
-- 10¹² is not needed: at fixed m/√N the errors shrink only like N^(−1/4), so
-  10¹¹ → 10¹² buys about 1.8× for 10× the work.
-- [ ] Function fields F_q[T] (calibration against a known theorem).
-- [x] Ring analysis with matched z = X^(1/3) at 10⁸, 10⁹ and 10¹⁰. The primes
-  are up to 15.7σ below the floor at 10¹⁰.
-- [ ] Restate the angle results in hyperuniformity language (structure factor
-  S(k)).
-- [ ] Optional: derive the coefficient of the lag-1 finite-L correction.
-- [ ] Write-up, then expert feedback (Rudnick or Waxman). The user decides on
-  any outreach; a draft note to Rubino was offered but not written.
+- [x] Gaussian, Eisenstein, nine class-number-1 and 27 higher-class-number imaginary quadratic fields at 10^11 (GPU pipeline, validated bin-for-bin).
+- [x] Null control: sieve models run through every regression; class-number dependence is null-shared; conductor ln(|D|w^2) dependence survives.
+- [x] Real quadratic fields (20 fields, 10^10) and quaternion primes on S^3 (X up to 10^5).
+- [x] Base study, gap-information ceiling vs sieve depth.
+- [ ] Chen et al. weighted/smoothed statistic and their Conjecture 1.2 (needs their Section 9 constants).
+- [ ] Function fields F_q[T] as a calibration against a known theorem.
+- [ ] Write-up and expert feedback (Rudnick, Waxman). The user decides on any outreach.
