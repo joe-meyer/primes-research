@@ -1,0 +1,4 @@
+Traceback (most recent call last):
+  File "N:\Programming\prime-patterns\cubic_params_general.py", line 32, in <module>
+    b2 = next(v for v in vecs if abs(b1[0] * v[1] - b1[1] * v[0]) > 1e-6)
+StopIteration

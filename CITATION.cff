@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you use or build on this work, please cite it as below. Code is MIT, text/figures/data are CC BY 4.0."
+title: "primes-research: null-model tests of prime structure, and rigidity of prime ideals on unit tori"
+type: software
+authors:
+  - family-names: "Meyer"
+    given-names: "Joe"
+date-released: 2026-12-05
+repository-code: "https://github.com/joe-meyer/primes-research"
+license: MIT
+abstract: >-
+  Tests of patterns in the primes against sieve null models (gaps, bases, bit patterns, layouts, fitted formulas),
+  and measurements of the rigidity of prime-ideal norms on the unit-log torus of quadratic, cubic and quartic
+  fields. Most results are null or known; the live question is the field dependence of the rigidity gap.
+  Much of the code and analysis was produced with Claude (Anthropic) under the author's direction; results are not peer reviewed.
+keywords:
+  - prime numbers
+  - number theory
+  - sieve null model
+  - prime ideals
+  - Hecke characters

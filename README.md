@@ -16,6 +16,30 @@ that sieve structure can be separated from anything else.
   ~0.6x as variable as random shells at low degree. A previous claim of a "2 sqrt N departure" from a provable floor was wrong and is retracted.
 - **Status.** Prior art found only for Gaussian primes (Rudnick-Waxman, Chen et al.); the multi-field measurements appear new numerically but follow
   the standard analytic-conductor heuristic. None of this is a sieve improvement.
+- **Cubic and quartic fields (December 2026).** The same rigidity gap appears for norms of prime ideals on the unit-log torus of totally real
+  cubic (rank 2) and quartic (rank 3) fields: primes are more regular than the sieve null, and the gap vanishes beyond about 3.3 sqrt(N) boxes.
+  Across 13 cubic fields the gap depends on both the discriminant D and the regulator R (R matters at ~3 sigma), consistent with a D/R^2 law, but a
+  one-parameter law fitted on the cyclic fields did **not** extrapolate (all out-of-sample fields were shallower; refuted as a quantitative law).
+  Closest prior art (Rudnick-Waxman, Kuperberg-Rodgers-Roditty-Gershon) has been identified but **not yet read**, so novelty is unconfirmed.
+  Exact-norm reruns for several fields were still running when this was published.
+- **Things that came out null** (each with a prediction written beforehand, see `research/LOG.md`): a torus neighbour-conditional test (a tiny repulsion
+  that shrinks with size and is useless for search); a Walsh-Hadamard scan of 6.7e7 bitmasks of the binary representation (nothing beyond residues
+  mod small primes); Ulam-type layouts on square, hexagonal, triangular and 3D shells (layout changes visibility, not information); and a formula
+  fitted to the first 20 primes and scored on primes 21-1000 (no exact predictor; Cipolla's formula tracks the density best).
+- **Map of the research.** `research/ideas.md` is the working hub: claim ledger (proven / empirical / null / refuted), idea grid with prior-art checks,
+  a relationship graph, and an experiment ledger.
+
+## Licence, citation and how this was made
+
+- **Code** (`*.py`, `*.rs`, `*.wgsl`, `*.sh`): MIT, see `LICENSE`.
+- **Text, figures and data** (`README.md`, `research/`, `out/`): CC BY 4.0, see `LICENSE-CC-BY-4.0.txt`.
+- Use it, change it, build on it. The only condition is attribution: keep the copyright notice, and cite the work. `CITATION.cff` is read by
+  GitHub's "Cite this repository" button.
+- **AI assistance.** Much of the code, analysis and writing was done by Claude (Anthropic) working under Joe Meyer's direction, and the commits carry a
+  `Co-Authored-By` trailer. Results and claims have not been peer reviewed. Treat every "new" claim here as unconfirmed until prior art has been checked.
+- `gpu-angles/` depends on a local checkout of [megamath](https://github.com/joe-meyer/megamath) (see `gpu-angles/Cargo.toml`); the Python parts need only
+  `requirements.txt`. The helper scripts that mention specific hosts and paths are my own lab machines and are left in as examples.
+- Rubino's Zenodo package is **not** included; see "Running" for where to get it.
 
 ## Setup
 
@@ -543,4 +567,8 @@ Rubino's package: https://zenodo.org/records/20558075, file
 - [x] Base study, gap-information ceiling vs sieve depth.
 - [ ] Chen et al. weighted/smoothed statistic and their Conjecture 1.2 (needs their Section 9 constants).
 - [ ] Function fields F_q[T] as a calibration against a known theorem.
-- [ ] Write-up and expert feedback (Rudnick, Waxman). The user decides on any outreach.
+- [x] Cubic (13 fields) and quartic torus work; neighbour-conditional, Walsh, layout and fit-on-20 tests (null results logged).
+- [ ] Exact-norm reruns for fields 621, 404, 733, 568, 756 (running); then redo the 13-field regression.
+- [ ] Read Rudnick-Waxman and Kuperberg-Rodgers-Roditty-Gershon against the torus statistic (`research/ideas.md`, I0).
+- [ ] Test the gap against the Dedekind zeta residue kappa (I1), a Beurling-primes lab (I2), function-field calibration (I3).
+- [ ] Write-up and expert feedback (Rudnick, Waxman). Any outreach to authors is the maintainer's decision.

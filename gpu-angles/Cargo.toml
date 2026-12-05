@@ -4,6 +4,7 @@ description = "Streaming GPU histograms of prime-ideal angles in imaginary quadr
 version = "0.1.0"
 edition = "2024"
 publish = false
+license = "MIT"
 
 [dependencies]
 # megamath (github.com/joe-meyer/megamath, formerly bigmont-wgpu) at main 55af587 (PR #54, the

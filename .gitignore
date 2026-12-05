@@ -5,3 +5,10 @@ out_quick/
 venv/
 gpu-angles/target/
 out/**/*.bin
+gpu-angles/target*/
+out/*.npy
+out/tmpx/
+out/ctchk/
+out/ctraw/
+out/ctraw10/
+out/ctraw_z/

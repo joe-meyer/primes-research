@@ -1,0 +1,31 @@
+=== field 473 2026-12-05T09:57:25-05:00
+field 473: regulator 2.8432, X = 1.000e10, 12 threads
+[506s] pass 0: 455047049 prime-norm points; rough candidates (z=[100, 1000, 2154]): [1217429093, 805480802, 732028580]; float-round warnings 99780
+[956s] pass 1 done
+done: 455047049 prime-norm points counted, 455047049 binned (match); total 956s -> ../out/ctg/hist_CT473_1e10.bin
+=== field 785 2026-12-05T10:13:21-05:00
+field 785: regulator 4.0983, X = 1.000e10, 12 threads
+[999s] pass 0: 455053002 prime-norm points; rough candidates (z=[100, 1000, 2154]): [1224122196, 806428552, 730965915]; float-round warnings 46525122
+[1958s] pass 1 done
+done: 455053002 prime-norm points counted, 455053002 binned (match); total 1958s -> ../out/ctg/hist_CT785_1e10.bin
+=== field 148 2026-12-05T10:45:59-05:00
+field 148: regulator 1.6623, X = 1.000e10, 12 threads
+[219s] pass 0: 455046637 prime-norm points; rough candidates (z=[100, 1000, 2154]): [1201539792, 808598495, 734130458]; float-round warnings 0
+[367s] pass 1 done
+done: 455046637 prime-norm points counted, 455046637 binned (match); total 368s -> ../out/ctg/hist_CT148_1e10.bin
+=== field 321 2026-12-05T10:52:07-05:00
+field 321: regulator 2.5693, X = 1.000e10, 12 threads
+[426s] pass 0: 455040831 prime-norm points; rough candidates (z=[100, 1000, 2154]): [1167635193, 812772604, 729686618]; float-round warnings 0
+[780s] pass 1 done
+done: 455040831 prime-norm points counted, 455040831 binned (match); total 780s -> ../out/ctg/hist_CT321_1e10.bin
+=== field 404 2026-12-05T11:05:08-05:00
+field 404: regulator 3.7599, X = 1.000e10, 12 threads
+[1357s] pass 0: 455047688 prime-norm points; rough candidates (z=[100, 1000, 2154]): [1169815314, 804490719, 732013860]; float-round warnings 325757663
+[2696s] pass 1 done
+done: 455047688 prime-norm points counted, 455047688 binned (match); total 2696s -> ../out/ctg/hist_CT404_1e10.bin
+=== field 316 2026-12-05T11:50:04-05:00
+field 316: regulator 3.9135, X = 1.000e10, 12 threads
+[910s] pass 0: 455048793 prime-norm points; rough candidates (z=[100, 1000, 2154]): [1155306756, 803789121, 733306518]; float-round warnings 0
+[1660s] pass 1 done
+done: 455048793 prime-norm points counted, 455048793 binned (match); total 1661s -> ../out/ctg/hist_CT316_1e10.bin
+=== ALL DONE 2026-12-05T12:17:45-05:00

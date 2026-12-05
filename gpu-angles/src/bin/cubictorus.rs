@@ -72,9 +72,11 @@ fn main() {
         l2 = v("l2");
         let qq = js.find("\"q\": ").map(|i| { let r = &js[i + 5..]; r[..r.find(',').unwrap()].trim().parse::<u64>().unwrap() }).unwrap();
         general = js.contains("\"general\": true");
-        if general {
+        {
             let pl = jarr(&js, "poly");
             poly = [pl[1] as i64, pl[2] as i64, pl[3] as i64];
+        }
+        if general {
             let dd = js.find("\"disc\": ").map(|i| { let r = &js[i + 8..]; r[..r.find(',').unwrap()].trim().parse::<u64>().unwrap() }).unwrap();
             modulus = 0;
             disc = dd;
@@ -95,6 +97,7 @@ fn main() {
             let e = emb_th(t, u[0], u[1], u[2]);
             [2.0 * e[0].abs().ln(), 2.0 * e[1].abs().ln(), 2.0 * e[2].abs().ln()]
         };
+        poly = if field == 7 { [1, -2, -1] } else { [0, -3, 1] };
         th = t;
         l1 = lg(u1);
         l2 = lg(u2);
@@ -202,11 +205,20 @@ fn main() {
                         continue;
                     }
                     let nf = e[0] * e[1] * e[2];
-                    if nf > xf + 0.5 || nf < 2.5 {
+                    if nf > xf * 1.000001 + 5.0 || nf < 1.0 {
                         continue;
                     }
-                    let nn = nf.round() as u64;
-                    if (nf - nn as f64).abs() > 0.05 {
+                    // exact norm from the multiplication matrix in i128 (float product loses integer accuracy for large regulators)
+                    let nn_f = nf.round() as u64;
+                    let (pp, qq, rr) = (poly[0] as i128, poly[1] as i128, poly[2] as i128);
+                    let (ai, bi, ci) = (a as i128, b as i128, c as i128);
+                    let m00 = ai; let m01 = -rr * ci; let m02 = -rr * (bi - pp * ci);
+                    let m10 = bi; let m11 = ai - qq * ci; let m12 = -rr * ci - qq * (bi - pp * ci);
+                    let m20 = ci; let m21 = bi - pp * ci; let m22 = (ai - qq * ci) - pp * (bi - pp * ci);
+                    let ne = m00 * (m11 * m22 - m12 * m21) - m01 * (m10 * m22 - m12 * m20) + m02 * (m10 * m21 - m11 * m20);
+                    if ne < 3 || ne > x as i128 { if (nf - nn_f as f64).abs() > 0.05 { bad_round.fetch_add(1, Ordering::Relaxed); } continue; }
+                    let nn = ne as u64;
+                    if nn != nn_f {
                         bad_round.fetch_add(1, Ordering::Relaxed);
                     }
                     if nn < 3 || nn > x || nn % 2 == 0 {
