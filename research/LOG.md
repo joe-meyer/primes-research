@@ -263,3 +263,4 @@ quartictorus now takes --params (theta roots or a 4x4 integral-basis embedding m
 ## 2026-12-05 - Quartic offset profile (existing data)
 
 ct_hecke_qdelta.py: delta(|m| bin) for Q(zeta_16)^+ at X = 1e8, 1e9, 1e10. The offset is not constant: about +0.5..+1.4 below |m| = 24, +1.2..+1.4 at [24,32), +1.5..+1.7 at [32,48), +1.6..+2.0 at [48,64) (1e9, 1e10), noise about +-0.3 per bin. It grows with X at fixed |m| in the top bins (1e8: 1.1-1.6; 1e10: 1.95-2.0) but does not collapse onto pred. C15 corrected; C17's cusp-rounding explanation doubted (smoothing lowers the min, data lie above it). Prediction (c) added to I11b before the conductor-17 data exist.
+- ct_hecke_xdelta.py: cubic delta profile at 1e9 vs 1e10 (fields 7, 473): no growth with X at equal pred (1e10 equal or lower), so the quartic's growth with X at fixed |m| (C15 correction) is a quartic-specific feature. C17 addendum written.
