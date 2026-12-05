@@ -13,3 +13,15 @@
          h=2: 6.31, 6.24; h=3: 5.71, 5.99; h=4: 5.73; h=5: 5.43 (class number 1: 6.27 +- 0.14). Not a window artifact.
          Hypothesis: complex class characters carry a lower constant (by ~1), real ones do not. Test: Z/2xZ/2 (D=-84,-120,
          -132,-195, all real) must show NO drop; cyclic Z/4 (D=-55,-56,-68,-39) must drop ~0.5. Queued on laptop (run_cn2.sh).
+- 00:29  PRE-REGISTERED PREDICTIONS (written before the queued fields finish). Constant c = kappa + ln Q; class number 1: 6.23-6.27
+         (field sd 0.14, so a prediction is only distinguishable from "no change" by more than ~0.3).
+         Models fitted on the first 15 fields: M2 c = c1 - 0.83 (h-r)/h (complex characters only; chi2 12.8/13),
+         M4 c = c1 - 0.46 ln(h/r) (chi2 12.1/13), M1 c = c1 - 0.39 ln h (17.3), M3 c = c1 - 0.64 (h-1)/h (21.7), M0 none (52.2).
+         r = 2^(t-1) real characters (t = number of distinct primes dividing D); h = class number.
+         Predictions (M2 | M4 | M1 | M3), c values (c1 = 6.23):
+           Z/2 x Z/2, all characters real:  D=-84, -120, -132, -195 (h=4, r=4):  6.23 | 6.23 | 5.7 | 5.7   <- discriminating
+           cyclic Z/4:                      D=-55, -56, -68 (h=4, r=2):          5.81 | 5.91 | 5.7 | 5.7
+           h=3:   D=-59, -83:   5.68 | 5.72 | 5.7 | 5.7       h=5: D=-79, -103: 5.57 | 5.49 | 5.5 | 5.6
+           h=6:   D=-87, -104:  5.68 | 5.72 | 5.5 | 5.7       (r=2)
+           h=7:   D=-71:        5.52 | 5.33 | 5.4 | 5.7       h=8: D=-95: 5.61 | 5.27 | 5.3 | 5.7       h=10: D=-119: 5.57 | 5.17 | 5.1 | 5.7
+         Queued: laptop run_cn2.sh (-84 -55 -120 -68 -132 -56 -195 -59 -83 -79 -103 -87), desktop run_cn3 after run_cn (-71 -95 -119 -104).
