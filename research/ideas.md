@@ -210,7 +210,7 @@ The one genuine "search tool" question (L11) is untouched by anything we have, a
 | E4 | Walsh-Hadamard spectrum, 2^26 masks | Null beyond residues | C5 | 14:20 |
 | E5 | Layout tester (spiral, hex, triangle, 3D) | Visibility only | C6 | 14:45 |
 | E6 | Fit on first 20 primes, score 21-1000 | No exact predictor; Cipolla best | C7 | 15:30 |
-| E7 | Exact-norm reruns (621, 404, 733, 568, 756) | **Running** on host1/host2 | C9, C2, C3 | pending |
+| E7 | Exact-norm reruns (621, 404, 733, 568, 756) | 404 done: exact == float bit-for-bit (so R <= ~4.1 float runs are probably fine); 733, 568, 756 still running; 564 and 756 are the float runs that may matter | C9, C2, C3 | 2026-12-05 |
 | E9 | Quartic test I11 and S_R law I12, existing histograms, predictions registered first | I11 partly passed (offset), I12 mostly passed | C15, C16 | 2026-12-05 |
 | E8 | Conductor law: S_primes(m) vs ln C(m)/ln X_r on 17 existing cubic histograms (no new compute) | Parameter-free fit, slope ~1.03, rms 0.03 | C13, C12 | 2026-12-05 |
 

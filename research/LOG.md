@@ -238,3 +238,10 @@ Both predictions and pass/fail criteria were written into ideas.md and pushed (2
 I11, Q(zeta16)+ (ct_hecke_quartic.py): slopes 1.013-1.184, intercepts within +-0.055, rms 0.060-0.067 over 9 runs (X = 1e8, 1e9, 1e10; rings 0-2). By the criteria set in advance (slope 1.0 +- 0.1, rms < 0.06) this is not a pass; 3 of 9 runs exceed the fail line (slope > 1.15). Shape/D dependence hold (no-ln D rms 0.40-0.52). Post-hoc: delta = <S ln X_r - ln C> = +1.0..+1.4 (quartic) vs +0.41 +- 0.09 (16 cubic fields), constant across X, ring, D, R. Reported as a partial pass with an unexplained rank-dependent offset, not as a confirmation.
 I12 (ct_hecke_SR.py): S_R = a pred^b, b = 2.15-2.42, a = 1.15-1.23 over fields 7, 148, 473 and rings 0-1; two of six runs have b above the pre-registered band (2.42, 2.37 > 2.3), none near the fail line b < 1.5.
 Reruns 404/733/568/756 still running (monitor re-armed, nothing yet).
+
+## 2026-12-05 - Exact-norm rerun of field 404 (host2) vs the old float-norm run
+
+Exact rerun of 404 (R = 3.76, X = 1e10, M = 2048) finished: 455,047,688 prime-norm points, exact-run 'float-round warnings' 327; the old float run logged 325,757,663 such warnings. The two histograms are **bit-identical** in every cell of ring 0 for all four sets (primes, z100, z1000, z2154: 0 differing cells; counts lists equal), and delta_404 agrees to 0.00 at all K (max |diff| 0.000). So the float warnings did not change a single bin for 404.
+Consequence (inference, not verified for those fields): fields with regulator at or below about 4.1 and run on the same float code (473 R = 2.84, 469 R = 3.85, 785 R = 4.10, 316, 321, 148) probably need no exact rerun. Still unknown: 564 (R = 5.40, same size as 621) and 756 (float run still in progress on host1, > 5.5 h). The out/ctg copy of 621 is bit-identical to the exact ctgx copy, so it tells nothing about float vs exact there.
+The prime-side conductor law (C13) never depended on this: prime histograms are exact in both runs.
+Watcher still running for 733 (host2), 568 and 756 (host1).
