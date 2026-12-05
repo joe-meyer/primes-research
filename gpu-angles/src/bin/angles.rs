@@ -22,10 +22,12 @@ struct Args {
     seed: u32,
     out: String,
     cpu_check: bool,
+    threads: usize,
+    slice_work: u64,
 }
 
 fn parse() -> Args {
-    let mut a = Args { disc: -4, x: 1_000_000_000, bins_log2: 24, rings: 6, z: vec![100, 1000], band_log2: 30, seed: 1, out: "../out/gpu".into(), cpu_check: false };
+    let mut a = Args { disc: -4, x: 1_000_000_000, bins_log2: 24, rings: 6, z: vec![100, 1000], band_log2: 30, seed: 1, out: "../out/gpu".into(), cpu_check: false, threads: 0, slice_work: 100_000_000 };
     let v: Vec<String> = std::env::args().skip(1).collect();
     let mut i = 0;
     while i < v.len() {
@@ -44,6 +46,8 @@ fn parse() -> Args {
             "--band-log2" => a.band_log2 = val.parse().expect("--band-log2"),
             "--seed" => a.seed = val.parse().expect("--seed"),
             "--out" => a.out = val,
+            "--threads" => a.threads = val.parse().expect("--threads"),
+            "--slice-work" => a.slice_work = val.parse::<f64>().expect("--slice-work") as u64,
             other => panic!("unknown argument {other}"),
         }
         i += 2;
@@ -61,7 +65,7 @@ fn main() {
     let bins: u64 = 1 << args.bins_log2;
     let hist_words = rings1 as u64 * sets as u64 * bins;
     let l_odds: u64 = 1 << args.band_log2;
-    let threads = std::thread::available_parallelism().map(|n| n.get()).unwrap_or(8);
+    let threads = if args.threads > 0 { args.threads } else { std::thread::available_parallelism().map(|n| n.get()).unwrap_or(8) };
     let t_start = Instant::now();
 
     // GPU
@@ -169,8 +173,8 @@ fn main() {
             gpu.queue.write_buffer(&rough_buf, 0, bytemuck::cast_slice(&rbits));
         }
         let rows = field.rows(hi) as u32;
-        let gx = rows.clamp(1, 65535);
-        let gy = rows.div_ceil(gx).max(1);
+        let slices = field.slices(lo, hi, args.slice_work);
+        let (mut gx, mut gy);
         let mut params = [0u32; 64];
         params[0] = lo as u32;
         params[1] = (lo >> 32) as u32;
@@ -186,18 +190,27 @@ fn main() {
         params[11] = rows;
         params[12] = 0;
         params[13] = args.seed;
-        params[14] = gx;
-        params[15] = band;
-        // pass 0: counts
-        gpu.queue.write_buffer(&pbuf, 0, bytemuck::cast_slice(&params));
+        // pass 0: counts, one short dispatch per slice of rows
         gpu.queue.write_buffer(&count_buf, 0, bytemuck::cast_slice(&vec![0u32; ncount as usize]));
-        let mut enc = dev.create_command_encoder(&Default::default());
-        {
-            let mut p = enc.begin_compute_pass(&Default::default());
-            p.set_pipeline(&pipeline);
-            p.set_bind_group(0, &bg, &[]);
-            p.dispatch_workgroups(gx, gy, 1);
+        for &(r0, r1) in &slices {
+            let n = r1 - r0;
+            gx = n.clamp(1, 65535);
+            gy = n.div_ceil(gx).max(1);
+            params[11] = r1;
+            params[14] = gx;
+            params[15] = r0;
+            gpu.queue.write_buffer(&pbuf, 0, bytemuck::cast_slice(&params));
+            let mut enc = dev.create_command_encoder(&Default::default());
+            {
+                let mut p = enc.begin_compute_pass(&Default::default());
+                p.set_pipeline(&pipeline);
+                p.set_bind_group(0, &bg, &[]);
+                p.dispatch_workgroups(gx, gy, 1);
+            }
+            gpu.queue.submit([enc.finish()]);
+            gpu.wait().expect("wait (pass 0)");
         }
+        let mut enc = dev.create_command_encoder(&Default::default());
         enc.copy_buffer_to_buffer(&count_buf, 0, &count_stage, 0, ncount * 4);
         gpu.queue.submit([enc.finish()]);
         let c = gpu.read_back(&count_stage, ncount * 4).expect("counters");
@@ -218,16 +231,24 @@ fn main() {
         }
         // pass 1: histograms
         params[12] = 1;
-        gpu.queue.write_buffer(&pbuf, 0, bytemuck::cast_slice(&params));
-        let mut enc = dev.create_command_encoder(&Default::default());
-        {
-            let mut p = enc.begin_compute_pass(&Default::default());
-            p.set_pipeline(&pipeline);
-            p.set_bind_group(0, &bg, &[]);
-            p.dispatch_workgroups(gx, gy, 1);
+        for &(r0, r1) in &slices {
+            let n = r1 - r0;
+            gx = n.clamp(1, 65535);
+            gy = n.div_ceil(gx).max(1);
+            params[11] = r1;
+            params[14] = gx;
+            params[15] = r0;
+            gpu.queue.write_buffer(&pbuf, 0, bytemuck::cast_slice(&params));
+            let mut enc = dev.create_command_encoder(&Default::default());
+            {
+                let mut p = enc.begin_compute_pass(&Default::default());
+                p.set_pipeline(&pipeline);
+                p.set_bind_group(0, &bg, &[]);
+                p.dispatch_workgroups(gx, gy, 1);
+            }
+            gpu.queue.submit([enc.finish()]);
+            gpu.wait().expect("wait (pass 1)");
         }
-        gpu.queue.submit([enc.finish()]);
-        gpu.wait().expect("wait");
         gpu.check_health().expect("device health");
         t_gpu += tg.elapsed().as_secs_f64();
         let done = band + 1;

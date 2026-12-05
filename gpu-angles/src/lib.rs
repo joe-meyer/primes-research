@@ -69,6 +69,41 @@ impl Field {
     }
 }
 
+impl Field {
+    /// Cuts the lattice rows b = 1..=rows(hi) of the band [lo, hi) into slices [r0, r1) (0-based row
+    /// index, row = b - 1) of about `target` lattice points each, from the same bounds the kernel uses.
+    /// Windows' GPU watchdog (TDR) resets any single dispatch of more than about 2 s, so a band is run
+    /// as many short dispatches.
+    pub fn slices(&self, lo: u64, hi: u64, target: u64) -> Vec<(u32, u32)> {
+        let rows = self.rows(hi);
+        let sides = if self.sector { 1 } else { 2 };
+        let top = 4 * (hi - 1);
+        let mut out = Vec::new();
+        let (mut r0, mut acc) = (0u64, 0u64);
+        for r in 0..rows {
+            let b = r + 1;
+            let q = self.abs_d() * b * b;
+            if q <= top {
+                let smax = isqrt(top - q);
+                let smin = if 4 * lo > q { isqrt(4 * lo - q - 1) + 1 } else { 0 };
+                if smax >= smin {
+                    acc += (smax - smin + 1) * sides;
+                }
+            }
+            acc += 64;
+            if acc >= target {
+                out.push((r0 as u32, (r + 1) as u32));
+                r0 = r + 1;
+                acc = 0;
+            }
+        }
+        if r0 < rows {
+            out.push((r0 as u32, rows as u32));
+        }
+        out
+    }
+}
+
 /// Odd primes and 2 up to `limit` (simple sieve).
 pub fn primes_up_to(limit: u64) -> Vec<u32> {
     let n = limit as usize + 1;
@@ -151,7 +186,7 @@ pub fn mix3(a: u32, b: u32, c: u32) -> u32 {
 
 pub const KERNEL: &str = include_str!("kernel.wgsl");
 
-fn isqrt(v: u64) -> u64 {
+pub fn isqrt(v: u64) -> u64 {
     if v == 0 {
         return 0;
     }

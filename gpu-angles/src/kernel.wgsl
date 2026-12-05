@@ -95,7 +95,7 @@ fn isqrt(v: u64) -> u64 {
 
 @compute @workgroup_size(256)
 fn main(@builtin(workgroup_id) wg: vec3<u32>, @builtin(local_invocation_index) lid: u32) {
-    let row = wg.y * P[14] + wg.x;
+    let row = P[15] + wg.y * P[14] + wg.x;   // P[15] = first row of this slice
     let pass_ = P[12];
     for (var i = lid; i < RINGS1 * SETS; i = i + WG) { atomicStore(&wc[i], 0u); }
     workgroupBarrier();
