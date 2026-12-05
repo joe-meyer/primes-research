@@ -141,3 +141,10 @@
 ## 2026-12-05 ~13:20 ET - neighbour-conditional test at X=1e10; field 564
 - Q(zeta7)+ and D=473 at X=1e10 (M=2048, z=2154 raw): corr(x, neighbour excess) = -0.0003 at best (w=8-32 cells), 4-8 sigma below null redraws; at X=1e9 the same fields gave -0.0009..-0.0013. The effect is ~3x SMALLER at 10x larger X (R^2 ~ 1e-7). So the leftover neighbour dependence weakens with scale: even less useful for search at larger sizes. (Not yet separated from the fact that windows contain more candidates at larger X.)
 - D=564 (R=5.40): dy(K~30) = -2.25+-0.33 vs predicted -3.10 (shallower again; 7/7 out-of-sample).
+
+## 2026-12-05 ~14:20 ET - Walsh-Hadamard spectrum of the prime indicator (bit patterns vs primality)
+- `walsh_primes.py K Z`: FWHT over all 2^26 XOR bitmasks for primes in [2^25, 2^26) (1.9M primes), against a sieve null (integers coprime to primes <= Z, each prime with prob c/ln n; variance sum p(1-p)).
+- Raw spectrum: dominated by trivial masks (bit 0: primes are odd; popcount parity z ~ -23).
+- Residual, Z=31: 44 masks above |z|=12 (max 18.1): periodic bit patterns (period 7, 9, ...) = divisibility by primes 31<q<400 with small multiplicative order of 2 (e.g. 127: period 7). That is known sieve structure.
+- Residual, Z=400: rms z = 1.000, max |z| = 5.5 over 6.7e7 masks, nothing above 12; Z=1500: max 6.9 (smooth top-bit mask: mismatch of the c/ln n density model, not structure).
+- Conclusion: no bitmask correlates with primality beyond residues mod small primes and the smooth 1/ln n density. Consistent with Mauduit-Rivat (digit sums) and Bourgain/Maynard (prescribed digits); the full spectrum table appears new but the content is null, as predicted.
