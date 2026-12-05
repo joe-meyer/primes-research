@@ -226,3 +226,8 @@ Box statistic (ct_hecke_yK.py, field 621): predicted y(K) = (1/K^2) sum_{m != 0}
 Null: S_z2154 vs the same prediction has slope 0.66-0.94, intercept +0.07-0.25, i.e. the z-rough null is NOT Poisson and not described by this law; the primes-minus-null gap dy therefore needs a null model (next step).
 Caveats: sign characters ignored; heuristic input; unexplained +3%; histogram-level (FFT of M x M counts), single X = 1e10.
 Monitor b6rfgw2dl expired (30 min) with no events; hosts still show cubictorus processes running (404 on host2, 756 on host1); not re-armed yet.
+
+## 2026-12-05 - Anatomy of the sieve null (ct_hecke_null.py, raw histograms ctraw)
+
+Raw (unthinned) z-rough candidate histograms exist for fields 7, 148, 473 at X = 1e9 (z = 1000). P = primes (subset), R = all candidates, q = P/R = 0.603 (ring 0), 0.623-0.625 (ring 1). Per radial bin the thinned null equals (1-q) + q S_R to three decimals, as it must. Field 148 ring 0, |m| bins [8,12), [53,77), [351,512): pred 0.269, 0.550, 0.830; S_P 0.325, 0.553, 0.879; S_R 0.061, 0.261, 0.799; null 0.434, 0.555, 0.879. So the prime-minus-null gap is -0.11, 0.00, 0.00; it vanishes by |m| ~ 50-100 in this setting (z = 1000, X = 1e9, M = 1024) and for larger |m| primes are indistinguishable from random thinning of R. Rough numbers are much more rigid than primes at small |m|; the primes' own law (C13) is unchanged and still holds at X = 1e9 within 0.03-0.05 (S_P a few % above pred at the highest |m|).
+Open: S_R law. Idea: Dirichlet series of rough ideals = L(s, Xi) * prod_{p<z}(1 - Xi(p) p^-s) is entire for nontrivial Xi, so no zero terms; expect S_R ~ mean square of L times a sieve polynomial over the dyadic window.
