@@ -1,0 +1,278 @@
+# prime-patterns
+
+Pattern tests on consecutive prime gaps, each compared against null models so
+that sieve structure can be separated from anything else.
+
+## Setup
+
+- Three windows of width 1e9, at 1e9, 1e11 and 1e13: 47.4M, 39.5M and 33.4M primes.
+- Null models in the same windows:
+  - **Cramér**: each integer is "prime" independently, with probability 1/ln n.
+  - **Granville, z=100 and z=10,000**: only integers coprime to every prime up
+    to z can be chosen, with an acceptance probability set so the density is
+    exactly 1/ln n.
+  - **Shuffled**: the real gaps in random order.
+
+## Findings
+
+| Test | Primes | Sieve model (Granville z=10⁴) | Verdict |
+|---|---|---|---|
+| Hardy–Littlewood pair counts, d = 2..240 | observed/predicted within ±0.15% at every d and scale, consistent with counting noise | (n/a) | HL holds |
+| Gap histogram (multiples-of-6 spikes) | matches model within ~0.5% for g ≤ 80 | same | sieve structure |
+| Consecutive equal gaps (g, g) | 0.47–0.49× the independent rate | 0.47–0.49× | sieve structure |
+| Repeated gaps 24 and 30 specifically | \|z\| ≤ 1.5 vs model at all scales | (n/a) | no extra avoidance (contradicts the Prime-Helix claim) |
+| Full lag matrix (g(n), g(n+1)), 700 cells | χ² consistent with noise (p = 1, 1, 0.54) | (n/a) | no structure beyond the sieve |
+| Lag-1 autocorrelation of g/ln p | −0.0288, −0.0233, −0.0188 | −0.0290, −0.0232, −0.0188 | within 1σ at every scale |
+| Decay \|ρ₁\| ~ (ln p)^−c | c = 1.23 | c = 1.24 (z=100: 1.30) | sieve structure; agrees with reddoma742's c = 1.28 ± 0.05 |
+| Recurrence determinism (DET) | 3–4σ **below** shuffled gaps | matches primes (\|t\| ≤ 2) | sieve-induced anticorrelation lowers DET |
+
+The model with z=100 misses about 10% of the lag-1 autocorrelation, and the
+z=10⁴ model recovers it. The autocorrelation therefore comes from sieving by
+mid-sized primes too, not only by 2, 3 and 5. Nothing in these tests needs
+anything beyond a sieve by primes up to 10⁴ plus the 1/ln n density.
+
+**Side result.** With Mertens' constant c_z = ∏ p/(p−1), the z=10⁴ model near
+1e9 came out 3.2% too sparse. Its candidate density follows Buchstab's
+function, e^γ·ω(u) with u = ln n / ln z ≈ 2.25, which gives 0.968. This is the
+mechanism behind Maier's theorem. The model now sets its acceptance
+probability from the measured candidate count.
+
+## A Hardy–Littlewood formula for the gap autocorrelation
+
+`hl_acf.py` and `hl_analyze.py` test a closed-form prediction with no
+fitted parameters.
+
+**Derivation (heuristic).** Under Hardy–Littlewood, Montgomery and
+Soundararajan (2004) give the variance of prime counts in (x, x+H], with
+L = ln x:
+
+    Var ≈ (H/L)(1 − (ln H − B)/L),    B = 1 − γ − ln 2π ≈ −1.4152
+
+For a sum of k consecutive gaps S_k, point-process duality gives
+Var(S_k) ≈ L²·Var(count in an interval of length kL) = kL(L − ln k − ln L + B).
+Since Var(S_k) = k·σ² + 2Σ_{j<k}(k−j)c_j, the lag-k covariance c_k is half the
+second difference in k. Only the −L·k ln k term has curvature, so:
+
+    Cov(g_n, g_{n+k}) ≈ −L/(2k)
+    Var(g)            ≈ L(L − ln L + B)
+    ρ_k               ≈ −1 / (2k(L − ln L + B))
+
+**Measured, 10⁸ to 10¹³** (see `out/hl_acf_summary.md`):
+
+- **The 1/k tail holds.** k·Cov/L = −0.50 within error bars from lag 4 to lag
+  1000, at all six scales.
+- **Small lags are low.** At lags 1–3 it is −0.465, about 7% short, at every
+  scale.
+- **ρ₁** is 0.945–0.963 × the prediction from 10⁸ to 10¹³.
+- **Var(g)** is 2–4% below the prediction. The shortfall is roughly −0.56·L.
+- **reddoma742's fitted exponent is explained.** Averaged over their range,
+  10⁴–10⁹, the formula's local exponent d ln|ρ₁|/d ln L = (L−1)/(L − ln L + B)
+  is 1.32. They fitted c = 1.28 ± 0.05. The exponent is not a constant; it
+  drifts toward 1 as L grows.
+
+The autocorrelations sum to a divergence, Σρ_k ~ −ln K / (2L), so prime gaps
+have weak long-range memory. This is the gap-side view of the −H ln H term in
+the Montgomery–Soundararajan variance.
+
+**Prior work: Rubino (Zenodo 20558075, June 2026, unrefereed).** His 72-page
+manuscript overlaps heavily with this section:
+
+- **Variance:** an empirical master formula, V = L² − L ln(2πL) + κL + …, with
+  fitted constants. It is more accurate than our L(L − ln L + B).
+- **Envelope:** an empirical 1/k envelope, α = 0.998 ± 0.02, and a heuristic
+  eq. (15), C(k,L) ≈ −[1 + ln(2πL)/L]/(2kL). To first order that is the formula
+  above.
+
+The one real disagreement is his Theorem 5.1 (tagged empirical and heuristic):
+−C(k,L)·kL → γ − γ²/π ≈ 0.471 for every k. His own eq. (15), and the derivation
+above, give 1/2 for large k. `rubino_compare.py` tests this:
+
+1. **Large k.** Pooled over our five 1e9-wide windows (L = 21–30), k·Cov/L for
+   k ≥ 4 is −0.4945 ± 0.0028, with no drift in L. That is consistent with −1/2
+   and about 8σ from −0.471.
+2. **Lag 1 has its own constant.** k·Cov/L = −0.4652 ± 0.0014, flat across scales
+   (χ² 2.3/4). It is close to his 0.471 but about 4σ from it.
+3. **His windows bias the covariances upward.** He centres each unit-width log
+   window, [e^(L−½), e^(L+½)], on its global mean. The mean gap drifts by ±½
+   across that window, which adds Var(ln p) ≈ 0.08 to every covariance. In his
+   units the bias is k·L·Var(ln p)/V. Re-creating his window at L = 21 reproduces
+   his variance exactly (338.237 vs his 338.2376). Measured and predicted bias
+   agree to 4 decimals at every lag tested, from 1 to 60.
+4. **His table, corrected.** Removing that bias from his published L = 29 table
+   (`out/8_rubino_comparison.png`) gives mean k·Cov/L = −0.498 over k = 4–30, and
+   −0.467 at k = 1. That matches our numbers. His oscillation ("tower") around
+   the envelope survives the correction. Our per-lag errors are too large to test
+   it.
+5. **His high-lag code** (`cov_highk_parallel.py`) uses the same window and global
+   mean, so C(k) there carries a constant positive offset, Var(ln p)/V ≈ 1.15e-4
+   at L = 29. At k ≳ 100 that exceeds the true |C|. His de-enveloping removes a
+   quadratic in log d, which does not exactly cancel the offset. Whether this
+   affects the tower results has not been checked here.
+
+## The lag-1 constant
+
+- **First-order theory gives exactly −1/2** (`lag1_theory.py`). Write the Palm
+  density of (g_n, g_{n+1}) to first order in 1/L, with the smoothed
+  Montgomery–Soundararajan pair deficit −½ ln r. Then Cov/L = E[(a−1)(b−1)H(a+b)]
+  with a, b ~ Exp(1). The three-point, emptiness and pair-cumulant terms each
+  give exactly −1/6. The short-range ln L piece drops out.
+- **Testing at larger L** (`granville_virtual.py`). The measured −0.465 at
+  L = 19–30 has to come from higher order. To check, the Granville model (z =
+  10⁴) is run at a "virtual" scale L on real integers near 10¹². Its correlations
+  are exactly Hardy–Littlewood with the singular series truncated at z. At L = 25
+  it reproduces the primes (−0.464). Each L uses 40 windows of 10⁹ integers:
+
+  | L | 25 | 50 | 100 | 200 |
+  |---|---|---|---|---|
+  | lag-1 k·Cov/L | −0.4640 ± 0.0005 | −0.4710 ± 0.0016 | −0.482 ± 0.005 | −0.496 ± 0.014 |
+
+- **Conclusion.** The offset shrinks as L grows, so a constant −0.464 is rejected
+  (4.4σ at L = 50, 3.8σ at L = 100). Under Hardy–Littlewood the lag-1 constant
+  tends to −1/2, like every other lag. The −0.465 seen in real primes is a
+  finite-L correction. Its decay is roughly (ln L)²/L to L^−½; the coefficient
+  is not derived here. Rubino's lag-1 limit γ − γ²/π ≈ 0.471 is passed by
+  L = 100–200.
+
+## Angles of Gaussian primes (`gaussian_angles.py`, `gaussian_report.py`)
+
+**Setup.** Prime ideals of Z[i] with norm ≤ X, inert primes excluded. Angles are
+θ ∈ (0, π/2), with both conjugates included, studied as φ = 4θ on the circle.
+This follows the Rudnick–Waxman (RW) convention.
+
+**Null models.** All match the prime density per radius bin and keep the
+θ ↔ π/2 − θ mirror symmetry:
+
+- Poisson.
+- 2D Cramér: random visible lattice points of odd norm.
+- 2D Granville: visible lattice points whose norm is coprime to P(z), kept
+  independently, for z = 100 and z = 1000.
+
+At X = 10⁹ there are N = 50.8M angles (`out/9_gaussian_number_variance_1e9.png`).
+
+**Results.**
+
+- **Small arcs (m ≲ 10³ expected points).** Primes give Var/mean ≈ 0.88, below
+  Poisson. That is a lattice effect: a sparse subset of a very regular set. The
+  z = 1000 sieve model reproduces it to within about 0.01 up to m ≈ 6×10³; the
+  z = 100 model departs from m ≈ 60. Lattice "Farey holes" around low-height
+  rational directions dominate the local spacing statistics in every lattice
+  model, so full-disk spacing histograms and gap autocorrelations are not clean
+  tests.
+- **Large arcs (m ≳ 2√N ≈ 1.4×10⁴).** The primes keep getting more rigid
+  (0.55, 0.45, 0.36, 0.27, 0.21 at m = 3.4×10⁴ … 1.2×10⁶). The z = 1000 model
+  levels off at about 0.56–0.6, the z = 100 model at about 0.65–0.7, and 2D
+  Cramér does not drop at all.
+- **A provable floor.** By the law of total variance, any model that keeps
+  candidates independently with probabilities p_i has Var/mean ≥ 1 − Σp_i²/Σp_i.
+  For these candidate sets the floor is 0.37 (z = 1000) and 0.57 (z = 100). The
+  primes fall below the z = 1000 floor for m ≳ 2×10⁵: 0.27 ± 0.04 at K = 105
+  arcs and 0.21 ± 0.05 at K = 43.
+- **What the floor means.** Matching the primes there would need acceptance
+  above about 0.8, i.e. candidates that are almost all primes (z close to √X),
+  which makes the comparison circular.
+- **Interpretation.** This is consistent with RW's account that large-scale
+  angular rigidity comes from zeros of Hecke L-functions. That structure lies
+  beyond sieve plus lattice, and here its onset is measured at about m ≈ 2√N.
+
+**Caveats.**
+
+- Each variance comes from one realization, so the precision is only about
+  √(2/K) for K arcs.
+- Neighbouring m values share data.
+- The floor argument covers independent-selection models over a fixed candidate
+  set. It says nothing about models with correlated selection.
+
+## Caveats
+
+- The per-cell z-scores use Poisson variance. Overlapping consecutive pairs
+  make that slightly conservative (std(z) is 0.8–1.0, not 1).
+- RQA uses an embedding dimension of 3, a delay of 1, and a max-norm threshold
+  of 0.3·ln X. A single parameter choice was tested.
+- A z=10⁴ model is only a partial sieve. Agreement shows that the effects come
+  from primes up to 10⁴, not that larger primes contribute nothing.
+
+## Running
+
+```
+# Part 1: null models for real-line gaps (windows at 1e9, 1e11, 1e13)
+python experiments.py          # about 7 minutes, ~5 GB RAM; writes out/results_*.json
+python plots.py                # charts 1–5 and out/summary.md
+python stats_check.py          # significance tests
+python experiments.py --quick  # small windows, for smoke tests
+
+# Part 2: gap autocorrelation vs Hardy–Littlewood
+python hl_acf.py               # ACF to lag 1000 at 1e6..1e13 -> out/hl_acf.json
+python hl_analyze.py           # charts 6–7, out/hl_acf_summary.md
+python lag1_theory.py          # first-order lag-1 integral (= -1/2)
+python granville_virtual.py 40 # Granville model at virtual L = 25..200 (~6 min)
+
+# Part 3: Rubino comparison (needs his Zenodo package extracted; path as argument)
+python rubino_compare.py
+python rubino_chart.py <path-to-extracted-Rubino_spectral_gaps_repro>
+
+# Part 4: Gaussian-prime angles
+python gaussian_angles.py 1e9          # ~8 min, ~20 GB RAM
+python gaussian_angles.py 1e10 --lean  # streaming, ~30–60 min, ~30 GB RAM
+python gaussian_report.py 1e9          # floors + chart 9
+```
+
+Needs numpy, scipy, numba and matplotlib (pypdf only to read Rubino's PDF).
+Rubino's package: https://zenodo.org/records/20558075, file
+`Rubino_spectral_gaps_repro.zip`, md5 2490b59d76cf9acf929cba0e543a1b31.
+
+## Literature and prior work checked
+
+- **Visual and statistical patterns in primes.** Ulam and Sacks spirals,
+  Hardy–Littlewood Conjecture F, Chebyshev bias (Rubinstein–Sarnak 1994),
+  Lemke Oliver–Soundararajan 2016, Goldbach's comet, Montgomery–Dyson pair
+  correlation, Maier 1985, and Benford's law for primes. All are well studied.
+- **GitHub, December 2026.**
+  - reddoma742/prime-gaps-autocorrelation: lag-1 ρ₁ fits (log p)^−1.28, with no
+    null model. Explained here: the exponent drifts toward 1.
+  - ninjas1337/Prime-Helix: claims extra avoidance of repeated gaps 24 and 30.
+    Not reproduced here, with |z| ≤ 1.5.
+  - polancodf2024/primes-residues: says sequential structure is explained by
+    density and the marginal gap distribution. Consistent with these results.
+  - No recurrence-plot or RQA analysis of prime gaps was found anywhere.
+- **Gap autocorrelation formula.** No source states ρ_k ≈ −1/(2k(L − ln L + B))
+  explicitly. Rubino (Zenodo 20558075, unrefereed) has the empirical 1/k envelope
+  and a heuristic eq. (15) that agrees to first order. His k-independent
+  constant γ − γ²/π is contradicted here (see above).
+- **Gaussian angles.** Rudnick–Waxman (arXiv:1705.07498) give the variance
+  conjecture and the minimal-gap lemma. Chen et al. (arXiv:1901.07386) give a
+  refined conjecture via the Ratios Conjecture. Huang–Liu–Rudnick
+  (arXiv:1903.04005) cover almost all narrow sectors. No numerical study of
+  consecutive-angle gaps, or of sieve models against Hecke rigidity, was found.
+
+## Novelty assessment (honest)
+
+- **Part 1.** Not new. Every pattern tested is sieve structure plus 1/ln density.
+- **Parts 2–3.** The derivation is standard (Montgomery–Soundararajan plus
+  point-process duality). New contributions are modest:
+  - the explicit gap-autocorrelation law, tested at 10⁸–10¹³;
+  - the explanation of reddoma742's fitted exponent;
+  - the window-drift bias in Rubino's covariances;
+  - the virtual-L method showing lag 1 tends to −1/2.
+
+  That is a short note or comment, not a paper on its own.
+- **Part 4.** The most promising: sieve and lattice models reproduce the
+  angular statistics only up to arc sizes of about 2√N. Beyond that, primes
+  break a provable independent-selection floor. This needs the robustness steps
+  below before it can be claimed.
+
+## Status and next steps (2026-12-04)
+
+- [ ] Gaussian angles at 10¹⁰ (`--lean`), running. Check that the
+  sieve-model departure moves to about 2√N (about 4×10⁴) and that primes go
+  further below the floor. Then run `gaussian_report.py 1e10`.
+- [ ] Match the sieve level across scales: z = X^(1/3), so z ≈ 2154 at 10¹⁰.
+- [ ] Use disjoint norm rings as independent realizations, to beat the √(2/K)
+  error at large arcs.
+- [ ] Implement Chen et al.'s weighted, smoothed statistic and test their
+  Conjecture 1.2. Needs the Section 9 constants from their paper.
+- [ ] Universality: Eisenstein integers Z[ω]; then function fields F_q[T].
+- [ ] Restate the angle results in hyperuniformity language (structure factor
+  S(k)).
+- [ ] Optional: derive the coefficient of the lag-1 finite-L correction.
+- [ ] Write-up, then expert feedback (Rudnick or Waxman). The user decides on
+  any outreach; a draft note to Rubino was offered but not written.

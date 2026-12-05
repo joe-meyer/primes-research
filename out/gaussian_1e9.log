@@ -1,0 +1,12 @@
+[19:45:09] X=1e+09: sieves ready (8s)
+[19:45:29] lattice points a<b: 159,154,994; prime lattice points: 25,423,491 (28s)
+[19:45:52]   z=100: 1 inner bins capped at p=1 (radius < 0.0005 R)
+[19:46:41] sets: primes=50,846,982, primes_thinned60=30,509,244, cramer2d=50,847,158, granville_z100=50,844,150, granville_z1000=50,849,842, rough_composites_z1000=30,497,400, poisson=50,846,982 (99s)
+[19:47:32]          primes: N=50,846,982 min gap=0.0324 P(s<0.05)=0.0092 var(s)=1.2950 acf1=+0.00470
+[19:48:15] primes_thinned60: N=30,509,244 min gap=0.0194 P(s<0.05)=0.0216 var(s)=1.1815 acf1=-0.00850
+[19:49:06]        cramer2d: N=50,847,158 min gap=0.0324 P(s<0.05)=0.0105 var(s)=1.3615 acf1=+0.01295
+[19:49:57]  granville_z100: N=50,844,150 min gap=0.0324 P(s<0.05)=0.0092 var(s)=1.3384 acf1=-0.00938
+[19:50:48] granville_z1000: N=50,849,842 min gap=0.0324 P(s<0.05)=0.0092 var(s)=1.3511 acf1=-0.01611
+[19:51:31] rough_composites_z1000: N=30,497,400 min gap=0.0194 P(s<0.05)=0.0248 var(s)=1.2204 acf1=-0.01833
+[19:52:22]         poisson: N=50,846,982 min gap=0.0000 P(s<0.05)=0.0487 var(s)=0.9993 acf1=-0.00008
+[19:52:22] done (440s)

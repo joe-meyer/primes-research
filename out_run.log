@@ -1,0 +1,14 @@
+[18:52:07] 227,655 base primes up to 3,162,437
+[18:52:12] X=1e9: 47,374,753 primes sieved in 4.9s
+[18:52:34]   granville z=100: 47,380,151 points (c_z=8.311) in 4.3s
+[18:52:39]   granville z=10000: 47,374,976 points (c_z=16.834) in 5.2s
+[18:54:29]   saved results for X=1e9
+[18:54:34] X=1e11: 39,475,591 primes sieved in 5.4s
+[18:54:55]   granville z=100: 39,467,638 points (c_z=8.311) in 3.9s
+[18:55:00]   granville z=10000: 39,469,819 points (c_z=16.262) in 5.0s
+[18:56:45]   saved results for X=1e11
+[18:56:51] X=1e13: 33,405,006 primes sieved in 6.2s
+[18:57:12]   granville z=100: 33,404,940 points (c_z=8.311) in 4.0s
+[18:57:17]   granville z=10000: 33,401,871 points (c_z=16.428) in 5.0s
+[18:58:02]   saved results for X=1e13
+[18:58:02] done
