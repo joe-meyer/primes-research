@@ -127,6 +127,10 @@ same arc-count variance statistic and the same null (Granville model at z = 2154
   **−1.47 ± 0.29 per ln R**; a conductor D_K/R² predicts a ratio of −2, found −1.7 ± 0.5. Against the single combination ln Q_real, Q_real = D_K(π/2R)²:
   slope **+0.64 ± 0.13** (K = 30, 5σ), +0.42 ± 0.09 (K = 300), +0.06 ± 0.08 (K = 3000), the same decay with K as in the imaginary case
   (χ² 34/28, 22/28, 14/28).
+Scaling check at X = 10¹¹ (d = 5, 13, 43, 97; 4.1·10⁹ prime-ideal points each, z = 4642 null, 2²⁴ bins): primes' slope in ln K 1.90 ± 0.03, 2.09 ± 0.10,
+1.93 ± 0.05, 2.05 ± 0.05; null-subtracted Δy at K = 30 / 300 is −1.1 ± 0.7 / −0.7 ± 0.3 (d=5), −2.9 ± 0.8 / −1.7 ± 0.5 (13), −4.0 ± 0.5 / −2.3 ± 0.3 (43),
+−4.0 ± 0.5 / −2.2 ± 0.3 (97), consistent with the 10¹⁰ values (the statistic should not depend on X). The slope of Δy(K=30) on ln Q over these four
+fields is 0.91 ± 0.26, closer to the imaginary value (≈1.0) than the 10¹⁰ fit; the 0.64 above is probably a finite-X effect.
 So the arithmetic rigidity of prime ideals is not special to imaginary quadratic fields: the same law with the same size of the discriminant coefficient
 holds on the hyperbolic circle of real quadratic fields, with the regulator playing the role of w. Caveats: 30 fields, class number 1 only, a single X,
 and the single-Q slope (0.64) is lower than the imaginary one (about 1.0), which I have not explained (the K=30 window may sit closer to the

@@ -86,3 +86,5 @@
 - 03:50  Real quadratic extended to 30 fields (added d=19,31,43,47,59,67,71,73,89,97 on the laptop, 2-3 min each; regulators to 11.5). Primes slope
          1.953+-0.024, null 1.313+-0.033. K=30: ln D_K +0.86+-0.21, ln R -1.47+-0.29 (ratio -1.7+-0.5, conductor D_K/R^2 predicts -2); vs ln Q_real
          +0.64+-0.13 (K=30), 0.42+-0.09 (K=300), 0.06+-0.08 (K=3000). REPORT 3.4b rewritten. (Earlier log timestamps in this section are approximate.)
+- 06:00  Real quadratic at X=1e11 (laptop, 20-50 min/field): d=5,13,43,97. Primes slope 1.90-2.09, dy(K=30) vs ln Q slope 0.91+-0.26 (4 fields); dy per field
+         consistent with the 1e10 values. REPORT 3.4b updated. Wrapping up: all queued experiments finished, repo committed.
