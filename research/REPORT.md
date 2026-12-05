@@ -152,6 +152,14 @@ at every one of the M² = 2048² positions (periodic), K = M/L boxes per side, y
 Prior art: equidistribution of prime ideals on tori (multi-dimensional Hecke, arXiv 1509.04378) and the spin of prime ideals (arXiv 1110.6331) exist; I found no variance
 measurement on a rank ≥ 2 torus. This search was shallow.
 
+**3.4c-bis Quartic field Q(ζ₁₆)⁺: rank-3 torus** (`quartictorus.rs`, `qt_analyze.py`; D = 2048, regulator 2.44, cyclotomic-unit lattice, count exactly 4 × split primes + 0 at 3·10⁶, 10⁸, 10⁹).
+X = 10⁹ (ring 0 has 2.5·10⁷ points, 128³ grid, K boxes per side): Δy = y(primes) − y(z = 2154 null) is −2.3 ± 0.6 at K³ = 41 boxes, −1.25 ± 0.17 at 621, −0.84 ± 0.16 at 1575,
+−0.22 ± 0.09 at 16,800 and zero (0.02 ± 0.04) at 2.6·10⁵. The rigidity again dies where the number of boxes reaches ~3.3 √N_ring (≈ 1.7·10⁴).
+Correction to an earlier guess of mine: I had predicted weak rigidity (|Δy| ≲ 1 everywhere) from the large discriminant; it is not weak. A caution on the 10⁸ pre-run
+(Δy −0.75 at K³ = 41): there the z = 2154 null is X^0.42, much deeper than the X^(1/3) matching used elsewhere, so it nearly coincides with the primes; use z ≈ X^(1/3) nulls only.
+Across ranks, at a fixed number of boxes B ≈ 600 the gap is ≈ 0 (circle, X = 10¹⁰), ≈ −1.7 (rank 2), −1.25 (rank 3): the rigidity is present in every dimension I could reach and is
+cut off by the number of boxes, not by the box side.
+
 **3.4d Diffraction (structure factor) of prime ideals on the rank-2 torus** (`ct_fourier.py`; Q(ζ₇)⁺ and Q(ζ₉)⁺ at X = 10¹⁰, 2048² grid, rings 0 and 3).
 S(m) = |Σ e^{−2πi m·x}|²/N from the point histogram (Poisson = 1; values at |m| above ~500 are depressed by the binning). Results:
 - **No Bragg peaks.** The largest S over ~1.3·10⁶ modes at |m| > 20 is 14–16× the mean, as expected for exponential speckle (ln of the number of modes ≈ 15), for the primes and the

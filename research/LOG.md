@@ -98,3 +98,5 @@
          laptop Q(zeta7)+/Q(zeta9)+ at 1e11, desktop Q(zeta16)+ quartic (rank 3) at 1e9.
 - 09:10  Fourier / diffraction of the rank-2 torus point sets (ct_fourier.py, Q(zeta7)+, Q(zeta9)+, 1e10): no Bragg peaks (max S ~ speckle expectation), strong suppression at
          |m| <~ 100 relative to the sieve model (0.06-0.3 vs 0.25-0.6), hits the null near |m| ~ 100-150. Consistent with the variance results; 1D prime diffraction is also diffuse (arXiv 2406.13687).
+- 09:00  Quartic Q(zeta16)+ at 1e9 (desktop, 24 min): count EXACT; dy(primes - z2154) = -2.3+-0.6 (K^3=41), -1.25+-0.17 (621), -0.22+-0.09 (1.7e4), 0 beyond 3e4 boxes.
+         My guess ("weak, within -1") was wrong; the 1e8 pre-run used a null (z=2154=X^0.42) that is too deep (almost equals the primes). REPORT 3.4c-bis. Desktop now runs cubic q=79 at 1e10.
