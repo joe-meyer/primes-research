@@ -231,3 +231,10 @@ Monitor b6rfgw2dl expired (30 min) with no events; hosts still show cubictorus p
 
 Raw (unthinned) z-rough candidate histograms exist for fields 7, 148, 473 at X = 1e9 (z = 1000). P = primes (subset), R = all candidates, q = P/R = 0.603 (ring 0), 0.623-0.625 (ring 1). Per radial bin the thinned null equals (1-q) + q S_R to three decimals, as it must. Field 148 ring 0, |m| bins [8,12), [53,77), [351,512): pred 0.269, 0.550, 0.830; S_P 0.325, 0.553, 0.879; S_R 0.061, 0.261, 0.799; null 0.434, 0.555, 0.879. So the prime-minus-null gap is -0.11, 0.00, 0.00; it vanishes by |m| ~ 50-100 in this setting (z = 1000, X = 1e9, M = 1024) and for larger |m| primes are indistinguishable from random thinning of R. Rough numbers are much more rigid than primes at small |m|; the primes' own law (C13) is unchanged and still holds at X = 1e9 within 0.03-0.05 (S_P a few % above pred at the highest |m|).
 Open: S_R law. Idea: Dirichlet series of rough ideals = L(s, Xi) * prod_{p<z}(1 - Xi(p) p^-s) is entire for nontrivial Xi, so no zero terms; expect S_R ~ mean square of L times a sieve polynomial over the dyadic window.
+
+## 2026-12-05 - Pre-registered tests I11 (quartic) and I12 (S_R law)
+
+Both predictions and pass/fail criteria were written into ideas.md and pushed (24b84b2) before any number was computed.
+I11, Q(zeta16)+ (ct_hecke_quartic.py): slopes 1.013-1.184, intercepts within +-0.055, rms 0.060-0.067 over 9 runs (X = 1e8, 1e9, 1e10; rings 0-2). By the criteria set in advance (slope 1.0 +- 0.1, rms < 0.06) this is not a pass; 3 of 9 runs exceed the fail line (slope > 1.15). Shape/D dependence hold (no-ln D rms 0.40-0.52). Post-hoc: delta = <S ln X_r - ln C> = +1.0..+1.4 (quartic) vs +0.41 +- 0.09 (16 cubic fields), constant across X, ring, D, R. Reported as a partial pass with an unexplained rank-dependent offset, not as a confirmation.
+I12 (ct_hecke_SR.py): S_R = a pred^b, b = 2.15-2.42, a = 1.15-1.23 over fields 7, 148, 473 and rings 0-1; two of six runs have b above the pre-registered band (2.42, 2.37 > 2.3), none near the fail line b < 1.5.
+Reruns 404/733/568/756 still running (monitor re-armed, nothing yet).
