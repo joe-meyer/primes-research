@@ -22,7 +22,7 @@ import numpy as np
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "out", "gpu")
 E = sys.argv[1] if len(sys.argv) > 1 else "1e11"
 FIELDS_CN1 = [(-4, 4), (-3, 6), (-7, 2), (-8, 2), (-11, 2), (-19, 2), (-43, 2), (-67, 2), (-163, 2)]
-FIELDS_CNH = [(-15, 2), (-20, 2), (-23, 2), (-24, 2), (-31, 2), (-35, 2), (-39, 2), (-40, 2), (-47, 2)]  # class number 2..5
+FIELDS_CNH = [(-15, 2), (-20, 2), (-23, 2), (-24, 2), (-31, 2), (-35, 2), (-39, 2), (-40, 2), (-47, 2), (-84, 2), (-55, 2), (-120, 2), (-68, 2), (-132, 2), (-56, 2), (-195, 2), (-59, 2), (-83, 2), (-79, 2), (-103, 2), (-87, 2), (-71, 2), (-95, 2), (-119, 2), (-104, 2)]  # class number 2..5
 SET = sys.argv[2] if len(sys.argv) > 2 else "cn1"
 FIELDS = {"cn1": FIELDS_CN1, "cnh": FIELDS_CNH, "all": FIELDS_CN1 + FIELDS_CNH}[SET]
 SUF = "" if SET == "cn1" else f"_{SET}"
