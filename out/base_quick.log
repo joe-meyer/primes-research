@@ -1,0 +1,21 @@
+[00:10:36] window [1.0e+09, 1.0e+09): 964,787 primes; sieve 0s
+[00:10:36] base  2: cheap-test modulus        6, survivors 0.3333, I obs 0.08005 theory 0.08005 bits
+[00:10:36] base  3: cheap-test modulus       12, survivors 0.3333, I obs 0.08005 theory 0.08005 bits
+[00:10:36] base  8: cheap-test modulus      504, survivors 0.2857, I obs 0.09172 theory 0.09172 bits
+[00:10:37] base 16: cheap-test modulus     4080, survivors 0.2510, I obs 0.10168 theory 0.10166 bits
+[00:10:37] base 24: cheap-test modulus    13800, survivors 0.2551, I obs 0.10049 theory 0.10041 bits
+[00:10:38] base 32: cheap-test modulus    32736, survivors 0.2933, I obs 0.08996 theory 0.08973 bits
+[00:10:40] base 40: cheap-test modulus    63960, survivors 0.2402, I obs 0.10547 theory 0.10508 bits
+[00:10:42] base 48: cheap-test modulus   110544, survivors 0.2796, I obs 0.09418 theory 0.09336 bits
+[00:10:43] base 56: cheap-test modulus   175560, survivors 0.1969, I obs 0.12171 theory 0.12073 bits
+[00:10:45] base 64: cheap-test modulus   262080, survivors 0.2110, I obs 0.11684 theory 0.11522 bits
+[00:10:46] digsum base 10 mod 2: I=1.957e-06 null 2.715e-08+-3.9e-08, z=+49.5, chi2 54.3/1
+[00:10:48] digsum base 10 mod 7: I=5.472e-05 null 1.847e-07+-6.9e-08, z=+790.1, chi2 1515.7/6
+[00:10:53] digsum base 10 mod 11: I=1.966e-03 null 3.621e-07+-1.7e-07, z=+11892.3, chi2 53634.7/10
+[00:10:59] digsum base 7 mod 5: I=3.766e-03 null 1.498e-07+-9.5e-08, z=+39825.3, chi2 100074.7/4
+[00:11:00] digsum base 16 mod 7: I=9.780e-04 null 1.895e-07+-1.1e-07, z=+8905.6, chi2 27387.7/6
+[00:11:03] digsum base 3 mod 5: I=1.622e-03 null 1.545e-07+-1.4e-07, z=+11685.7, chi2 44473.8/4
+[00:11:15] popcount base 2 mod 2: I=2.220e-05 null 4.483e-08+-5.4e-08, z=+407.8, chi2 615.4/1
+[00:11:19] popcount base 2 mod 3: I=4.725e-06 null 6.586e-08+-5.9e-08, z=+79.0, chi2 131.0/2
+[00:11:31] popcount base 2 mod 5: I=4.258e-06 null 1.494e-07+-1.0e-07, z=+40.0, chi2 118.1/4
+[00:11:35] popcount base 2 mod 7: I=7.700e-05 null 2.188e-07+-1.4e-07, z=+560.4, chi2 2135.5/6

@@ -90,7 +90,7 @@ Q = |D|(w/2)² (D the field discriminant, w the number of units) and c = 6.27 ±
 0.4–1.4 for sieve models of increasing depth (z = 100, 1000, 4642). The integer exponents of the conductor were recovered by a free fit
 (1.03 ± 0.05 on ln|D|, 2.04 ± 0.18 on ln w), and D = −163 was predicted before its run (κ ≈ 1.2 ± 0.2; measured 1.11 ± 0.16).
 
-**3.3 The correction that matters.** I then ran the class-number-above-1 fields (35 fields in total, h up to 10, D down to −427 where finished).
+**3.3 The correction that matters.** I then ran the class-number-above-1 fields (36 imaginary quadratic fields in total, h up to 10, D down to −427).
 The raw constant fell with class number (c ≈ 6.27 − 0.40 ln h), and I pre-registered a prediction that this was caused by complex class
 characters only. That prediction **failed** (fields with class group Z/2 × Z/2, where every character is real, fell as well). Then the control
 did what it should: **the sieve models show the same class-number dependence** (K = 1000: ln h coefficient 0.37 ± 0.09 for primes, 0.49 ± 0.12 for
@@ -99,12 +99,12 @@ model, Δy = y(primes) − y(model), the remaining dependence is on the conducto
 
 | | K = 30 | K = 300 | K = 3000 |
 |---|---|---|---|
-| mean Δy (primes are more rigid) | −3.4 | −1.8 | −0.3 |
-| coefficient on ln\|D\| | 1.16 ± 0.17 | 0.64 ± 0.11 | 0.17 ± 0.08 |
-| coefficient on ln w | 2.63 ± 0.47 | 1.51 ± 0.31 | 0.45 ± 0.30 |
-| coefficient on ln h | −0.57 ± 0.25 | −0.16 ± 0.15 | +0.15 ± 0.11 |
+| mean Δy (primes are more rigid) | −3.1 | −1.7 | −0.3 |
+| coefficient on ln\|D\| | 1.00 ± 0.11 | 0.59 ± 0.07 | 0.16 ± 0.05 |
+| coefficient on ln w | 2.42 ± 0.44 | 1.45 ± 0.28 | 0.44 ± 0.28 |
+| coefficient on ln h | −0.40 ± 0.22 | −0.11 ± 0.13 | +0.15 ± 0.10 |
 
-The ln w coefficient is 2.3–2.6 times the ln|D| coefficient at every K, as for a dependence on |D|w², and the class number does not enter once the
+The ln w coefficient is 2.4–2.8 times the ln|D| coefficient at every K, as for a dependence on |D|w², and the class number does not enter once the
 null is subtracted. The size of the effect decays with K (it vanishes for arcs smaller than about √X), as the Hecke picture predicts.
 
 **3.4 Quaternion primes on the 3-sphere** (`gpu-angles/src/bin/quat.rs`, `quat_bins.py`). For the lattice points (a, b, c, d) of prime norm,

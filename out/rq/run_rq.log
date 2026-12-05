@@ -1,0 +1,25 @@
+=== d=2 2026-12-05T02:04:06-05:00
+d = 2, disc = 8, fundamental unit 1 + 1 w = 2.414214 (regulator 0.8814), X = 1.000e10, 6 threads
+done: 455049934 prime-ideal angles counted, 455049934 binned (match); total 252s -> ../out/rq/hist_RQ2_1e10.bin
+wrote ../out/rq/hist_RQ2_1e10.arcvar.json (41 arc lengths)
+=== d=3 2026-12-05T02:08:21-05:00
+d = 3, disc = 12, fundamental unit 2 + 1 w = 3.732051 (regulator 1.3170), X = 1.000e10, 6 threads
+done: 455049926 prime-ideal angles counted, 455049926 binned (match); total 289s -> ../out/rq/hist_RQ3_1e10.bin
+wrote ../out/rq/hist_RQ3_1e10.arcvar.json (41 arc lengths)
+=== d=5 2026-12-05T02:13:13-05:00
+d = 5, disc = 5, fundamental unit 0 + 1 w = 1.618034 (regulator 0.4812), X = 1.000e10, 6 threads
+done: 455045690 prime-ideal angles counted, 455045690 binned (match); total 235s -> ../out/rq/hist_RQ5_1e10.bin
+wrote ../out/rq/hist_RQ5_1e10.arcvar.json (41 arc lengths)
+=== d=6 2026-12-05T02:17:10-05:00
+d = 6, disc = 24, fundamental unit 5 + 2 w = 9.898979 (regulator 2.2924), X = 1.000e10, 6 threads
+done: 455048102 prime-ideal angles counted, 455048102 binned (match); total 337s -> ../out/rq/hist_RQ6_1e10.bin
+wrote ../out/rq/hist_RQ6_1e10.arcvar.json (41 arc lengths)
+=== d=7 2026-12-05T02:22:50-05:00
+d = 7, disc = 28, fundamental unit 8 + 3 w = 15.937254 (regulator 2.7687), X = 1.000e10, 6 threads
+done: 455049870 prime-ideal angles counted, 455049870 binned (match); total 376s -> ../out/rq/hist_RQ7_1e10.bin
+wrote ../out/rq/hist_RQ7_1e10.arcvar.json (41 arc lengths)
+=== d=11 2026-12-05T02:29:09-05:00
+d = 11, disc = 44, fundamental unit 10 + 3 w = 19.949874 (regulator 2.9932), X = 1.000e10, 6 threads
+done: 455046430 prime-ideal angles counted, 455046430 binned (match); total 336s -> ../out/rq/hist_RQ11_1e10.bin
+wrote ../out/rq/hist_RQ11_1e10.arcvar.json (41 arc lengths)
+=== d=13 2026-12-05T02:34:48-05:00

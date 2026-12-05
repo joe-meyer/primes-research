@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "N:\Programming\prime-patterns\base_study.py", line 188, in <module>
+    main()
+  File "N:\Programming\prime-patterns\base_study.py", line 168, in main
+    pr, al = digit_feature_counts(b, mm, kind)
+  File "N:\Programming\prime-patterns\base_study.py", line 158, in digit_feature_counts
+    cnt_all += np.bincount(cls, minlength=m)
+ValueError: operands could not be broadcast together with shapes (10,) (11,) (10,) 

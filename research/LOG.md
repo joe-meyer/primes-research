@@ -70,3 +70,8 @@
          So prime-norm quaternion shells are ~0.6 as variable as random shells of matched sieve level (about 7 sigma below 1), the GL(2) analogue of the
          Gaussian-angle result. The l dependence (conductor heuristic: (2 ln l + c)/ln X) is not resolved. Prior art: no numerics found for
          Hurwitz/Lipschitz primes on S^3 (Knill's plots; BRS variance conjecture for S^2 lattice points). Running X = 100000, lmax 128, z = 10, 46.
+- 02:10  REAL QUADRATIC FIELDS. Prior art: Rudnick-Waxman (arXiv 1903.04005, Sec. 4) only mention the real quadratic analogue briefly; Baier-Roy
+         (2024, arXiv 2307.03513) treat equidistribution/short sectors, not variance; arXiv 2207.14053 gives a conjecture with numerics for density
+         of hyperbolic angles. No number-variance measurement found. realquad.rs validated EXACT (prime-ideal count == 2 x split primes) for 20 fields.
+         Running 20 class-number-1 fields at X=1e10 on the desktop (6 threads, ~4.5 min/field, run_rq_desktop.sh, out/rq/); analysis: rq_analyze.py
+         (null-subtracted dy vs ln Q_real, Q_real = D_K (pi/2R)^2). Laptop: cn4 finishing class-group fields; quaternion X=1e5 ~03:05.

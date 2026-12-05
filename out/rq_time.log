@@ -1,0 +1,5 @@
+d = 2, disc = 8, fundamental unit 1 + 1 w = 2.414214 (regulator 0.8814), X = 1.000e9, 6 threads
+[1s] sieves ready (4 bitmaps of 62 MB)
+[8s] pass 0: 50845844 prime-ideal points; rough candidates (z=[100, 1000, 2154]): [116675594, 81228472, 72816780]
+[19s] pass 1 done
+done: 50845844 prime-ideal angles counted, 50845844 binned (match); total 19s -> ..\out\rq/hist_RQ2_1e9.bin

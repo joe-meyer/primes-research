@@ -1,0 +1,23 @@
+[00:12:17] window [1.0e+09, 1.4e+09): 19,137,939 primes; sieve 3s
+[00:12:18] base  2: cheap-test modulus        6, survivors 0.3333, I obs 0.07936 theory 0.07936 bits
+[00:12:19] base  3: cheap-test modulus       12, survivors 0.3333, I obs 0.07936 theory 0.07936 bits
+[00:12:26] base  8: cheap-test modulus      504, survivors 0.2857, I obs 0.09093 theory 0.09093 bits
+[00:12:30] base 16: cheap-test modulus     4080, survivors 0.2510, I obs 0.10078 theory 0.10078 bits
+[00:12:38] base 24: cheap-test modulus    13800, survivors 0.2551, I obs 0.09955 theory 0.09955 bits
+[00:12:44] base 32: cheap-test modulus    32736, survivors 0.2933, I obs 0.08897 theory 0.08896 bits
+[00:12:50] base 40: cheap-test modulus    63960, survivors 0.2402, I obs 0.10419 theory 0.10417 bits
+[00:12:58] base 48: cheap-test modulus   110544, survivors 0.2796, I obs 0.09258 theory 0.09255 bits
+[00:13:05] base 56: cheap-test modulus   175560, survivors 0.1969, I obs 0.11971 theory 0.11967 bits
+[00:13:13] base 64: cheap-test modulus   262080, survivors 0.2110, I obs 0.11428 theory 0.11422 bits
+[00:13:13] digit-feature population: 14,438,456 rough numbers, 5,775,219 primes
+[00:13:28] digsum base 10 mod 2: I=1.306e-06 null 6.487e-08+-8.1e-08, z=+15.3, chi2 26.1/1
+[00:13:44] digsum base 10 mod 7: I=1.046e-07 null 3.029e-07+-1.7e-07, z=-1.1, chi2 2.1/6
+[00:14:02] digsum base 10 mod 11: I=7.955e-07 null 4.791e-07+-2.0e-07, z=+1.6, chi2 15.9/10
+[00:14:21] digsum base 7 mod 5: I=1.532e-08 null 2.055e-07+-1.5e-07, z=-1.3, chi2 0.3/4
+[00:14:35] digsum base 16 mod 7: I=7.820e-08 null 2.920e-07+-1.3e-07, z=-1.6, chi2 1.6/6
+[00:15:06] digsum base 3 mod 5: I=2.852e-07 null 2.203e-07+-1.4e-07, z=+0.5, chi2 5.7/4
+[00:15:53] popcount base 2 mod 2: I=6.665e-08 null 5.135e-08+-7.9e-08, z=+0.2, chi2 1.3/1
+[00:16:42] popcount base 2 mod 3: I=2.540e-07 null 1.135e-07+-9.0e-08, z=+1.6, chi2 5.1/2
+[00:17:26] popcount base 2 mod 5: I=4.635e-07 null 1.861e-07+-1.5e-07, z=+1.9, chi2 9.3/4
+[00:18:10] popcount base 2 mod 7: I=2.426e-07 null 3.611e-07+-1.7e-07, z=-0.7, chi2 4.9/6
+[00:18:10] done (356s)
