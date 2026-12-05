@@ -107,3 +107,22 @@
 - 10:30  omegastats.rs / omega_analyze.py: omega(n) statistics on 2e9-integer windows at 1e7..1e11. Var(omega) - lnln A = -1.44..-1.71 -> approaches B1 - sum p^-2 - pi^2/6 = -1.836 (large-prime coupling, derived);
          lag covariances match sum_{p|h}1/p - sum p^-2 to a few 1e-3 (h=1: +0.073 -> +0.058); interval variance test not informative (needs lag covariances to 1e-6). Null result, classical theory. REPORT 3.6.
 - 10:50  q=97 (host1, 50 min) added: rank-2 regression at K=30: +0.64+-0.25 ln D, -1.13+-0.60 ln R; K=20: +1.04, -1.93. host1 idle, desktop idle; laptop q=79 at 1e11 running; host2 quartic 1e10 running (28 threads).
+
+## 2026-12-05 ~10:05 ET - non-cyclic totally real cubics (decouple D from R)
+- `cubic_params_general.py` (brute-force unit search) + `cubictorus --params` general mode with exact check (sum over odd p<=X of #distinct roots of f mod p).
+- Validated EXACT at 3e7: D=148, 316, 321, 404; at 3e6: also 469, 473, 564, 568, 621, 733, 756, 785. REJECTED: D=229, 257, 697, 761, 788 (narrow class number 2: per-prime counts 0 or 2 instead of 1; totally positive unit lattice finer than 2x unit lattice) - the cell construction needs narrow class number 1.
+- ln(D/R^2) for the 12 valid fields spans 2.7-4.1 vs 4.5-5.9 for the 7 cyclic ones => the lever arm roughly doubles and moves to a new range.
+- PREDICTIONS written to out/ctg/PREDICTIONS.txt BEFORE any 1e10 data (from the cyclic ln(D/R^2) law, dy = -5.35 + 0.76 ln(D/R^2) at K~30). If observed dy at K~30 is near -3 for ln(D/R^2)~3, the one-parameter D/R^2 law is confirmed out of sample; if near -1.5, the law (or the identification of D/R^2 as the right invariant) fails.
+- Runs: desktop (12 threads, below-normal) 473 785 148 321 404 316 -> out/ctg; host1 CT121 (7 threads) 756 733 621 568 564 469 -> /root/ctg. Logs out/ctg/run_desktop.log, /root/run_ctg.log.
+
+## 2026-12-05 ~10:50 ET - first two out-of-sample non-cyclic cubics (X=1e10)
+- D=473 (R=2.84): dy(K~30) = -1.59+-0.34 observed vs -2.26 predicted. D=785 (R=4.10): -1.7 observed vs -2.43 predicted. Both ~0.7 less negative than the cyclic-fit ln(D/R^2) law predicted (~2 sigma each, same direction) -> the extrapolated law OVERSHOOTS; it is not confirmed.
+- Refit with 9 fields: ln(D/R^2) slope drops from +0.76+-0.22 to +0.45+-0.17 at K~30; 2-param (lnD, lnR) = +0.43+-0.17, -0.61+-0.36. Signs unchanged, magnitudes shrink; chi2 still fine, so no contradiction in-sample, but the earlier "law" was over-fit to the cyclic range. Wait for the other 10 fields before drawing a conclusion.
+- Note: float-round warnings (|N - round| > 0.05) were 99780 of ~1e9 candidates for D=473 (negligible, but recorded).
+
+## 2026-12-05 ~12:05 ET - neighbour-conditional primality test (can the torus structure help SEARCH for primes?)
+- Method: cubictorus --raw-last stores the deepest z-rough candidate set UNTHINNED (R) next to the prime set (P subset of R). `ct_conditional.py`: for each rough candidate, leave-one-out excess g = (primes among the OTHER candidates in a w x w cell window) - p * (their candidate count); corr(x_prime, g). Null = Binomial(R_c, p) redraw per cell (independent thinning of rough candidates).
+- Prediction stated beforehand: null (corr ~ 0).
+- Result (X=1e9, M=1024, ring 0, windows w=1..64 cells = 39..1.6e5 candidates): corr = -0.0003 .. -0.0013, 3-23 sigma below the null-redraw level (null noise ~ +-0.0003) for Q(zeta7)+ (D=49), D=473, D=148, same sign everywhere, strongest at w~8-32. Consistent with the rigidity (slight repulsion) found in the variance statistic. So a real but tiny dependence beyond the sieve model exists.
+- Size: explained variance R^2 ~ 1e-6 (mutual information ~ 1e-6 bit per candidate). Selecting the 1% of candidates with the most neighbour-deficit raises their hit rate by ~0.0012-0.0017 absolute (0.2-0.3% relative, p~0.6). Using it requires already knowing the neighbours' primality, i.e. having done the work. Verdict: useless as a search tool; it is a measurement of the same weak anti-correlation, not an exploitable bias.
+- Also: D=404 (R=3.76) out-of-sample dy(K~30) = -2.03+-0.30 vs predicted -2.80 (again shallower, 2.6 sigma).

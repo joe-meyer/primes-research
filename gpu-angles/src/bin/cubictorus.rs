@@ -43,6 +43,7 @@ fn main() {
     let seed: u64 = arg(&args, "--seed", "1").parse().unwrap();
     let out_dir = arg(&args, "--out", "../out/ct");
     let check = args.iter().any(|a| a == "--check");
+    let raw_last = args.iter().any(|a| a == "--raw-last"); // store the LAST z set unthinned (raw rough candidates) for conditional-probability tests
     let threads: usize = arg(&args, "--threads", "0").parse().unwrap();
     let threads = if threads == 0 { thread::available_parallelism().map(|n| n.get()).unwrap_or(8) } else { threads };
     let t0 = Instant::now();
@@ -56,6 +57,8 @@ fn main() {
         rest[..rest.find(']').unwrap()].split(',').map(|t| t.trim().parse::<f64>().unwrap()).collect()
     };
     let mut field = field;
+    let mut general = false;
+    let mut poly = [0i64; 3]; // f = x^3 + poly[0] x^2 + poly[1] x + poly[2] (general mode)
     let (th, l1, l2, disc, modulus, cube_mode): ([f64; 3], [f64; 3], [f64; 3], u64, u64, bool);
     let emb_th = |th: [f64; 3], a: i64, b: i64, c: i64| -> [f64; 3] {
         let (a, b, c) = (a as f64, b as f64, c as f64);
@@ -68,9 +71,19 @@ fn main() {
         l1 = v("l1");
         l2 = v("l2");
         let qq = js.find("\"q\": ").map(|i| { let r = &js[i + 5..]; r[..r.find(',').unwrap()].trim().parse::<u64>().unwrap() }).unwrap();
-        modulus = qq;
-        disc = qq * qq;
-        field = qq as i64;
+        general = js.contains("\"general\": true");
+        if general {
+            let pl = jarr(&js, "poly");
+            poly = [pl[1] as i64, pl[2] as i64, pl[3] as i64];
+            let dd = js.find("\"disc\": ").map(|i| { let r = &js[i + 8..]; r[..r.find(',').unwrap()].trim().parse::<u64>().unwrap() }).unwrap();
+            modulus = 0;
+            disc = dd;
+            field = dd as i64;
+        } else {
+            modulus = qq;
+            disc = qq * qq;
+            field = qq as i64;
+        }
         cube_mode = true;
     } else {
         let (t, u1, u2, d, m): ([f64; 3], [i64; 3], [i64; 3], u64, u64) = match field {
@@ -162,6 +175,7 @@ fn main() {
         z = (z ^ (z >> 27)).wrapping_mul(0x94D0_49BB_1331_11EB);
         z ^ (z >> 31)
     };
+    let dump = std::env::var("CT_DUMP").is_ok();
     let bad_round = AtomicU64::new(0);
     let xf = x as f64;
     let ln3 = 3.0f64;
@@ -229,6 +243,7 @@ fn main() {
                             let r = ring_of(n);
                             if bit(&pbits, n) {
                                 cn[r * sets] += 1;
+                                if dump { eprintln!("P {n}"); }
                             }
                             for j in 0..nz {
                                 if bit(&rbits[j], n) && gcd(gcd(a, b), c) == 1 {
@@ -253,7 +268,62 @@ fn main() {
     eprintln!("[{:.0}s] pass 0: {} prime-norm points; rough candidates (z={:?}): {:?}; float-round warnings {}", t0.elapsed().as_secs_f64(), total_primes, zs,
         (0..nz).map(|j| (0..rings1).map(|r| cnt[r * sets + 1 + j]).sum::<u64>()).collect::<Vec<_>>(), bad_round.load(Ordering::Relaxed));
 
-    if check {
+    if check && general {
+        // expected = sum over odd primes p <= X of #distinct roots of f mod p (degree-1 prime ideals; Z[theta] maximal)
+        fn pmul(a: &[u64; 3], b: &[u64; 3], f: &[u64; 3], p: u64) -> [u64; 3] {
+            // product mod f (monic x^3 = -(f2 x^2 + f1 x + f0)), coefficients mod p
+            let mut t = [0u64; 5];
+            for i in 0..3 { for j in 0..3 { t[i + j] = (t[i + j] + a[i] * b[j] % p) % p; } }
+            for k in (3..5).rev() {
+                let c = t[k];
+                if c != 0 {
+                    for i in 0..3 { t[k - 3 + i] = (t[k - 3 + i] + p - c * f[i] % p) % p; }
+                    t[k] = 0;
+                }
+            }
+            [t[0], t[1], t[2]]
+        }
+        let roots_mod = |p: u64| -> u32 {
+            let fp = [poly[2].rem_euclid(p as i64) as u64, poly[1].rem_euclid(p as i64) as u64, poly[0].rem_euclid(p as i64) as u64];
+            let mut res = [1 % p, 0, 0];
+            let mut base = [0, 1 % p, 0];
+            let mut e = p;
+            while e > 0 {
+                if e & 1 == 1 { res = pmul(&res, &base, &fp, p); }
+                base = pmul(&base, &base, &fp, p);
+                e >>= 1;
+            }
+            // g = x^p - x mod f
+            let mut g = res;
+            g[1] = (g[1] + p - 1) % p;
+            // gcd(f, g) over F_p, polys as little-endian vectors
+            let inv = |a: u64| -> u64 { let (mut r, mut b, mut e) = (1u64, a % p, p - 2); while e > 0 { if e & 1 == 1 { r = r * b % p; } b = b * b % p; e >>= 1; } r };
+            let trim = |v: &mut Vec<u64>| { while v.last() == Some(&0) { v.pop(); } };
+            let mut a: Vec<u64> = vec![fp[0], fp[1], fp[2], 1 % p];
+            let mut b: Vec<u64> = g.to_vec();
+            trim(&mut a);
+            trim(&mut b);
+            while !b.is_empty() {
+                // a mod b
+                let ib = inv(*b.last().unwrap());
+                while a.len() >= b.len() && !a.is_empty() {
+                    let q = a.last().unwrap() * ib % p;
+                    let sh = a.len() - b.len();
+                    for i in 0..b.len() { a[sh + i] = (a[sh + i] + p - q * b[i] % p) % p; }
+                    trim(&mut a);
+                }
+                std::mem::swap(&mut a, &mut b);
+            }
+            (a.len() as u32).saturating_sub(1)
+        };
+        let mut expect = 0u64;
+        let mut n = 3u64;
+        while n <= x {
+            if bit(&pbits, n) { expect += roots_mod(n) as u64; }
+            n += 2;
+        }
+        eprintln!("CHECK(general): prime-norm points {} vs sum of distinct roots mod p = {} -> {}", total_primes, expect, if total_primes == expect { "EXACT MATCH" } else { "MISMATCH" });
+    } else if check {
         let mut split = 0u64;
         // count odd primes p <= X that split completely, straight from the prime bitmap (primes_up_to is u32 only)
         let cube: Vec<bool> = { let mut c = vec![false; modulus as usize]; for t in 1..modulus { c[((t * t % modulus) * t % modulus) as usize] = true; } c };
@@ -301,7 +371,7 @@ fn main() {
                         hist[(r * sets) * cells + cell].fetch_add(1, Ordering::Relaxed);
                     }
                     for j in 0..nz {
-                        if bit(&rbits[j], n) && gcd(gcd(a, b), c) == 1 && hash(a, b, c, j) <= thr[r * nz + j] {
+                        if bit(&rbits[j], n) && gcd(gcd(a, b), c) == 1 && ((raw_last && j == nz - 1) || hash(a, b, c, j) <= thr[r * nz + j]) {
                             hist[(r * sets + 1 + j) * cells + cell].fetch_add(1, Ordering::Relaxed);
                         }
                     }

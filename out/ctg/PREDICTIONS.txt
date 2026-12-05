@@ -1,0 +1,13 @@
+Made before data, from the 7-cyclic-field ln(D/R^2) law (CTDIR=ct10, X=1e10):
+  D= 148 R=1.662 ln(D/R^2)=3.98: predicted dy(K~30) -2.32, dy(K~50) -1.61, dy(K~80) -1.03
+  D= 316 R=3.913 ln(D/R^2)=3.03: predicted dy(K~30) -3.05, dy(K~50) -2.16, dy(K~80) -1.45
+  D= 321 R=2.569 ln(D/R^2)=3.88: predicted dy(K~30) -2.40, dy(K~50) -1.67, dy(K~80) -1.07
+  D= 404 R=3.760 ln(D/R^2)=3.35: predicted dy(K~30) -2.80, dy(K~50) -1.98, dy(K~80) -1.30
+  D= 469 R=3.853 ln(D/R^2)=3.45: predicted dy(K~30) -2.73, dy(K~50) -1.92, dy(K~80) -1.26
+  D= 473 R=2.843 ln(D/R^2)=4.07: predicted dy(K~30) -2.26, dy(K~50) -1.56, dy(K~80) -0.99
+  D= 564 R=5.403 ln(D/R^2)=2.96: predicted dy(K~30) -3.10, dy(K~50) -2.20, dy(K~80) -1.48
+  D= 568 R=6.087 ln(D/R^2)=2.73: predicted dy(K~30) -3.28, dy(K~50) -2.34, dy(K~80) -1.58
+  D= 621 R=5.400 ln(D/R^2)=3.06: predicted dy(K~30) -3.03, dy(K~50) -2.15, dy(K~80) -1.43
+  D= 733 R=5.309 ln(D/R^2)=3.26: predicted dy(K~30) -2.87, dy(K~50) -2.03, dy(K~80) -1.35
+  D= 756 R=5.692 ln(D/R^2)=3.15: predicted dy(K~30) -2.96, dy(K~50) -2.09, dy(K~80) -1.39
+  D= 785 R=4.098 ln(D/R^2)=3.84: predicted dy(K~30) -2.43, dy(K~50) -1.69, dy(K~80) -1.09
