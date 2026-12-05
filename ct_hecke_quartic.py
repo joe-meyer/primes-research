@@ -11,10 +11,13 @@ def digamma(z):
     z2 = 1.0 / (z * z)
     return acc + np.log(z) - 0.5 / z - z2 * (1/12 - z2 * (1/120 - z2 * (1/252 - z2 / 240)))
 E = sys.argv[1] if len(sys.argv) > 1 else "1e10"
-stem = os.path.join(ROOT, "out", "qt", f"hist_QT16_{E}")
+LAB = sys.argv[2] if len(sys.argv) > 2 else "16"   # 16 = Q(zeta16)+ (built-in); otherwise out/params_q_<LAB>.json
+stem = os.path.join(ROOT, "out", "qt", f"hist_QT{LAB}_{E}")
 meta = json.load(open(stem + ".json")); M = meta["m"]; rings = meta["rings"]; sets = 1 + len(meta["z"]); D = float(meta["disc"]); X = float(meta["X"])
 js = [1, 3, 5, 7]
 lv = np.array([[2 * math.log(abs(math.sin(math.pi * a * j / 16) / math.sin(math.pi * j / 16))) for j in js] for a in (3, 5, 7)])
+if LAB != "16":
+    pj = json.load(open(os.path.join(ROOT, "out", f"params_q_{LAB}.json"))); lv = np.array([pj["l1"], pj["l2"], pj["l3"]])
 raw = np.memmap(stem + ".bin", dtype="<u4", mode="r").reshape(rings + 1, sets, M, M, M)
 freq = np.fft.fftfreq(M, 1.0 / M); m1, m2, m3 = np.meshgrid(freq, freq, freq, indexing="ij")
 Amat = np.vstack([lv, np.ones(4)])                       # rows: l_1..l_3, sum
@@ -23,7 +26,7 @@ g = (digamma(0.25 + 1j * np.pi * kap).real - math.log(math.pi)).sum(axis=0).resh
 mm = np.sqrt(m1 ** 2 + m2 ** 2 + m3 ** 2)
 edges = np.unique(np.round(np.geomspace(8, M / 2, 14)).astype(int))
 print_hdr=1
-print(f"Q(zeta16)+ D={D:.0f} X={X:.0e} M={M}; per ring: slope/intercept/rms of binned S_p vs pred (|m| in [8, {M//2}));  variants rms: no ln D | full")
+print(f"quartic {LAB} D={D:.0f} X={X:.0e} M={M}; per ring: slope/intercept/rms of binned S_p vs pred (|m| in [8, {M//2}));  variants rms: no ln D | full")
 for ring in range(3):
     lnXr = math.log(X) - (ring + 0.5) * math.log(2)
     H = np.asarray(raw[ring, 0], dtype=np.float64); S = np.abs(np.fft.fftn(H)) ** 2 / H.sum()

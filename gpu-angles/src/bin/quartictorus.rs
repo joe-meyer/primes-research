@@ -97,20 +97,67 @@ fn main() {
 
     let pi = std::f64::consts::PI;
     let js = [1.0f64, 3.0, 5.0, 7.0];
-    let th: [f64; 4] = [2.0 * (2.0 * pi * js[0] / 16.0).cos(), 2.0 * (2.0 * pi * js[1] / 16.0).cos(), 2.0 * (2.0 * pi * js[2] / 16.0).cos(), 2.0 * (2.0 * pi * js[3] / 16.0).cos()];
+    // optional --params <json from quartic_params.py>: theta roots, doubled log vectors l1..l3, disc, label, split residues (for --check)
+    let params_path = arg(&args, "--params", "");
+    let jarr = |js: &str, key: &str| -> Vec<f64> {
+        let k = format!("\"{key}\": [");
+        let i = js.find(&k).unwrap_or_else(|| panic!("missing {key}")) + k.len();
+        let rest = &js[i..];
+        rest[..rest.find(']').unwrap()].split(',').map(|t| t.trim().parse::<f64>().unwrap()).collect()
+    };
+    let jnum = |js: &str, key: &str| -> f64 {
+        let k = format!("\"{key}\": ");
+        let i = js.find(&k).unwrap_or_else(|| panic!("missing {key}")) + k.len();
+        let rest = &js[i..];
+        let end = rest.find(|c: char| c == ',' || c == '}').unwrap();
+        rest[..end].trim().trim_matches('"').parse::<f64>().unwrap()
+    };
+    let pjs = if params_path.is_empty() { String::new() } else { std::fs::read_to_string(&params_path).expect("params file") };
+    let general = !pjs.is_empty();
+    let (label, disc_val, conductor, split_res, ram_roots): (String, u64, u64, Vec<u64>, u64) = if general {
+        let lab = { let k = "\"label\": \""; let i = pjs.find(k).unwrap() + k.len(); pjs[i..i + pjs[i..].find('"').unwrap()].to_string() };
+        (lab, jnum(&pjs, "disc") as u64, jnum(&pjs, "conductor") as u64, jarr(&pjs, "split_residues").iter().map(|v| *v as u64).collect(), jnum(&pjs, "ram_roots") as u64)
+    } else {
+        ("16".to_string(), 2048, 16, vec![1, 15], 0)
+    };
+    let th: [f64; 4] = if general && pjs.contains("\"th\": [") {
+        let v = jarr(&pjs, "th");
+        [v[0], v[1], v[2], v[3]]
+    } else if general {
+        [0.0; 4]
+    } else {
+        [2.0 * (2.0 * pi * js[0] / 16.0).cos(), 2.0 * (2.0 * pi * js[1] / 16.0).cos(), 2.0 * (2.0 * pi * js[2] / 16.0).cos(), 2.0 * (2.0 * pi * js[3] / 16.0).cos()]
+    };
+    // basis embeddings w[i][k] = k-th basis element at embedding i (powers of theta, or "W" from --params for fields where Z[theta] is not maximal; w[i][0] must be 1)
+    let mut w = [[0.0f64; 4]; 4];
+    if general && pjs.contains("\"W\": [") {
+        let v = jarr(&pjs, "W");
+        for i in 0..4 { for k in 0..4 { w[i][k] = v[4 * i + k]; } }
+    } else {
+        for i in 0..4 { for k in 0..4 { w[i][k] = th[i].powi(k as i32); } }
+    }
     let emb = |a: i64, b: i64, c: i64, d: i64| -> [f64; 4] {
         let (a, b, c, d) = (a as f64, b as f64, c as f64, d as f64);
         let mut e = [0.0; 4];
         for i in 0..4 {
-            e[i] = a + th[i] * (b + th[i] * (c + th[i] * d));
+            e[i] = a * w[i][0] + b * w[i][1] + c * w[i][2] + d * w[i][3];
         }
         e
     };
-    // doubled log vectors of the cyclotomic units a = 3, 5, 7
+    // doubled log vectors of the unit lattice (cyclotomic units a = 3, 5, 7 for Q(zeta16)+, or l1..l3 from --params)
     let mut lv = [[0.0f64; 4]; 3];
-    for (k, &aa) in [3.0f64, 5.0, 7.0].iter().enumerate() {
-        for i in 0..4 {
-            lv[k][i] = 2.0 * ((pi * aa * js[i] / 16.0).sin() / (pi * js[i] / 16.0).sin()).abs().ln();
+    if general {
+        for (k, key) in ["l1", "l2", "l3"].iter().enumerate() {
+            let v = jarr(&pjs, key);
+            for i in 0..4 {
+                lv[k][i] = v[i];
+            }
+        }
+    } else {
+        for (k, &aa) in [3.0f64, 5.0, 7.0].iter().enumerate() {
+            for i in 0..4 {
+                lv[k][i] = 2.0 * ((pi * aa * js[i] / 16.0).sin() / (pi * js[i] / 16.0).sin()).abs().ln();
+            }
         }
     }
     // coordinates: l (first 3 components) = u lv0 + v lv1 + w lv2
@@ -118,7 +165,7 @@ fn main() {
     let det3 = mat[0][0] * (mat[1][1] * mat[2][2] - mat[1][2] * mat[2][1]) - mat[0][1] * (mat[1][0] * mat[2][2] - mat[1][2] * mat[2][0]) + mat[0][2] * (mat[1][0] * mat[2][1] - mat[1][1] * mat[2][0]);
     let regulator = det3.abs() / 8.0;
     let inv = inv3(mat);
-    eprintln!("Q(zeta16)+: regulator {regulator:.4}, X = {x:.3e}, {threads} threads");
+    eprintln!("Q{label}: regulator {regulator:.4}, X = {x:.3e}, {threads} threads");
 
     let x4 = (x as f64).powf(0.25);
     let mut bmax = [0.0f64; 4];
@@ -132,12 +179,7 @@ fn main() {
         }
     }
     // coefficient extraction: (a, b, c, d) = V^{-1} x, V[i][k] = theta_i^k
-    let mut vm = [[0.0f64; 4]; 4];
-    for i in 0..4 {
-        for k in 0..4 {
-            vm[i][k] = th[i].powi(k as i32);
-        }
-    }
+    let vm = w;
     let vinv = inv4(vm); // coef[k] = sum_i vinv[k][i] x_i
     let range = |k: usize| -> (f64, f64) {
         let mut lo = 0.0;
@@ -192,7 +234,7 @@ fn main() {
                     let mut a_lo = f64::NEG_INFINITY;
                     let mut a_hi = f64::INFINITY;
                     for i in 0..4 {
-                        let off = th[i] * (b as f64 + th[i] * (c as f64 + th[i] * d as f64));
+                        let off = w[i][1] * b as f64 + w[i][2] * c as f64 + w[i][3] * d as f64;
                         a_lo = a_lo.max(-off);
                         a_hi = a_hi.min(bmax[i] - off);
                     }
@@ -275,14 +317,14 @@ fn main() {
         let mut split = 0u64;
         let mut n = 3u64;
         while n <= x {
-            let r = n % 16;
-            if (r == 1 || r == 15) && bit(&pbits, n) {
+            let r = n % conductor;
+            if split_res.contains(&r) && bit(&pbits, n) {
                 split += 1;
             }
             n += 2;
         }
-        let expect = 4 * split;
-        eprintln!("CHECK: prime-norm points {} vs 4 x split primes = {} -> {}", total_primes, expect, if total_primes == expect { "EXACT MATCH" } else { "MISMATCH" });
+        let expect = 4 * split + ram_roots;
+        eprintln!("CHECK: prime-norm points {} vs 4 x split primes + ramified roots = {} -> {}", total_primes, expect, if total_primes == expect { "EXACT MATCH" } else { "MISMATCH" });
     }
 
     let mut thr = vec![0u64; rings1 * nz];
@@ -327,12 +369,12 @@ fn main() {
     eprintln!("[{:.0}s] pass 1 done", t0.elapsed().as_secs_f64());
 
     std::fs::create_dir_all(&out_dir).unwrap();
-    let stem = format!("{out_dir}/hist_QT16_{:.0e}", x as f64).replace("e+", "e");
+    let stem = format!("{out_dir}/hist_QT{label}_{:.0e}", x as f64).replace("e+", "e");
     let raw: Vec<u8> = hist.iter().flat_map(|a| a.load(Ordering::Relaxed).to_le_bytes()).collect();
     std::fs::write(format!("{stem}.bin"), raw).unwrap();
     let hsum: u64 = (0..rings1).map(|r| (0..cells).map(|i| hist[(r * sets) * cells + i].load(Ordering::Relaxed) as u64).sum::<u64>()).sum();
     let json = format!(
-        "{{\"field\": 16, \"kind\": \"quartic torus\", \"disc\": 2048, \"regulator\": {regulator}, \"X\": {x}, \"m\": {m}, \"rings\": {rings}, \"z\": {zs:?}, \"seed\": {seed}, \
+        "{{\"field\": {label}, \"kind\": \"quartic torus\", \"disc\": {disc_val}, \"regulator\": {regulator}, \"X\": {x}, \"m\": {m}, \"rings\": {rings}, \"z\": {zs:?}, \"seed\": {seed}, \
          \"counts\": {cnt:?}, \"hist_primes\": {hsum}, \"floors_ring_major\": [{}], \"seconds\": {{\"total\": {:.1}}}}}",
         floors.iter().map(|f| if f.is_nan() { "null".to_string() } else { format!("{f:.6}") }).collect::<Vec<_>>().join(", "),
         t0.elapsed().as_secs_f64()
