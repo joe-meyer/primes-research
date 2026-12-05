@@ -268,5 +268,15 @@ use AI tools, and claims are mostly unvetted. What follows is what is useful as 
 - **Parity barrier.** CRGreathouse and Silverman discuss it and list papers that break it for special forms (Friedlander-Iwaniec, Heath-Brown, Helfgott, Zhang);
   Silverman's point is that successes need "dense enough" range sets such as bilinear forms
   ([Parity barrier](https://www.mersenneforum.org/node/19318)). Consistent with L3 and why no sieve trick is likely to come from our experiments.
+- **Factoring thread (skimmed: pages 1, 3, 4 of 4; about 35 of 78 posts; page 2 unread).** "Can AI break L[1/3] factoring"
+  ([thread](https://www.mersenneforum.org/node/1125777)). Posters discuss attempts to beat the number field sieve (NFS), a public "agent-factoring" repo with a
+  negative result, and a poster's L[1/4] idea that collapsed under implementation. Silverman's recurring point: a counting argument limits how small a
+  polynomial's coefficients can be, and what NFS needs is *smooth norms* of lattice points on both sides; L[1/3, c] is the optimum for norms formed from
+  polynomials. Also relayed, **all unverified secondary claims and I opened none of the linked papers**: a Google paper claiming unconditional
+  L[1/3, 105] factoring, a deterministic subexponential factoring paper, and media/NSA warnings about RSA/ECC with no concrete public technical
+  information. Nothing here is a primality or prime-finding result. Relevance to us is only conceptual: NFS rests on how often norms of number-field
+  elements are smooth, which is the same family of objects as the prime-ideal norms in our torus work (C1). Prior art on smoothness-probability
+  corrections for NFS exists (Murphy's alpha is one I remember; unchecked).
 - **Practical remarks (per forum posts, not verified).** A BPSW counterexample (a composite that passes both tests) would be a notable result; the
   reward Perig mentions is small ($30, Pomerance) and no counterexample is known. Random PRPs are "of no research value"; only proven primes count.
+- Do norms of lattice points in a cubic field deviate from the sieve null in smoothness (not just primality) the way prime-ideal norms do (C1)? Check NFS literature (Murphy alpha, smoothness-correlation papers) before running anything. Low priority and off our prime-finding goal unless it leads to a better prime-rich-candidate generator.
