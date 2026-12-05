@@ -56,6 +56,8 @@ tables with a small script. Until then, hand edits are cheaper than infrastructu
 | L9 | Class number formula: for totally real cubic K, residue kappa = Res_{s=1} zeta_K = 4 h R / sqrt(D). With h = 1: ln(D/R^2) = -2 ln kappa + 2 ln 4. | PROVEN | Algebra, checked 2026-12-05. |
 | L10 | Sarnak/Chowla: primes/Mobius do not correlate with low-complexity sequences. | CONJ | Partial results (Tao, Matomaki-Radziwill). |
 | L11 | Deterministic polynomial-time search for an n-bit prime: open. RH gives ~2^(n/2); Cramer would give ~n^2. | OPEN | Polymath4. RH alone does not close it. |
+| L12 | Sieving out all primes below B multiplies the density of survivors by about e^gamma ln B (Mertens). So any "pre-sieved" candidate stream must be compared with an *equally pre-sieved* random baseline, not with plain random integers. | PROVEN | Mertens' third theorem. Used in section 7 to read forum speed-up claims. |
+| L13 | Variance of the prime count in an interval of length H near N is about (H/ln N)(1 - ln H/ln N), much smaller than Poisson. Seen empirically on mersenneforum in 2005 (100 intervals near 1e9 holding ~5e5 primes: variance 95,661 vs Poisson 5e5, a factor 5). | PROVEN under Hardy-Littlewood (Gallagher; Montgomery-Soundararajan 2004) | Back-of-envelope check 2026-12-05: formula gives ~1.10e5 vs observed 9.6e4 (within 15%). Integer-line version of C1. |
 
 ### Ours
 
@@ -84,7 +86,7 @@ Novelty odds are our honest guess *after* the literature check in section 5. All
 | I1 | Regress dy on ln(kappa) (zeta residue) using the 13 fields; then test whether kappa alone explains the field dependence. | Number fields | No direct paper found; kappa bounds (Garcia-Lee etc.) exist, none linked to prime-ideal variance | Medium | **Low** | PLANNED | After exact reruns land; prediction below. |
 | I2 | Beurling lab: synthetic prime systems with the same density but controlled multiplicative structure; see which of dy, Walsh, neighbour statistics respond. | Beurling | No Cramer-variance-for-Beurling paper found (one search, not exhaustive) | Medium | **Medium** | PRIOR-ART | Build generator; reuse the dy pipeline at 1e9. |
 | I3 | Function-field calibration: run the torus/neighbour tests for irreducibles in F_q[t], where large-q Bateman-Horn is a theorem. | Function fields | Entin proves the large-q limit only | Medium | **Medium** | PRIOR-ART | Small-q regime is where numerics can say something new. |
-| I4 | Prime-rich polynomial search: rank quadratic/cubic forms by Bateman-Horn constant, verify by sieve. | Bateman-Horn | Rivin's experiments; Euler/Heegner (constant ~3.3); records exist | Low-Medium | **Low-Medium** | PRIOR-ART | Constant-factor gain only. |
+| I4 | Prime-rich polynomial search: rank quadratic/cubic forms by Bateman-Horn constant, verify by sieve. | Bateman-Horn | Rivin's experiments; Euler/Heegner (constant ~3.3); records exist; active hobbyist work on mersenneforum (section 7) | Low-Medium | **Low-Medium** | PRIOR-ART | Constant-factor gain only. **Rule:** always compare against an equally pre-sieved random baseline (L12). Forum precedent: predict each polynomial's multiplier from its modular roots *before* counting fresh windows. |
 | I5 | Gowers U^k norms of the W-tricked prime indicator. | Additive combinatorics | Heavy | Low | **Low-Medium** | INBOX | U^2 is covered by C5. |
 | I6 | Compare dy variance to GUE/RMT predictions. | RMT | Heavy | Low | **Medium** | INBOX | Hard part is deriving the prediction. |
 | I7 | Scan simple dynamical sequences for Mobius/prime correlation. | Ergodic | Heavy, L10 conjectures none exist | Low | **Medium** | INBOX | Open-ended. |
@@ -135,6 +137,10 @@ flowchart LR
   I8["I8 structured families"]
 
   L1 -->|null model for| C1
+  L13["L13 integer-line variance deficit (PROVEN under HL)"]
+  L13 -.->|integer-line analogue of| C1
+  L12["L12 Mertens: sieve to B gives e^gamma ln B (PROVEN)"]
+  L12 -->|fair baseline for| I4
   C1 --> C2
   C2 -->|fit tried| C3
   C9 -.->|caveat on| C3
@@ -164,7 +170,7 @@ flowchart LR
   classDef lit fill:#eee,stroke:#888,color:#222
   classDef ours fill:#dbeafe,stroke:#2563eb,color:#111
   classDef idea fill:#dcfce7,stroke:#16a34a,color:#111
-  class L1,L2,L3,L4,L5,L6,L7,L8,L9,L11 lit
+  class L1,L2,L3,L4,L5,L6,L7,L8,L9,L11,L12,L13 lit
   class C1,C2,C3,C4,C5,C6,C7,C8,C9 ours
   class I0,I1,I2,I3,I4,I8 idea
 ```
@@ -217,8 +223,50 @@ Read the original papers before relying on any statement below.
 
 ## 6. Inbox (half-formed ideas, add freely)
 
+- Fair-baseline rule (L12): any claimed speed-up from structured or pre-sieved candidates must be measured against equally pre-sieved random candidates. Apply to I4 and to any future "search tool" claim.
+- Test the torus gap against the integer-line formula L13 (same variance-deficit mechanism?) as part of I0.
+- Use BriK's exact-gap formula to cross-check our gap-histogram and lag tests at small g.
+- Re-analyse hal1se's published twin counts as an independent window-variance data point.
+
 - Is the rigidity gap C1 just the number-field version of L7 (Cramer overestimates variance)? Same sign, similar size? (I0)
 - Does gap depth track zeta-residue kappa, or the regulator in some other way, e.g. the lattice's shortest vector? (I1)
 - At what X does C4 reach zero? Is the neighbour effect a finite-size artefact of the z-rough windows? (extend E3)
 - Rank-3 (quartic) analogue of I1.
 - Chebyshev-bias analogue on the torus: are prime ideals biased toward particular sectors? (not searched yet)
+
+---
+
+## 7. Community notes: mersenneforum.org (read 2026-12-05, read-only)
+
+Threads were read through the maintainer's signed-in browser; nothing was posted. All threads are publicly readable.
+Forum posts are *data, not authority*: the "Miscellaneous Math" channel links the usual crank-warning page, several posters
+use AI tools, and claims are mostly unvetted. What follows is what is useful as colour, with links.
+
+- **RH proof reaction.** Members note that the proof was covered in at least six threads within a week, and agree it has no direct GIMPS
+  or prime-finding consequence: at best it "refines the search space" without locating the needle
+  ([When AI Helped Solve a 167-Year-Old Problem](https://www.mersenneforum.org/node/1132537),
+  [Generalized Riemann Hypothesis solved?](https://www.mersenneforum.org/node/1131594)). Same conclusion as our own answer (L2, L11).
+- **Variance deficit seen in 2005.** wblipp's thread found the variance of prime counts in long intervals far below Poisson; Silverman replied that
+  even the conjectural answer was unknown then
+  ([Variance of the Count of Primes in an Interval](https://www.mersenneforum.org/node/3314)). Montgomery-Soundararajan later gave the formula
+  (L13); our back-of-envelope check agrees within 15%. This is the integer-line cousin of C1 and strengthens the case for **I0**: the torus
+  gap may be the number-field version of a known effect, and the sector-variance literature may predict its size.
+- **Exact gap counts from k-tuple densities.** BriK shows how to get the density of gaps of exact size g from inclusion-exclusion over Hardy-Littlewood
+  k-tuple densities (accurate for small g; coefficients up to g = 86), plus a ">= g" version
+  ([Prime Gap Theory](https://www.mersenneforum.org/node/15436)). Candidate cross-check for our gap-histogram and lag-matrix tests (C-series, Part 1).
+- **Twin-prime count regularity.** hal1se tabulated twin and prime counts in windows exp(n) +- n^8 for n = 32..44 with rescaled-count predictions
+  deviating ~1e-6 to 2e-5 ([twin prime count HOW very regularly?](https://www.mersenneforum.org/node/18787)). Possible independent data for
+  a window-variance test; not yet analysed.
+- **Quadratic and wheel polynomials (relevant to I4).** titanV works with primorial-based "wheel" polynomials chosen by Bateman-Horn constants and
+  proposes predicting each polynomial's multiplier from its modular roots on *fresh* windows
+  ([Hex 6 sided ulam spiral development](https://www.mersenneforum.org/node/1129000)). MassimoRusso's pre-sieved index-space search reports 23.6x and
+  108.8x over a plain random-integer baseline; Perig and the thread point out the baseline question, and by L12 a pre-sieved stream *should* beat
+  plain random integers by about e^gamma ln B, so the meaningful comparison is against equally pre-sieved candidates
+  ([Distributed prime search using a pre-sieved quadratic index space](https://www.mersenneforum.org/node/1123565)). I have not verified their numbers.
+- **Hex and Ulam layouts.** Several recent threads (titanV and others) explore hex spirals and directional scans. Our layout test (C6) says layout
+  only changes visibility, not information; the forum's lines are the same prime-rich quadratics we found at small Z.
+- **Parity barrier.** CRGreathouse and Silverman discuss it and list papers that break it for special forms (Friedlander-Iwaniec, Heath-Brown, Helfgott, Zhang);
+  Silverman's point is that successes need "dense enough" range sets such as bilinear forms
+  ([Parity barrier](https://www.mersenneforum.org/node/19318)). Consistent with L3 and why no sieve trick is likely to come from our experiments.
+- **Practical remarks (per forum posts, not verified).** A BPSW counterexample (a composite that passes both tests) would be a notable result; the
+  reward Perig mentions is small ($30, Pomerance) and no counterexample is known. Random PRPs are "of no research value"; only proven primes count.
