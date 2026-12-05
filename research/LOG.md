@@ -276,3 +276,7 @@ Ran field 148, X = 1e9, z = 100 and 5000 with --raw-last (38 s each), analysed w
 ## 2026-12-05 - I13: closed-form dy(K) (pre-registered, passed)
 
 ct_hecke_dy.py (first run crashed with NaN: negative ln C at the smallest |m| raised to a non-integer power; fixed by clipping the S_R argument at 0, S_P left unclipped as in ct_hecke_yK.py; criteria untouched). Results, 17 fields, X = 1e10, 6 rings, vs measured delta_*.json: bias -0.46/-0.44/-0.35, rms 0.51/0.46/0.37, corr 0.88/0.92/0.93 at K = 20/30/50. Registered criteria met. Bias matches the cubic offset delta = +0.39 (post-hoc). C21.
+
+## 2026-12-05 - Q17 exploratory runs (laptop, 12 threads, nice 10)
+
+quartictorus built on j-laptop25 from the minimal crate; X = 1e8 (118 s) and 1e9 (1178 s) for conductor 17 (--check EXACT MATCH both). Analysis (data copied to out/qt/): slope 1.09-1.13 (1e8), 1.11-1.12 (1e9), rms 0.065-0.076, no-lnD rms 0.5; offset profile the same as Q(zeta_16)^+ (low bins +0.7..+1.4, top bins +1.7..+2.1). Recorded as C19 (exploratory; I11b is scored on the X = 1e10 run). Suggests a rank effect; a quintic or a quartic with a very different regulator would test further.
