@@ -24,13 +24,32 @@ pub struct Field {
 }
 
 impl Field {
+    /// Any imaginary quadratic field of fundamental discriminant `d` (any class number). For class
+    /// number above 1 the lattice points of prime norm are the principal prime ideals only.
     pub fn from_disc(d: i64) -> Result<Field, String> {
+        fn squarefree(mut n: u64) -> bool {
+            let mut p = 2;
+            while p * p <= n {
+                if n % (p * p) == 0 {
+                    return false;
+                }
+                if n % p == 0 {
+                    n /= p;
+                }
+                p += 1;
+            }
+            true
+        }
         match d {
             -4 => Ok(Field { d, w: 4, b: 0, c: 1, sector: true }),
             -3 => Ok(Field { d, w: 6, b: 1, c: 1, sector: true }),
-            -8 => Ok(Field { d, w: 2, b: 0, c: 2, sector: false }),
-            -7 | -11 | -19 | -43 | -67 | -163 => Ok(Field { d, w: 2, b: 1, c: (1 - d) / 4, sector: false }),
-            _ => Err(format!("D = {d} is not a supported class-number-1 discriminant")),
+            _ if d < -4 && d.rem_euclid(4) == 1 && squarefree(d.unsigned_abs()) => {
+                Ok(Field { d, w: 2, b: 1, c: (1 - d) / 4, sector: false })
+            }
+            _ if d < -4 && d.rem_euclid(4) == 0 && (-d / 4) % 4 != 3 && squarefree((-d / 4) as u64) => {
+                Ok(Field { d, w: 2, b: 0, c: -d / 4, sector: false })
+            }
+            _ => Err(format!("D = {d} is not a fundamental discriminant of an imaginary quadratic field")),
         }
     }
     pub fn abs_d(&self) -> u64 {

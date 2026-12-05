@@ -366,6 +366,84 @@ scatters by about ±0.01 at small arcs, more than √(2/K) suggests, because the
 lattice holes give heavy-tailed counts. The earlier Python small-arc values
 carry that noise. The GPU `arcvar` estimate uses every position.
 
+### The 2 ln K + ln Q law (nine fields at X = 10¹¹; `slope2.py`, `kappa_model.py`, `conductor_gpu.py`)
+
+**Data.** `gpu-angles` on the laptop's RTX 4070: nine class-number-1 fields,
+4.118×10⁹ angles each, six dyadic rings, three sieve models (z = 100, 1000,
+4642 = X^(1/3)). About 11 minutes per field. All histogram totals match the
+pass-0 counts; D = −4 is exactly 2 × the primes ≡ 1 (mod 4) below 10¹¹.
+
+**Statistic.** y = (Var/mean of the arc count) × ln X_r, per ring, where K is
+the number of equal arcs (exact: K = bins / arc length in bins, with every bin
+position used) and ln X_r = ln(X/2^r) − 0.307 is the effective log-norm of the
+ring. In the normalization of Rudnick–Waxman and Chen et al., y ≈ 2 ln K −
+(constant) for 1 ≪ K ≪ √X.
+
+**Result 1: the slope in ln K is 2 for the primes and not for sieve models.**
+Fit window K ∈ [30, 0.33√N_ring], mean over rings:
+
+| set | slope in ln K, nine-field mean | fields' range |
+|---|---|---|
+| primes | **1.958 ± 0.020** | 1.70 – 2.10 |
+| Granville z = 4642 (u = 3) | 1.413 ± 0.023 | 0.88 – 1.69 |
+| Granville z = 1000 | 0.891 ± 0.024 | 0.65 – 1.24 |
+| Granville z = 100 | 0.405 ± 0.033 | 0.11 – 0.55 |
+
+The models' slopes rise with z, toward the primes' as the candidates become
+almost all primes. The field-to-field scatter of the primes' slope exceeds the
+quoted ring-to-ring errors (D = −67: 1.70 ± 0.06), so ±0.05 is a safer error on
+the mean.
+
+**Result 2: the intercept follows the analytic conductor.** With the slope
+fixed to 2, y = 2 ln K − κ, and κ for the primes (mean over rings ± SE):
+
+| D | w | ln Q | κ | κ + ln Q |
+|---|---|---|---|---|
+| −7 | 2 | 1.95 | 4.47 ± 0.11 | 6.42 |
+| −8 | 2 | 2.08 | 4.12 ± 0.09 | 6.20 |
+| −11 | 2 | 2.40 | 4.04 ± 0.19 | 6.44 |
+| −4 | 4 | 2.77 | 3.52 ± 0.14 | 6.29 |
+| −19 | 2 | 2.94 | 3.04 ± 0.03 | 5.98 |
+| −3 | 6 | 3.30 | 2.98 ± 0.16 | 6.27 |
+| −43 | 2 | 3.76 | 2.57 ± 0.11 | 6.34 |
+| −67 | 2 | 4.20 | 2.10 ± 0.15 | 6.31 |
+| −163 | 2 | 5.09 | 1.11 ± 0.16 | 6.21 |
+
+Here Q = |D|(w/2)². So y ≈ ln(Q K²) − c, with **c = 6.27 ± 0.05** (equal-weight
+mean; field-to-field sd 0.14). The variance is governed by the log of the
+analytic conductor Q·K² of the Hecke characters at frequency K.
+
+- **Free fit** κ = c − a ln Q: a = 1.003 ± 0.045 (theory: 1).
+- **Separate exponents** κ = c − a ln|D| − b ln w: a = 1.007 ± 0.045 and
+  b = 1.78 ± 0.15 (theory: 2). The three unit groups (w = 2, 4, 6) fall on the
+  same line.
+- **Out-of-sample prediction.** From the first eight fields (c = 6.28) I
+  predicted κ(D = −163) ≈ 1.2 ± 0.2 before its run finished. It came out at
+  1.11 ± 0.16.
+- **No ring dependence.** κ's slope in ln X_r is −0.03 ± 0.04, so all of the
+  X-dependence is in the 1/ln X factor.
+- **Charts:** `out/15_kappa_collapse.png` (nine fields collapse onto 2 ln K − c
+  once ln Q is subtracted, while the matched sieve model fans out) and
+  `out/16_kappa_vs_lnQ.png`.
+
+**Caveats.**
+- With ring-to-ring errors alone the line fits poorly (χ² = 38/7). The
+  fields scatter around it by about 0.14 in κ, more than their statistical
+  errors. With an error floor of 0.1 the fit is good (χ² = 9/7, a = 1.01 ± 0.06).
+  That residual is plausibly real field-dependent O(1) terms (Euler–Kronecker
+  type constants), which have not been identified here.
+- Each ring's error comes from one realization of six rings.
+- Rings are sharp windows in norm, and the counts are unweighted prime counts,
+  with ln X_r an effective average. Chen et al.'s statistic is smooth and
+  Λ-weighted. The constant c is therefore not comparable to their K_Φ.
+- The fit window starts at K = 30 and ends well below the saturation near
+  K ≈ 3.3√N.
+- Prior work: Rudnick–Waxman and Chen et al. treat Z[i] as far as I read. I have
+  not found the field-dependent form stated for other fields, but the
+  analytic-conductor heuristic is standard and an expert would expect the
+  qualitative dependence. What this adds is the measured law at 10¹¹ with a
+  fitted constant.
+
 ## Caveats
 
 - The per-cell z-scores use Poisson variance. Overlapping consecutive pairs
@@ -460,9 +538,15 @@ Rubino's package: https://zenodo.org/records/20558075, file
   from geometry.
 - [x] GPU streaming pipeline (`gpu-angles`, on megamath main), validated
   bin-for-bin against the CPU.
-- [ ] Nine fields at X = 10¹¹ on the laptop's 4070 (z = 100, 1000, 4642),
-  running (`~/pp/run_1e11.sh`). Then the conductor analysis at 80× the data,
-  and possibly 10¹².
+- [x] Nine fields at X = 10¹¹ on the laptop's 4070 (z = 100, 1000, 4642). Found:
+  slope 2 in ln K and an intercept that follows ln Q (see above).
+- [ ] Class number above 1 (D = −15, −20, −23, −24, −31, −35, −39, −40, −47):
+  does y = ln(Q K²) − c still hold with the same c? Only principal prime ideals
+  have angles, so the count drops by 1/h and the variance averages over class
+  characters.
+- [ ] Literature check for the field-dependent law; then the write-up.
+- 10¹² is not needed: at fixed m/√N the errors shrink only like N^(−1/4), so
+  10¹¹ → 10¹² buys about 1.8× for 10× the work.
 - [ ] Function fields F_q[T] (calibration against a known theorem).
 - [x] Ring analysis with matched z = X^(1/3) at 10⁸, 10⁹ and 10¹⁰. The primes
   are up to 15.7σ below the floor at 10¹⁰.

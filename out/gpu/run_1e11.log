@@ -1,0 +1,253 @@
+=== D=-4 2026-12-04T22:05:17-05:00
+band 1/47  norms < 2.147e9  rows 46340  primes so far 105095930  sieve 4.0s gpu 9.5s
+band 2/47  norms < 4.295e9  rows 65535  primes so far 203276760  sieve 8.1s gpu 19.9s
+band 4/47  norms < 8.590e9  rows 92681  primes so far 393611520  sieve 16.6s gpu 40.9s
+band 6/47  norms < 1.288e10  rows 113511  primes so far 579619784  sieve 25.3s gpu 61.7s
+band 8/47  norms < 1.718e10  rows 131071  primes so far 762935624  sieve 33.9s gpu 82.4s
+band 10/47  norms < 2.147e10  rows 146542  primes so far 944289000  sieve 42.7s gpu 103.2s
+band 12/47  norms < 2.577e10  rows 160529  primes so far 1124108980  sieve 51.4s gpu 123.9s
+band 14/47  norms < 3.006e10  rows 173391  primes so far 1302679788  sieve 60.2s gpu 144.7s
+band 16/47  norms < 3.436e10  rows 185363  primes so far 1480196966  sieve 69.0s gpu 165.6s
+band 18/47  norms < 3.865e10  rows 196607  primes so far 1656797926  sieve 77.8s gpu 186.6s
+band 20/47  norms < 4.295e10  rows 207243  primes so far 1832598054  sieve 86.7s gpu 207.5s
+band 22/47  norms < 4.724e10  rows 217358  primes so far 2007672230  sieve 95.5s gpu 228.3s
+band 24/47  norms < 5.154e10  rows 227023  primes so far 2182100648  sieve 104.4s gpu 249.3s
+band 26/47  norms < 5.583e10  rows 236293  primes so far 2355948036  sieve 113.4s gpu 270.2s
+band 28/47  norms < 6.013e10  rows 245213  primes so far 2529249948  sieve 122.3s gpu 291.2s
+band 30/47  norms < 6.442e10  rows 253819  primes so far 2702053722  sieve 131.2s gpu 312.2s
+band 32/47  norms < 6.872e10  rows 262143  primes so far 2874391694  sieve 140.1s gpu 333.2s
+band 34/47  norms < 7.301e10  rows 270211  primes so far 3046302950  sieve 149.1s gpu 354.2s
+band 36/47  norms < 7.731e10  rows 278045  primes so far 3217807956  sieve 158.1s gpu 375.1s
+band 38/47  norms < 8.160e10  rows 285664  primes so far 3388926428  sieve 167.0s gpu 396.0s
+band 40/47  norms < 8.590e10  rows 293085  primes so far 3559688702  sieve 176.0s gpu 416.9s
+band 42/47  norms < 9.019e10  rows 300323  primes so far 3730113796  sieve 185.0s gpu 437.8s
+band 44/47  norms < 9.449e10  rows 307391  primes so far 3900217500  sieve 194.0s gpu 458.7s
+band 46/47  norms < 9.878e10  rows 314299  primes so far 4070026768  sieve 203.0s gpu 479.6s
+band 47/47  norms < 1.000e11  rows 316227  primes so far 4118040560  sieve 205.3s gpu 485.6s
+done: 4118040560 prime-ideal angles counted, 4118040560 binned (match); sieve 205.3s gpu 485.6s total 697.5s -> /home/meyer/pp/out/hist_D4_1e11.bin
+wrote /home/meyer/pp/out/hist_D4_1e11.arcvar.json (46 arc lengths)
+=== D=-3 2026-12-04T22:17:02-05:00
+band 1/47  norms < 2.147e9  rows 53509  primes so far 105094752  sieve 3.9s gpu 9.9s
+band 2/47  norms < 4.295e9  rows 75674  primes so far 203276182  sieve 8.1s gpu 19.8s
+band 4/47  norms < 8.590e9  rows 107019  primes so far 393611174  sieve 16.6s gpu 40.0s
+band 6/47  norms < 1.288e10  rows 131071  primes so far 579622948  sieve 25.2s gpu 60.1s
+band 8/47  norms < 1.718e10  rows 151348  primes so far 762932256  sieve 33.9s gpu 80.1s
+band 10/47  norms < 2.147e10  rows 169213  primes so far 944283836  sieve 42.6s gpu 100.3s
+band 12/47  norms < 2.577e10  rows 185363  primes so far 1124111532  sieve 51.4s gpu 120.6s
+band 14/47  norms < 3.006e10  rows 200215  primes so far 1302681118  sieve 60.2s gpu 140.9s
+band 16/47  norms < 3.436e10  rows 214039  primes so far 1480198786  sieve 69.0s gpu 161.1s
+band 18/47  norms < 3.865e10  rows 227023  primes so far 1656799784  sieve 77.9s gpu 181.4s
+band 20/47  norms < 4.295e10  rows 239303  primes so far 1832594842  sieve 86.7s gpu 201.6s
+band 22/47  norms < 4.724e10  rows 250983  primes so far 2007668760  sieve 95.6s gpu 221.9s
+band 24/47  norms < 5.154e10  rows 262143  primes so far 2182103460  sieve 104.5s gpu 242.0s
+band 26/47  norms < 5.583e10  rows 272848  primes so far 2355950198  sieve 113.4s gpu 262.2s
+band 28/47  norms < 6.013e10  rows 283147  primes so far 2529248880  sieve 122.4s gpu 282.3s
+band 30/47  norms < 6.442e10  rows 293085  primes so far 2702048668  sieve 131.3s gpu 302.5s
+band 32/47  norms < 6.872e10  rows 302697  primes so far 2874388510  sieve 140.2s gpu 322.6s
+band 34/47  norms < 7.301e10  rows 312013  primes so far 3046300998  sieve 149.2s gpu 342.8s
+band 36/47  norms < 7.731e10  rows 321059  primes so far 3217810146  sieve 158.2s gpu 362.9s
+band 38/47  norms < 8.160e10  rows 329857  primes so far 3388922880  sieve 167.2s gpu 383.0s
+band 40/47  norms < 8.590e10  rows 338426  primes so far 3559689300  sieve 176.2s gpu 403.1s
+band 42/47  norms < 9.019e10  rows 346783  primes so far 3730115266  sieve 185.2s gpu 423.1s
+band 44/47  norms < 9.449e10  rows 354944  primes so far 3900219368  sieve 194.2s gpu 443.2s
+band 46/47  norms < 9.878e10  rows 362921  primes so far 4070025452  sieve 203.2s gpu 463.3s
+band 47/47  norms < 1.000e11  rows 365148  primes so far 4118037336  sieve 205.4s gpu 468.8s
+done: 4118037336 prime-ideal angles counted, 4118037336 binned (match); sieve 205.4s gpu 468.8s total 678.9s -> /home/meyer/pp/out/hist_D3_1e11.bin
+wrote /home/meyer/pp/out/hist_D3_1e11.arcvar.json (46 arc lengths)
+=== D=-8 2026-12-04T22:28:29-05:00
+band 1/47  norms < 2.147e9  rows 32767  primes so far 105092756  sieve 4.0s gpu 11.8s
+band 2/47  norms < 4.295e9  rows 46340  primes so far 203276724  sieve 8.2s gpu 23.6s
+band 4/47  norms < 8.590e9  rows 65535  primes so far 393612156  sieve 16.7s gpu 47.3s
+band 6/47  norms < 1.288e10  rows 80264  primes so far 579619622  sieve 25.3s gpu 71.0s
+band 8/47  norms < 1.718e10  rows 92681  primes so far 762931500  sieve 34.0s gpu 94.6s
+band 10/47  norms < 2.147e10  rows 103621  primes so far 944284664  sieve 42.7s gpu 118.2s
+band 12/47  norms < 2.577e10  rows 113511  primes so far 1124107540  sieve 51.5s gpu 141.7s
+band 14/47  norms < 3.006e10  rows 122606  primes so far 1302685768  sieve 60.3s gpu 165.2s
+band 16/47  norms < 3.436e10  rows 131071  primes so far 1480201668  sieve 69.1s gpu 188.6s
+band 18/47  norms < 3.865e10  rows 139022  primes so far 1656811740  sieve 78.0s gpu 212.0s
+band 20/47  norms < 4.295e10  rows 146542  primes so far 1832589554  sieve 86.8s gpu 235.5s
+band 22/47  norms < 4.724e10  rows 153695  primes so far 2007666140  sieve 95.7s gpu 258.9s
+band 24/47  norms < 5.154e10  rows 160529  primes so far 2182095630  sieve 104.6s gpu 282.2s
+band 26/47  norms < 5.583e10  rows 167084  primes so far 2355941900  sieve 113.5s gpu 305.6s
+band 28/47  norms < 6.013e10  rows 173391  primes so far 2529244178  sieve 122.5s gpu 329.0s
+band 30/47  norms < 6.442e10  rows 179477  primes so far 2702045844  sieve 131.4s gpu 352.3s
+band 32/47  norms < 6.872e10  rows 185363  primes so far 2874388968  sieve 140.3s gpu 375.6s
+band 34/47  norms < 7.301e10  rows 191068  primes so far 3046290142  sieve 149.3s gpu 399.0s
+band 36/47  norms < 7.731e10  rows 196607  primes so far 3217801788  sieve 158.3s gpu 422.3s
+band 38/47  norms < 8.160e10  rows 201995  primes so far 3388920826  sieve 167.3s gpu 445.5s
+band 40/47  norms < 8.590e10  rows 207243  primes so far 3559694288  sieve 176.3s gpu 468.8s
+band 42/47  norms < 9.019e10  rows 212360  primes so far 3730115620  sieve 185.3s gpu 492.1s
+band 44/47  norms < 9.449e10  rows 217358  primes so far 3900231386  sieve 194.2s gpu 515.4s
+band 46/47  norms < 9.878e10  rows 222243  primes so far 4070023674  sieve 203.3s gpu 538.7s
+band 47/47  norms < 1.000e11  rows 223606  primes so far 4118028772  sieve 205.5s gpu 545.2s
+done: 4118028772 prime-ideal angles counted, 4118028772 binned (match); sieve 205.5s gpu 545.2s total 755.3s -> /home/meyer/pp/out/hist_D8_1e11.bin
+wrote /home/meyer/pp/out/hist_D8_1e11.arcvar.json (46 arc lengths)
+=== D=-7 2026-12-04T22:41:12-05:00
+band 1/47  norms < 2.147e9  rows 35030  primes so far 105093980  sieve 4.0s gpu 9.5s
+band 2/47  norms < 4.295e9  rows 49540  primes so far 203275704  sieve 8.1s gpu 19.1s
+band 4/47  norms < 8.590e9  rows 70060  primes so far 393609768  sieve 16.7s gpu 38.5s
+band 6/47  norms < 1.288e10  rows 85806  primes so far 579619556  sieve 25.3s gpu 57.7s
+band 8/47  norms < 1.718e10  rows 99081  primes so far 762939264  sieve 34.0s gpu 76.9s
+band 10/47  norms < 2.147e10  rows 110776  primes so far 944285890  sieve 42.7s gpu 96.1s
+band 12/47  norms < 2.577e10  rows 121349  primes so far 1124106794  sieve 51.5s gpu 115.5s
+band 14/47  norms < 3.006e10  rows 131071  primes so far 1302678856  sieve 60.3s gpu 134.7s
+band 16/47  norms < 3.436e10  rows 140121  primes so far 1480191328  sieve 69.1s gpu 154.1s
+band 18/47  norms < 3.865e10  rows 148621  primes so far 1656797818  sieve 78.0s gpu 173.6s
+band 20/47  norms < 4.295e10  rows 156661  primes so far 1832600514  sieve 86.9s gpu 193.0s
+band 22/47  norms < 4.724e10  rows 164307  primes so far 2007679436  sieve 95.8s gpu 212.4s
+band 24/47  norms < 5.154e10  rows 171613  primes so far 2182107468  sieve 104.7s gpu 231.7s
+band 26/47  norms < 5.583e10  rows 178621  primes so far 2355947086  sieve 113.5s gpu 251.2s
+band 28/47  norms < 6.013e10  rows 185363  primes so far 2529247922  sieve 122.5s gpu 270.5s
+band 30/47  norms < 6.442e10  rows 191869  primes so far 2702053998  sieve 131.4s gpu 289.9s
+band 32/47  norms < 6.872e10  rows 198162  primes so far 2874391790  sieve 140.4s gpu 309.2s
+band 34/47  norms < 7.301e10  rows 204260  primes so far 3046293126  sieve 149.3s gpu 328.5s
+band 36/47  norms < 7.731e10  rows 210182  primes so far 3217804736  sieve 158.3s gpu 347.8s
+band 38/47  norms < 8.160e10  rows 215942  primes so far 3388929688  sieve 167.3s gpu 367.1s
+band 40/47  norms < 8.590e10  rows 221552  primes so far 3559697224  sieve 176.3s gpu 386.4s
+band 42/47  norms < 9.019e10  rows 227023  primes so far 3730123412  sieve 185.3s gpu 405.7s
+band 44/47  norms < 9.449e10  rows 232365  primes so far 3900230932  sieve 194.3s gpu 425.0s
+band 46/47  norms < 9.878e10  rows 237588  primes so far 4070027644  sieve 203.3s gpu 444.2s
+band 47/47  norms < 1.000e11  rows 239045  primes so far 4118043638  sieve 205.5s gpu 449.7s
+done: 4118043638 prime-ideal angles counted, 4118043638 binned (match); sieve 205.5s gpu 449.7s total 659.7s -> /home/meyer/pp/out/hist_D7_1e11.bin
+wrote /home/meyer/pp/out/hist_D7_1e11.arcvar.json (46 arc lengths)
+=== D=-11 2026-12-04T22:52:20-05:00
+band 1/47  norms < 2.147e9  rows 27944  primes so far 105095878  sieve 3.9s gpu 11.5s
+band 2/47  norms < 4.295e9  rows 39519  primes so far 203280614  sieve 8.1s gpu 23.1s
+band 4/47  norms < 8.590e9  rows 55889  primes so far 393611850  sieve 16.6s gpu 46.3s
+band 6/47  norms < 1.288e10  rows 68450  primes so far 579612168  sieve 25.3s gpu 69.8s
+band 8/47  norms < 1.718e10  rows 79039  primes so far 762930822  sieve 34.0s gpu 93.0s
+band 10/47  norms < 2.147e10  rows 88368  primes so far 944278918  sieve 42.7s gpu 116.1s
+band 12/47  norms < 2.577e10  rows 96803  primes so far 1124112278  sieve 51.5s gpu 139.2s
+band 14/47  norms < 3.006e10  rows 104559  primes so far 1302685114  sieve 60.3s gpu 162.3s
+band 16/47  norms < 3.436e10  rows 111778  primes so far 1480199274  sieve 69.1s gpu 185.5s
+band 18/47  norms < 3.865e10  rows 118559  primes so far 1656810734  sieve 77.9s gpu 208.6s
+band 20/47  norms < 4.295e10  rows 124972  primes so far 1832599848  sieve 86.8s gpu 231.8s
+band 22/47  norms < 4.724e10  rows 131071  primes so far 2007675354  sieve 95.7s gpu 255.2s
+band 24/47  norms < 5.154e10  rows 136900  primes so far 2182113296  sieve 104.6s gpu 278.6s
+band 26/47  norms < 5.583e10  rows 142490  primes so far 2355950398  sieve 113.5s gpu 302.0s
+band 28/47  norms < 6.013e10  rows 147869  primes so far 2529258964  sieve 122.5s gpu 325.3s
+band 30/47  norms < 6.442e10  rows 153059  primes so far 2702058660  sieve 131.4s gpu 348.6s
+band 32/47  norms < 6.872e10  rows 158078  primes so far 2874398192  sieve 140.4s gpu 372.0s
+band 34/47  norms < 7.301e10  rows 162943  primes so far 3046298848  sieve 149.3s gpu 395.3s
+band 36/47  norms < 7.731e10  rows 167667  primes so far 3217806936  sieve 158.3s gpu 418.6s
+band 38/47  norms < 8.160e10  rows 172262  primes so far 3388925362  sieve 167.3s gpu 442.1s
+band 40/47  norms < 8.590e10  rows 176737  primes so far 3559693360  sieve 176.3s gpu 465.4s
+band 42/47  norms < 9.019e10  rows 181101  primes so far 3730117806  sieve 185.3s gpu 488.7s
+band 44/47  norms < 9.449e10  rows 185363  primes so far 3900230958  sieve 194.3s gpu 511.9s
+band 46/47  norms < 9.878e10  rows 189529  primes so far 4070031256  sieve 203.3s gpu 535.2s
+band 47/47  norms < 1.000e11  rows 190692  primes so far 4118040338  sieve 205.5s gpu 541.6s
+done: 4118040338 prime-ideal angles counted, 4118040338 binned (match); sieve 205.5s gpu 541.6s total 751.9s -> /home/meyer/pp/out/hist_D11_1e11.bin
+wrote /home/meyer/pp/out/hist_D11_1e11.arcvar.json (46 arc lengths)
+=== D=-19 2026-12-04T23:05:00-05:00
+band 1/47  norms < 2.147e9  rows 21262  primes so far 105093144  sieve 4.0s gpu 10.4s
+band 2/47  norms < 4.295e9  rows 30069  primes so far 203271978  sieve 8.1s gpu 20.8s
+band 4/47  norms < 8.590e9  rows 42525  primes so far 393611822  sieve 16.6s gpu 42.0s
+band 6/47  norms < 1.288e10  rows 52082  primes so far 579626662  sieve 25.2s gpu 63.3s
+band 8/47  norms < 1.718e10  rows 60139  primes so far 762937902  sieve 33.9s gpu 84.5s
+band 10/47  norms < 2.147e10  rows 67238  primes so far 944296788  sieve 42.7s gpu 105.8s
+band 12/47  norms < 2.577e10  rows 73656  primes so far 1124117602  sieve 51.4s gpu 127.2s
+band 14/47  norms < 3.006e10  rows 79557  primes so far 1302695600  sieve 60.2s gpu 148.3s
+band 16/47  norms < 3.436e10  rows 85050  primes so far 1480200920  sieve 69.0s gpu 169.4s
+band 18/47  norms < 3.865e10  rows 90209  primes so far 1656804286  sieve 77.9s gpu 190.4s
+band 20/47  norms < 4.295e10  rows 95089  primes so far 1832594420  sieve 86.7s gpu 211.8s
+band 22/47  norms < 4.724e10  rows 99730  primes so far 2007675372  sieve 95.6s gpu 233.1s
+band 24/47  norms < 5.154e10  rows 104165  primes so far 2182106960  sieve 104.5s gpu 254.4s
+band 26/47  norms < 5.583e10  rows 108418  primes so far 2355947642  sieve 113.4s gpu 275.7s
+band 28/47  norms < 6.013e10  rows 112511  primes so far 2529245070  sieve 122.2s gpu 297.1s
+band 30/47  norms < 6.442e10  rows 116460  primes so far 2702042158  sieve 131.2s gpu 318.4s
+band 32/47  norms < 6.872e10  rows 120279  primes so far 2874377660  sieve 140.1s gpu 339.7s
+band 34/47  norms < 7.301e10  rows 123981  primes so far 3046296018  sieve 149.1s gpu 361.0s
+band 36/47  norms < 7.731e10  rows 127576  primes so far 3217799488  sieve 158.1s gpu 382.4s
+band 38/47  norms < 8.160e10  rows 131071  primes so far 3388919682  sieve 167.1s gpu 403.7s
+band 40/47  norms < 8.590e10  rows 134477  primes so far 3559696504  sieve 176.1s gpu 425.0s
+band 42/47  norms < 9.019e10  rows 137797  primes so far 3730111578  sieve 185.1s gpu 446.2s
+band 44/47  norms < 9.449e10  rows 141040  primes so far 3900214864  sieve 194.1s gpu 467.5s
+band 46/47  norms < 9.878e10  rows 144210  primes so far 4070019448  sieve 203.1s gpu 488.8s
+band 47/47  norms < 1.000e11  rows 145095  primes so far 4118027938  sieve 205.3s gpu 494.6s
+done: 4118027938 prime-ideal angles counted, 4118027938 binned (match); sieve 205.3s gpu 494.6s total 704.6s -> /home/meyer/pp/out/hist_D19_1e11.bin
+wrote /home/meyer/pp/out/hist_D19_1e11.arcvar.json (46 arc lengths)
+=== D=-43 2026-12-04T23:16:53-05:00
+band 1/47  norms < 2.147e9  rows 14133  primes so far 105098702  sieve 4.0s gpu 8.7s
+band 2/47  norms < 4.295e9  rows 19988  primes so far 203277092  sieve 8.1s gpu 17.3s
+band 4/47  norms < 8.590e9  rows 28267  primes so far 393603562  sieve 16.6s gpu 35.1s
+band 6/47  norms < 1.288e10  rows 34620  primes so far 579619270  sieve 25.3s gpu 52.8s
+band 8/47  norms < 1.718e10  rows 39976  primes so far 762920002  sieve 33.9s gpu 70.5s
+band 10/47  norms < 2.147e10  rows 44695  primes so far 944275328  sieve 42.6s gpu 88.5s
+band 12/47  norms < 2.577e10  rows 48961  primes so far 1124087730  sieve 51.4s gpu 106.4s
+band 14/47  norms < 3.006e10  rows 52884  primes so far 1302663090  sieve 60.2s gpu 124.3s
+band 16/47  norms < 3.436e10  rows 56535  primes so far 1480184740  sieve 69.0s gpu 142.2s
+band 18/47  norms < 3.865e10  rows 59964  primes so far 1656782508  sieve 77.8s gpu 160.0s
+band 20/47  norms < 4.295e10  rows 63208  primes so far 1832581674  sieve 86.7s gpu 177.8s
+band 22/47  norms < 4.724e10  rows 66293  primes so far 2007655110  sieve 95.6s gpu 195.6s
+band 24/47  norms < 5.154e10  rows 69241  primes so far 2182078344  sieve 104.5s gpu 213.4s
+band 26/47  norms < 5.583e10  rows 72068  primes so far 2355927082  sieve 113.4s gpu 231.2s
+band 28/47  norms < 6.013e10  rows 74789  primes so far 2529231282  sieve 122.3s gpu 249.0s
+band 30/47  norms < 6.442e10  rows 77414  primes so far 2702038234  sieve 131.2s gpu 266.7s
+band 32/47  norms < 6.872e10  rows 79953  primes so far 2874377066  sieve 140.2s gpu 284.5s
+band 34/47  norms < 7.301e10  rows 82413  primes so far 3046297234  sieve 149.1s gpu 302.2s
+band 36/47  norms < 7.731e10  rows 84803  primes so far 3217800050  sieve 158.1s gpu 319.9s
+band 38/47  norms < 8.160e10  rows 87126  primes so far 3388923186  sieve 167.1s gpu 337.6s
+band 40/47  norms < 8.590e10  rows 89390  primes so far 3559698908  sieve 176.1s gpu 355.3s
+band 42/47  norms < 9.019e10  rows 91597  primes so far 3730120922  sieve 185.1s gpu 373.1s
+band 44/47  norms < 9.449e10  rows 93753  primes so far 3900231400  sieve 194.1s gpu 391.1s
+band 46/47  norms < 9.878e10  rows 95860  primes so far 4070039270  sieve 203.1s gpu 408.8s
+band 47/47  norms < 1.000e11  rows 96448  primes so far 4118042190  sieve 205.3s gpu 413.7s
+done: 4118042190 prime-ideal angles counted, 4118042190 binned (match); sieve 205.3s gpu 413.7s total 623.3s -> /home/meyer/pp/out/hist_D43_1e11.bin
+wrote /home/meyer/pp/out/hist_D43_1e11.arcvar.json (46 arc lengths)
+=== D=-67 2026-12-04T23:27:24-05:00
+band 1/47  norms < 2.147e9  rows 11322  primes so far 105090504  sieve 4.0s gpu 7.8s
+band 2/47  norms < 4.295e9  rows 16012  primes so far 203269624  sieve 8.2s gpu 15.5s
+band 4/47  norms < 8.590e9  rows 22645  primes so far 393596950  sieve 16.6s gpu 31.6s
+band 6/47  norms < 1.288e10  rows 27735  primes so far 579617482  sieve 25.3s gpu 47.7s
+band 8/47  norms < 1.718e10  rows 32025  primes so far 762928800  sieve 33.9s gpu 63.7s
+band 10/47  norms < 2.147e10  rows 35806  primes so far 944274712  sieve 42.7s gpu 79.7s
+band 12/47  norms < 2.577e10  rows 39223  primes so far 1124095978  sieve 51.4s gpu 96.0s
+band 14/47  norms < 3.006e10  rows 42366  primes so far 1302676744  sieve 60.2s gpu 112.3s
+band 16/47  norms < 3.436e10  rows 45291  primes so far 1480185394  sieve 69.1s gpu 128.6s
+band 18/47  norms < 3.865e10  rows 48038  primes so far 1656788804  sieve 77.9s gpu 144.8s
+band 20/47  norms < 4.295e10  rows 50637  primes so far 1832582562  sieve 86.8s gpu 161.1s
+band 22/47  norms < 4.724e10  rows 53109  primes so far 2007662242  sieve 95.7s gpu 177.3s
+band 24/47  norms < 5.154e10  rows 55470  primes so far 2182101748  sieve 104.6s gpu 193.5s
+band 26/47  norms < 5.583e10  rows 57735  primes so far 2355945032  sieve 113.4s gpu 209.7s
+band 28/47  norms < 6.013e10  rows 59915  primes so far 2529250204  sieve 122.4s gpu 225.8s
+band 30/47  norms < 6.442e10  rows 62018  primes so far 2702043746  sieve 131.3s gpu 242.0s
+band 32/47  norms < 6.872e10  rows 64051  primes so far 2874373942  sieve 140.2s gpu 258.2s
+band 34/47  norms < 7.301e10  rows 66023  primes so far 3046289550  sieve 149.2s gpu 274.3s
+band 36/47  norms < 7.731e10  rows 67937  primes so far 3217802878  sieve 158.1s gpu 290.4s
+band 38/47  norms < 8.160e10  rows 69799  primes so far 3388923970  sieve 167.1s gpu 306.5s
+band 40/47  norms < 8.590e10  rows 71612  primes so far 3559699082  sieve 176.1s gpu 322.7s
+band 42/47  norms < 9.019e10  rows 73380  primes so far 3730130532  sieve 185.1s gpu 338.8s
+band 44/47  norms < 9.449e10  rows 75107  primes so far 3900246968  sieve 194.1s gpu 354.9s
+band 46/47  norms < 9.878e10  rows 76795  primes so far 4070036704  sieve 203.1s gpu 370.9s
+band 47/47  norms < 1.000e11  rows 77266  primes so far 4118053618  sieve 205.3s gpu 375.3s
+done: 4118053618 prime-ideal angles counted, 4118053618 binned (match); sieve 205.3s gpu 375.3s total 585.0s -> /home/meyer/pp/out/hist_D67_1e11.bin
+wrote /home/meyer/pp/out/hist_D67_1e11.arcvar.json (46 arc lengths)
+=== D=-163 2026-12-04T23:37:17-05:00
+band 1/47  norms < 2.147e9  rows 7259  primes so far 105100902  sieve 4.0s gpu 6.1s
+band 2/47  norms < 4.295e9  rows 10266  primes so far 203278514  sieve 8.1s gpu 12.2s
+band 4/47  norms < 8.590e9  rows 14518  primes so far 393626262  sieve 16.7s gpu 24.3s
+band 6/47  norms < 1.288e10  rows 17781  primes so far 579634078  sieve 25.2s gpu 36.8s
+band 8/47  norms < 1.718e10  rows 20532  primes so far 762938582  sieve 33.9s gpu 49.3s
+band 10/47  norms < 2.147e10  rows 22956  primes so far 944290028  sieve 42.6s gpu 61.8s
+band 12/47  norms < 2.577e10  rows 25147  primes so far 1124116662  sieve 51.4s gpu 74.6s
+band 14/47  norms < 3.006e10  rows 27162  primes so far 1302689224  sieve 60.1s gpu 87.2s
+band 16/47  norms < 3.436e10  rows 29037  primes so far 1480208578  sieve 68.8s gpu 99.8s
+band 18/47  norms < 3.865e10  rows 30799  primes so far 1656804438  sieve 77.6s gpu 112.6s
+band 20/47  norms < 4.295e10  rows 32465  primes so far 1832600218  sieve 86.3s gpu 125.3s
+band 22/47  norms < 4.724e10  rows 34049  primes so far 2007665704  sieve 95.1s gpu 138.0s
+band 24/47  norms < 5.154e10  rows 35563  primes so far 2182096720  sieve 103.9s gpu 150.7s
+band 26/47  norms < 5.583e10  rows 37015  primes so far 2355938876  sieve 112.7s gpu 163.5s
+band 28/47  norms < 6.013e10  rows 38413  primes so far 2529247218  sieve 121.6s gpu 176.2s
+band 30/47  norms < 6.442e10  rows 39761  primes so far 2702048430  sieve 130.4s gpu 188.8s
+band 32/47  norms < 6.872e10  rows 41065  primes so far 2874380060  sieve 139.3s gpu 201.5s
+band 34/47  norms < 7.301e10  rows 42329  primes so far 3046286556  sieve 148.2s gpu 214.1s
+band 36/47  norms < 7.731e10  rows 43556  primes so far 3217794382  sieve 157.1s gpu 226.7s
+band 38/47  norms < 8.160e10  rows 44749  primes so far 3388918130  sieve 166.0s gpu 239.3s
+band 40/47  norms < 8.590e10  rows 45912  primes so far 3559706630  sieve 174.9s gpu 251.9s
+band 42/47  norms < 9.019e10  rows 47046  primes so far 3730131732  sieve 183.8s gpu 264.5s
+band 44/47  norms < 9.449e10  rows 48153  primes so far 3900240358  sieve 192.7s gpu 277.1s
+band 46/47  norms < 9.878e10  rows 49235  primes so far 4070038294  sieve 201.7s gpu 289.7s
+band 47/47  norms < 1.000e11  rows 49537  primes so far 4118044096  sieve 203.9s gpu 293.1s
+done: 4118044096 prime-ideal angles counted, 4118044096 binned (match); sieve 203.9s gpu 293.1s total 501.0s -> /home/meyer/pp/out/hist_D163_1e11.bin
+wrote /home/meyer/pp/out/hist_D163_1e11.arcvar.json (46 arc lengths)
+=== ALL DONE 2026-12-04T23:45:46-05:00
