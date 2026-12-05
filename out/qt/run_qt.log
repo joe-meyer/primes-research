@@ -1,1 +1,7 @@
 === qt 1e9 2026-12-05T08:30:51-05:00
+Q(zeta16)+: regulator 2.4418, X = 1.000e9, 6 threads
+[726s] pass 0: 50845844 prime-norm points; rough candidates (z=[100, 1000, 2154]): [116866146, 81634356, 72841628]; float-round warnings 0
+CHECK: prime-norm points 50845844 vs 4 x split primes = 50845844 -> EXACT MATCH
+[1425s] pass 1 done
+done: 50845844 prime-norm points counted, 50845844 binned (match); total 1426s -> ../out/qt/hist_QT16_1e9.bin
+=== ALL DONE 2026-12-05T08:54:36-05:00

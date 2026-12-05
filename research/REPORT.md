@@ -152,6 +152,16 @@ at every one of the M² = 2048² positions (periodic), K = M/L boxes per side, y
 Prior art: equidistribution of prime ideals on tori (multi-dimensional Hecke, arXiv 1509.04378) and the spin of prime ideals (arXiv 1110.6331) exist; I found no variance
 measurement on a rank ≥ 2 torus. This search was shallow.
 
+**3.4d Diffraction (structure factor) of prime ideals on the rank-2 torus** (`ct_fourier.py`; Q(ζ₇)⁺ and Q(ζ₉)⁺ at X = 10¹⁰, 2048² grid, rings 0 and 3).
+S(m) = |Σ e^{−2πi m·x}|²/N from the point histogram (Poisson = 1; values at |m| above ~500 are depressed by the binning). Results:
+- **No Bragg peaks.** The largest S over ~1.3·10⁶ modes at |m| > 20 is 14–16× the mean, as expected for exponential speckle (ln of the number of modes ≈ 15), for the primes and the
+  sieve model alike (one outlier, 18× for Q(ζ₉)⁺ ring 0 at (61, −995) near the Nyquist edge, is a 2% fluctuation and not repeated in the other ring or field). The prime-ideal arrays are diffuse.
+- **Suppressed density fluctuations (hyperuniform-like) at low |m|.** For Q(ζ₇)⁺, ring 0: S = 0.06 at |m| = 1, 0.2 at |m| = 2–5, 0.3 at 10–14, 0.5 at 40–50, reaching the
+  sieve model's value (≈ 0.6) at |m| ≈ 100–140, while the z = 2154 sieve model sits at 0.25–0.6 over |m| = 1–50. So S_primes/S_null ≈ 0.35 for |m| < 5, rising to 1 near |m| ≈ 100–150,
+  the Fourier-space version of "rigidity until the number of boxes ≈ 3.3 √N" (|m| ≈ 100–150 corresponds to ~ 4·10⁴ boxes). Q(ζ₉)⁺ and ring 3 show the same shape.
+- This agrees with the 2024 finding that the primes on the line have a purely diffuse (absolutely continuous) diffraction spectrum (arXiv 2406.13687), contradicting earlier claims of
+  Bragg-like peaks; I found no prior work on the diffraction of prime ideals of other quadratic or cubic fields, but this is the same information as the box variance in different language.
+
 **3.5 Prior art and novelty.** The variance conjecture (Rudnick–Waxman 2017; refined with the Ratios Conjecture by Chen et al. 2019) is stated for
 Gaussian primes only, with a function-field analogue; I found no numerical or theoretical statement for other discriminants, for the
 class-number question, or for quaternion primes (only plots of Hurwitz primes on S³ and a variance conjecture for lattice points on S²). The

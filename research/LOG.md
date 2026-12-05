@@ -96,3 +96,5 @@
          cubictorus. cubictorus now takes --params (cyc_cubic_params.py: cyclic cubic fields of prime conductor via Gaussian periods + cyclotomic-unit lattice);
          EXACT count at 3e7 for q = 7, 13, 19, 37, 79, 97 (regulators 0.53, 1.37, 1.95, 3.13, 4.70, 5.17). Running q = 13, 19, 37 (host2) and 97, 79 (host1) at X=1e10,
          laptop Q(zeta7)+/Q(zeta9)+ at 1e11, desktop Q(zeta16)+ quartic (rank 3) at 1e9.
+- 09:10  Fourier / diffraction of the rank-2 torus point sets (ct_fourier.py, Q(zeta7)+, Q(zeta9)+, 1e10): no Bragg peaks (max S ~ speckle expectation), strong suppression at
+         |m| <~ 100 relative to the sieve model (0.06-0.3 vs 0.25-0.6), hits the null near |m| ~ 100-150. Consistent with the variance results; 1D prime diffraction is also diffuse (arXiv 2406.13687).
