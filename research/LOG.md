@@ -88,3 +88,7 @@
          +0.64+-0.13 (K=30), 0.42+-0.09 (K=300), 0.06+-0.08 (K=3000). REPORT 3.4b rewritten. (Earlier log timestamps in this section are approximate.)
 - 06:00  Real quadratic at X=1e11 (laptop, 20-50 min/field): d=5,13,43,97. Primes slope 1.90-2.09, dy(K=30) vs ln Q slope 0.91+-0.26 (4 fields); dy per field
          consistent with the 1e10 values. REPORT 3.4b updated. Wrapping up: all queued experiments finished, repo committed.
+- 08:30  CUBIC TORUS. cubictorus.rs: Q(zeta7)+ and Q(zeta9)+, totally positive generators in the cell of the unit lattice squared; count of prime-norm points = 3*split+1
+         EXACT at 3e6, 1e9, 5e9 (the 1e10 "MISMATCH" was the check using a u32 prime list; fixed to read the bitmap). X=1e10 (desktop, ~8-10 min/field):
+         primes slope 2.83+-0.06 / 2.86+-0.02 vs null 2.23 / 2.09; dy(K=30) = -1.55+-0.25 / -1.92+-0.32, vanishing near K^2 ~ 3.3 sqrt(N). Laptop 1e11 runs
+         died in the old check (u32 primes_up_to at 1e11) and were relaunched at 08:27. Prior-art search for rank>=2 variance: nothing found. REPORT 3.4c.

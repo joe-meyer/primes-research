@@ -1,0 +1,13 @@
+=== field 7 2026-12-05T07:57:55-05:00
+field 7: regulator 0.5255, X = 1.000e10, 6 threads
+[205s] pass 0: 455050645 prime-norm points; rough candidates (z=[100, 1000, 2154]): [1179001467, 806942940, 733938765]; float-round warnings 0
+CHECK: prime-norm points 455050645 vs 3 x split primes + 1 = 424337257 -> MISMATCH
+[481s] pass 1 done
+done: 455050645 prime-norm points counted, 455050645 binned (match); total 481s -> ../out/ct10/hist_CT7_1e10.bin
+=== field 9 2026-12-05T08:05:57-05:00
+field 9: regulator 0.8493, X = 1.000e10, 6 threads
+[259s] pass 0: 455053033 prime-norm points; rough candidates (z=[100, 1000, 2154]): [1192052922, 804794412, 735886263]; float-round warnings 0
+CHECK: prime-norm points 455053033 vs 3 x split primes + 1 = 329169457 -> MISMATCH
+[590s] pass 1 done
+done: 455053033 prime-norm points counted, 455053033 binned (match); total 590s -> ../out/ct10/hist_CT9_1e10.bin
+=== ALL DONE 2026-12-05T08:15:47-05:00
