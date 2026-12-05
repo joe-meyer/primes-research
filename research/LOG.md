@@ -206,3 +206,13 @@ Chen et al. (1901.07386v3): Sections 5-9 and Appendix A read in full, Section 1 
 KRR (2001.09513v1): whole text. Short intervals are additive boxes {alpha: ||m(alpha)-x|| <= H} in Minkowski/integral-basis coordinates; Conjecture 5: V_K ~ (1-delta) E_K for every number field, from Gross-Smith plus Theorem 4. Numerics: quadratic fields only, X=1000, slow convergence; lower-order field-dependent terms explicitly not pursued. This is NOT our statistic (we use multiplicative sectors on the unit-log torus), so it is not prior art for dy(D,R) on cubic fields; my earlier one-line summary of it was right but I had overweighted it as a competitor.
 Net: no paper read treats unit rank >= 1 tori or D/R dependence. Remaining before any novelty claim: citation search for papers citing RW/Chen/KRR, the Huang-Liu-Rudnick real-quadratic sketch, Parzanchevski-Sarnak.
 New lead (I0a, hypothesis only): ln R enters through the archimedean spectral parameters ~ |k|/sqrt(R), predicting dy ~ ln D - 1.5 ln R; observed coefficient ratios -1.1 to -1.4 but magnitudes 4-8x too small.
+
+## 2026-12-05 - Citation search for I0 novelty (3 web searches, standard mode, not exhaustive)
+
+Queries: RW generalisation to number fields/units; variance of primes in sectors of real quadratic fields; Parzanchevski-Sarnak / HLR / angles of primes.
+Found, none of which states a variance conjecture or data for rank >= 1 unit tori or D/R dependence:
+- Baier, arXiv 2509.03657: Bombieri-Vinogradov for sectors in real quadratic fields (units are the main difficulty; small sectors would need zero-density estimates).
+- Baier-Roy, arXiv 2307.03513: prime ideals in small regions of real quadratic fields via Hecke Groessencharaktere.
+- Huang-Liu-Rudnick 1903.04005 (almost all narrow sectors; Section 4 real quadratic sketch), Gaussian almost primes 2303.05822, Discrepancies in the distribution of Gaussian primes 2105.02492 (not opened), Lester-Waxman-Yesha 2609.23214 (variance of lattice points in narrow sectors; not opened).
+- Parzanchevski-Sarnak 1704.02106 is quantum-gate construction; the prime-angle result is cited via HLR, not a paper of its own.
+Status: no direct prior art found for cubic/rank-2 unit tori. Unopened: 2105.02492, 2609.23214, 2307.03513, 2509.03657 (only snippets read). Search-engine absence is weak evidence.
