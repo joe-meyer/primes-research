@@ -80,3 +80,6 @@
          Quaternion X=1e5 done: primes/z46 = 0.34, 0.50, 0.66, 1.04 for l windows 12-24..64-97 (rises toward 1 with l); ln-l slope 5.4+-1.7 (X=1e5),
          0.9+-1.3 (X=6e4) vs conductor-heuristic 2: direction right, slope unresolved. REPORT 3.4 updated.
          Real quadratic: 8 of 20 fields done (d=2..14 at 1e10); first four give slope 1.96-2.07 for primes vs 1.1-1.5 for the null.
+- 03:25  REAL QUADRATIC DONE (20 fields, X=1e10; desktop d=2..29, laptop d=33..93, laptop run ~2.6 min/field vs desktop ~5). Primes slope in ln K = 1.985+-0.030,
+         null 1.364+-0.035. Null-subtracted dy: ln D_K +1.03+-0.34 (imag: +1.00+-0.11), ln R -1.59+-0.47 (prediction -2.06), K=30; vs ln Q_real slope
+         +0.62+-0.21, +0.46+-0.15, -0.01+-0.13 for K=30,300,3000. REPORT 3.4b; figure out/21_real_quadratic_conductor.png.
