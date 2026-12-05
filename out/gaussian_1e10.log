@@ -1,0 +1,10 @@
+[20:01:35] X=1e+10: sieves ready (94s)
+[20:07:10] lattice points a<b: 1,591,549,475; prime lattice points: 227,523,275 (429s)
+[20:12:43]          primes: N=455,046,550 min gap=0.0290 P(s<0.05)=0.0123 var(s)=1.3329 acf1=+0.00610
+[20:16:39]        cramer2d: N=455,008,640 min gap=0.0290 P(s<0.05)=0.0140 var(s)=1.4133 acf1=+0.00606
+[20:16:39]   z=100: 1 inner bins capped at p=1
+[20:22:17]  granville_z100: N=455,042,690 min gap=0.0290 P(s<0.05)=0.0123 var(s)=1.3725 acf1=-0.00599
+[20:22:17]   z=1000: 1 inner bins capped at p=1
+[20:27:41] granville_z1000: N=455,088,324 min gap=0.0290 P(s<0.05)=0.0123 var(s)=1.3837 acf1=-0.01218
+[20:30:15]         poisson: N=455,046,550 min gap=0.0000 P(s<0.05)=0.0488 var(s)=1.0001 acf1=+0.00008
+[20:30:15] done (1814s)

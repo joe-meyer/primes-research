@@ -147,32 +147,63 @@ This follows the Rudnick–Waxman (RW) convention.
 - 2D Granville: visible lattice points whose norm is coprime to P(z), kept
   independently, for z = 100 and z = 1000.
 
-At X = 10⁹ there are N = 50.8M angles (`out/9_gaussian_number_variance_1e9.png`).
+Runs: X = 10⁸, 10⁹ and 10¹⁰, with N = 5.8M, 50.8M and 455M angles. Charts:
+`out/9_gaussian_number_variance_1e9.png`, `…_1e10.png` and
+`out/10_gaussian_scaling.png`.
 
 **Results.**
 
-- **Small arcs (m ≲ 10³ expected points).** Primes give Var/mean ≈ 0.88, below
-  Poisson. That is a lattice effect: a sparse subset of a very regular set. The
-  z = 1000 sieve model reproduces it to within about 0.01 up to m ≈ 6×10³; the
-  z = 100 model departs from m ≈ 60. Lattice "Farey holes" around low-height
-  rational directions dominate the local spacing statistics in every lattice
-  model, so full-disk spacing histograms and gap autocorrelations are not clean
-  tests.
-- **Large arcs (m ≳ 2√N ≈ 1.4×10⁴).** The primes keep getting more rigid
-  (0.55, 0.45, 0.36, 0.27, 0.21 at m = 3.4×10⁴ … 1.2×10⁶). The z = 1000 model
-  levels off at about 0.56–0.6, the z = 100 model at about 0.65–0.7, and 2D
-  Cramér does not drop at all.
+- **Small arcs.** Primes give Var/mean ≈ 0.87–0.90, below Poisson. That is a
+  lattice effect: a sparse subset of a very regular set. The sieve models
+  reproduce this plateau, z = 1000 most closely. Lattice "Farey holes" around
+  low-height rational directions dominate local spacing statistics in every
+  lattice model, so full-disk spacing histograms and gap autocorrelations are
+  not clean tests.
+- **Large arcs.** The primes keep getting more rigid, while the sieve models
+  level off. At 10¹⁰:
+
+  | m | 1.4×10⁵ | 3.9×10⁵ | 1.1×10⁶ | 2.9×10⁶ | 7.9×10⁶ |
+  |---|---|---|---|---|---|
+  | K arcs | 3180 | 1168 | 429 | 157 | 58 |
+  | primes | 0.55 | 0.46 | 0.37 | 0.26 | 0.21 |
+  | z = 1000 | 0.63 | 0.58 | 0.55 | 0.51 | 0.45 |
+  | z = 100 | 0.71 | 0.68 | 0.64 | 0.57 | 0.58 |
+  | ± (primes) | 0.014 | 0.019 | 0.025 | 0.030 | 0.039 |
+
 - **A provable floor.** By the law of total variance, any model that keeps
-  candidates independently with probabilities p_i has Var/mean ≥ 1 − Σp_i²/Σp_i.
-  For these candidate sets the floor is 0.37 (z = 1000) and 0.57 (z = 100). The
-  primes fall below the z = 1000 floor for m ≳ 2×10⁵: 0.27 ± 0.04 at K = 105
-  arcs and 0.21 ± 0.05 at K = 43.
-- **What the floor means.** Matching the primes there would need acceptance
-  above about 0.8, i.e. candidates that are almost all primes (z close to √X),
-  which makes the comparison circular.
+  candidates independently with probabilities p_i has
+  Var/mean ≥ 1 − Σp_i²/Σp_i (`gaussian_report.py`).
+
+  | X | z = 1000 floor | z = 100 floor | primes below the z = 1000 floor |
+  |---|---|---|---|
+  | 10⁹ | 0.37 | 0.57 | 0.27 ± 0.04 (K = 105), 0.21 ± 0.05 (K = 43): about 3σ |
+  | 10¹⁰ | 0.44 | 0.61 | 0.26 ± 0.03 (K = 157), 0.21 ± 0.04 (K = 58): about 6σ |
+
+  With z fixed, the floor rises with X (the model gets less prime-like), while
+  the primes stay low. So the gap widens with scale. Matching the primes would
+  need candidates that are almost all primes (z close to √X), which makes the
+  comparison circular.
+- **Where the rigidity sets in.** The bend in the primes' own curve moves
+  roughly like √N, not like N:
+
+  | X | Var/mean falls to 0.80 at m = | m/√N | m/N |
+  |---|---|---|---|
+  | 10⁸ | 521 | 0.22 | 9.0×10⁻⁵ |
+  | 10⁹ | 2,450 | 0.34 | 4.8×10⁻⁵ |
+  | 10¹⁰ | 7,920 | 0.37 | 1.7×10⁻⁵ |
+
+  The local exponent is 0.71, then 0.53, trending toward 0.5. That is consistent
+  with RW's transition at K ≈ √N, up to log corrections. Plotted against m/√N
+  the primes' curves nearly collapse; the sieve models' curves do not.
+- **Correction.** An earlier claim that the z = 1000 model departs from the
+  primes at m ≈ 2√N does not hold up. The departure point depends on z and X:
+  never at 10⁸, 6.3√N at 10⁹, 0.33√N at 10¹⁰. What does scale with √N is the
+  primes' own onset of rigidity.
 - **Interpretation.** This is consistent with RW's account that large-scale
-  angular rigidity comes from zeros of Hecke L-functions. That structure lies
-  beyond sieve plus lattice, and here its onset is measured at about m ≈ 2√N.
+  angular rigidity comes from zeros of Hecke L-functions. Lattice and sieve
+  models reproduce the small-arc plateau but neither the √N-scaled onset nor the
+  depth of the rigidity, and no independent-selection model can reach that depth
+  (about 6σ at 10¹⁰).
 
 **Caveats.**
 
@@ -262,9 +293,9 @@ Rubino's package: https://zenodo.org/records/20558075, file
 
 ## Status and next steps (2026-12-04)
 
-- [ ] Gaussian angles at 10¹⁰ (`--lean`), running. Check that the
-  sieve-model departure moves to about 2√N (about 4×10⁴) and that primes go
-  further below the floor. Then run `gaussian_report.py 1e10`.
+- [x] Gaussian angles at 10¹⁰. The primes are about 6σ below the floor. The
+  sieve-departure point does not scale with √N, but the primes' own onset
+  roughly does.
 - [ ] Match the sieve level across scales: z = X^(1/3), so z ≈ 2154 at 10¹⁰.
 - [ ] Use disjoint norm rings as independent realizations, to beat the √(2/K)
   error at large arcs.
