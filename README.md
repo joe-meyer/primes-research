@@ -205,6 +205,34 @@ Runs: X = 10⁸, 10⁹ and 10¹⁰, with N = 5.8M, 50.8M and 455M angles. Charts
   depth of the rigidity, and no independent-selection model can reach that depth
   (about 6σ at 10¹⁰).
 
+### Matched sieve level and independent rings (`gaussian_rings.py`, `gaussian_rings_chart.py`)
+
+**Setup.** The sieve level is z = X^(1/3), so u = 3 at every scale. Norms are
+split into 6 dyadic rings (X/2^(j+1), X/2^j], each an independent realization.
+Errors are ring-to-ring standard errors. The floor is compared with the primes
+ring by ring (paired). See `out/12_gaussian_rings.png`.
+
+**How far the primes fall below the floor** (floor − primes, in σ):
+
+| arcs K | 10⁸ (z = 464) | 10⁹ (z = 1000) | 10¹⁰ (z = 2154) |
+|---|---|---|---|
+| 10 | +4.3σ | +5.6σ | **+15.7σ** |
+| 25 | +1.9σ | +5.7σ | +8.1σ |
+| 63 | +0.3σ | +2.9σ | +5.6σ |
+| 100 | −0.7σ | +1.0σ | +3.4σ |
+
+**Results.**
+
+- **The floor is stable.** At fixed u it holds at about 0.31–0.35 across
+  scales (ring means).
+- **The primes keep getting more rigid.** At fixed K their Var/mean falls: at
+  K = 10 it is 0.130, then 0.109, then 0.083. That is the direction Hecke theory
+  predicts. The gap therefore widens with X, and the range of K where the primes
+  break the floor extends to more arcs.
+- **The model tracks the primes where it should.** The matched model agrees with
+  the primes for K ≳ 10³ at 10⁸–10⁹ and K ≳ 10⁴ at 10¹⁰. It then levels off at
+  about 0.4–0.45.
+
 ### Universality: Eisenstein primes (`eisenstein_angles.py`, `universality.py`, `universality_stats.py`)
 
 **Setup.** Z[ω] has 6 units, so angles are taken mod π/3, with φ = 6θ and Hecke
@@ -333,17 +361,16 @@ Rubino's package: https://zenodo.org/records/20558075, file
 - [x] Gaussian angles at 10¹⁰. The primes are about 6σ below the floor. The
   sieve-departure point does not scale with √N, but the primes' own onset
   roughly does.
-- [ ] Match the sieve level across scales: z = X^(1/3), so z ≈ 2154 at 10¹⁰.
-- [ ] Use disjoint norm rings as independent realizations, to beat the √(2/K)
-  error at large arcs.
+- [x] Match the sieve level across scales (z = X^(1/3)) and use disjoint norm
+  rings as independent realizations. Done in `gaussian_rings.py`.
 - [ ] Implement Chen et al.'s weighted, smoothed statistic and test their
   Conjecture 1.2. Needs the Section 9 constants from their paper.
 - [x] Universality: Eisenstein integers Z[ω] at 10⁹. The prime curves agree
   with Z[i] (χ² 1.9/8).
 - [ ] Third system: Q(√−2), with units ±1 and angles mod π. Then function
   fields F_q[T].
-- [ ] Ring analysis with matched z = X^(1/3) at 10⁸ (done), 10⁹ and 10¹⁰
-  (running) → `gaussian_rings.py`.
+- [x] Ring analysis with matched z = X^(1/3) at 10⁸, 10⁹ and 10¹⁰. The primes
+  are up to 15.7σ below the floor at 10¹⁰.
 - [ ] Restate the angle results in hyperuniformity language (structure factor
   S(k)).
 - [ ] Optional: derive the coefficient of the lag-1 finite-L correction.
