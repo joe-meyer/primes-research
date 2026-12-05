@@ -54,8 +54,9 @@ same sieve information as the real primes, so any difference would be structure 
 |---|---|---|---|---|---|---|---|
 | bits near 10⁹ (of 4.61) | 0.545 | 1.039 | 1.833 | 2.553 | 3.055 | 3.461 | |
 | bits near 10¹¹ (of 4.81) | 0.527 | 0.971 | 1.668 | 2.349 | 2.737 | 2.887 | 3.078 |
+| bits near 10¹³ (of 4.91) | 0.507 | 0.913 | 1.512 | 2.129 | 2.498 | 2.607 | 2.714 |
 
-- **Real primes = sieve model.** For z ≤ 10⁴ the two agree to within 0.0009 bits (10⁹) and 0.0005 bits (10¹¹), with errors ≈ 0.001. There
+- **Real primes = sieve model.** For z ≤ 10⁴ the two agree to within 0.0009 bits (10⁹), 0.0005 bits (10¹¹) and 0.0004 bits (10¹³), with errors ≈ 0.001. There
   is no information about the next gap in the real primes beyond what the sieve gives.
 - **Beyond z₀ = 10⁴ only the real primes can follow**, since the model has no sieving there: they keep gaining (3.08 bits at 10⁵ near 10¹¹)
   because those survivors are truly primes. That is trial division, not a pattern.
