@@ -6,8 +6,9 @@ edition = "2024"
 publish = false
 
 [dependencies]
-# megamath from bigmont-wgpu main (11357e8, PR #53 merged), via a local worktree at that commit.
-megamath = { path = "../../bigmont-wgpu-main/megamath" }
+# megamath (github.com/joe-meyer/megamath, formerly bigmont-wgpu) at main 55af587 (PR #54, the
+# rename), via a local worktree at that commit: N:\Programming\megamath-main (desktop), ~/pp/megamath-main (laptop).
+megamath = { path = "../../megamath-main/megamath" }
 # Must be the exact wgpu megamath pins, so device and queue types are shared.
 wgpu = { git = "https://github.com/gfx-rs/wgpu", rev = "60cef2be828e03ba54e2e1598001b4625c0c2163" }
 pollster = "1.0.3"

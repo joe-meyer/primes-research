@@ -319,9 +319,12 @@ for the GPU (megamath + gapsieve) streaming pipeline.
 
 ## GPU pipeline (`gpu-angles/`, Rust + WGSL on megamath)
 
-**Dependencies.** The crate depends on megamath (bigmont-wgpu main, 11357e8,
-PR #53) by path, through a worktree at `N:\Programming\bigmont-wgpu-main`, and
-on the same pinned wgpu revision. `Cargo.lock` is seeded from bigmont-wgpu. The
+**Dependencies.** The crate depends on megamath
+([joe-meyer/megamath](https://github.com/joe-meyer/megamath), formerly
+bigmont-wgpu) at main `55af587` (PR #54, the rename) by path, through a worktree
+at `N:\Programming\megamath-main`, and on the same pinned wgpu revision.
+`Cargo.lock` is seeded from megamath's. The 10¹¹ batch was built against
+`11357e8`, which has the same library code. The
 device is opened with SHADER_INT64 + SHADER_F64 and wrapped in megamath's `Gpu`
 (health checks, waits, read-back).
 
