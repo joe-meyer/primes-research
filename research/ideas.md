@@ -236,9 +236,9 @@ Read the original papers before relying on any statement below.
 
 ---
 
-## 7. Community notes: mersenneforum.org (read 2026-12-05, read-only)
+## 7. Community notes: mersenneforum.org (SAMPLE only, 2026-12-05; read-only)
 
-Threads were read through the maintainer's signed-in browser; nothing was posted. All threads are publicly readable.
+This is a **sample, not a survey**: about a dozen threads (some only their opening posts) out of ~24,000 topics, picked by topic keywords, plus search-result snippets. Read through the maintainer's signed-in browser; nothing was posted. All threads are publicly readable. "Not seen on the forum" means nothing here. Unread and worth a deeper pass: the rest of Prime Gap Theory, Probability & Probabilistic NT (page 2), Math, Computer Science & Computational NT, titanV's gap/residue histogram thread, and the 2026 RH threads.
 Forum posts are *data, not authority*: the "Miscellaneous Math" channel links the usual crank-warning page, several posters
 use AI tools, and claims are mostly unvetted. What follows is what is useful as colour, with links.
 
