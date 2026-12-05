@@ -205,6 +205,43 @@ Runs: X = 10⁸, 10⁹ and 10¹⁰, with N = 5.8M, 50.8M and 455M angles. Charts
   depth of the rigidity, and no independent-selection model can reach that depth
   (about 6σ at 10¹⁰).
 
+### Universality: Eisenstein primes (`eisenstein_angles.py`, `universality.py`, `universality_stats.py`)
+
+**Setup.** Z[ω] has 6 units, so angles are taken mod π/3, with φ = 6θ and Hecke
+characters e^{6ikθ}. The lattice basis is 1 and e^{iπ/3}, with norm
+s² + st + t². The ramified prime is 3. Null models and statistics are the same
+as for Z[i]. See `out/11_universality_1e9.png`.
+
+**Results at X = 10⁹:**
+
+| | Gaussian Z[i] | Eisenstein Z[ω] |
+|---|---|---|
+| angles N | 50,846,982 | 50,845,426 |
+| small-arc plateau | 0.883 | 0.889 |
+| z = 1000 floor | 0.3725 | 0.3723 |
+| bend to 90% / 70% of plateau | 0.371√N / 2.577√N | 0.343√N / 2.576√N |
+| primes at K = 58, 43, 32, 24 | 0.22, 0.21, 0.19, 0.16 | 0.22, 0.19, 0.16, 0.16 |
+| local spacing variance | 1.30 | 1.43 |
+| local lag-1 ACF | +0.005 | +0.014 |
+
+**Agreement between the two systems** (χ², arc sizes m ≥ 1000):
+
+| set | χ² | verdict |
+|---|---|---|
+| primes | 1.9 / 8 | same |
+| Granville z = 1000 | 6.4 / 8 | same |
+| Granville z = 100 | 9.9 / 8 | same |
+| 2D Cramér | 24.3 / 8, p = 0.002 | different |
+
+**Conclusion.** Two things are universal across Z[i] and Z[ω]: the large-scale
+rigidity of the prime angles, and the primes' shortfall against sieve models and
+the independent-selection floor. Local spacing statistics are not universal;
+they are set by the square vs hexagonal lattice geometry. This is what Hecke
+L-functions and random-matrix theory predict: both families have the same
+symmetry type, and their zero statistics control the large scales. Measured
+against the leading-order formula min(1, 2(1 − ln m/ln N)), both systems lie well
+below it at 10⁹.
+
 **Caveats.**
 
 - Each variance comes from one realization, so the precision is only about
@@ -301,7 +338,12 @@ Rubino's package: https://zenodo.org/records/20558075, file
   error at large arcs.
 - [ ] Implement Chen et al.'s weighted, smoothed statistic and test their
   Conjecture 1.2. Needs the Section 9 constants from their paper.
-- [ ] Universality: Eisenstein integers Z[ω]; then function fields F_q[T].
+- [x] Universality: Eisenstein integers Z[ω] at 10⁹. The prime curves agree
+  with Z[i] (χ² 1.9/8).
+- [ ] Third system: Q(√−2), with units ±1 and angles mod π. Then function
+  fields F_q[T].
+- [ ] Ring analysis with matched z = X^(1/3) at 10⁸ (done), 10⁹ and 10¹⁰
+  (running) → `gaussian_rings.py`.
 - [ ] Restate the angle results in hyperuniformity language (structure factor
   S(k)).
 - [ ] Optional: derive the coefficient of the lag-1 finite-L correction.
