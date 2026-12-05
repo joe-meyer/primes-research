@@ -72,6 +72,8 @@ tables with a small script. Until then, hand edits are cheaper than infrastructu
 | C7 | A formula fitted to the first 20 primes predicts none of primes 21-1000 exactly (0-3 hits of 980); smooth models track the density only (Cipolla best, ~6 index error). | NULL | 8 models | 15:30 entry |
 | C8 | Base study: base 34 scored best, but digits only carry divisibility (no base-specific structure beyond it). | NULL / KNOWN | See REPORT section 1 for the exact statistic | REPORT |
 | C9 | Float-norm artefact: float products lose integer accuracy for large regulators near X = 1e10, so fields 564, 404, 469, 785 (and 473 slightly) are unconfirmed until exact-norm reruns finish. | CAVEAT | Exact reruns running on host1/host2 | pending |
+| C10 | Conditioning on q = 2kp + 1 being prime changes the small-prime content of k: P(r \| k) = 1/(r-1), not 1/r. Reproduced on 791,758 primes q (p ~ 1e8, k <= 2e5): P(3\|k) = 0.5008, P(5\|k) = 0.2500, P(7\|k) = 0.1663, P(11\|k) = 0.0999 (predicted 0.5, 0.25, 0.1667, 0.1; random-k 0.333, 0.2, 0.143, 0.091). This verifies the *premise* of a forum claim that GIMPS's P-1 probability model misses a ~9% excess; the PrimeNet data analysis itself is not reproduced. | EMPIRICAL (premise only) | se <= 0.0006 | `research/check_forum_premises.py`, LOG 2026-12-05 ~21:00 |
+| C11 | Euler's n^2+n+41 is **not** more prime-rich than integers pre-sieved to the same bound: n in [1e6, 3e6): prime fraction 0.2295 vs 0.2323 for random integers of the same size coprime to all primes <= 37 (ratio 0.988 +- 0.004). Its raw advantage (6.6/ln V over plain integers) is exactly what sieving to 37 gives (6.72/ln V). | EMPIRICAL | 2e6 polynomial values, 2e5 baseline | same script |
 
 ---
 
@@ -86,11 +88,13 @@ Novelty odds are our honest guess *after* the literature check in section 5. All
 | I1 | Regress dy on ln(kappa) (zeta residue) using the 13 fields; then test whether kappa alone explains the field dependence. | Number fields | No direct paper found; kappa bounds (Garcia-Lee etc.) exist, none linked to prime-ideal variance | Medium | **Low** | PLANNED | After exact reruns land; prediction below. |
 | I2 | Beurling lab: synthetic prime systems with the same density but controlled multiplicative structure; see which of dy, Walsh, neighbour statistics respond. | Beurling | No Cramer-variance-for-Beurling paper found (one search, not exhaustive) | Medium | **Medium** | PRIOR-ART | Build generator; reuse the dy pipeline at 1e9. |
 | I3 | Function-field calibration: run the torus/neighbour tests for irreducibles in F_q[t], where large-q Bateman-Horn is a theorem. | Function fields | Entin proves the large-q limit only | Medium | **Medium** | PRIOR-ART | Small-q regime is where numerics can say something new. |
-| I4 | Prime-rich polynomial search: rank quadratic/cubic forms by Bateman-Horn constant, verify by sieve. | Bateman-Horn | Rivin's experiments; Euler/Heegner (constant ~3.3); records exist; active hobbyist work on mersenneforum (section 7) | Low-Medium | **Low-Medium** | PRIOR-ART | Constant-factor gain only. **Rule:** always compare against an equally pre-sieved random baseline (L12). Forum precedent: predict each polynomial's multiplier from its modular roots *before* counting fresh windows. |
+| I4 | Prime-rich polynomial search: rank quadratic/cubic forms by Bateman-Horn constant, verify by sieve. | Bateman-Horn | Rivin's experiments; Euler/Heegner (constant ~3.3); records exist; active hobbyist work on mersenneforum (section 7) | Low-Medium | **Low-Medium** | PRIOR-ART | **Downgraded by C11:** against an equally pre-sieved baseline the Euler polynomial gains nothing (ratio 0.988); local root structure only substitutes for sieving effort. Remaining value: structured families with cheap tests (I8). **Rule:** always compare against an equally pre-sieved random baseline (L12). Forum precedent: predict each polynomial's multiplier from its modular roots *before* counting fresh windows. |
 | I5 | Gowers U^k norms of the W-tricked prime indicator. | Additive combinatorics | Heavy | Low | **Low-Medium** | INBOX | U^2 is covered by C5. |
 | I6 | Compare dy variance to GUE/RMT predictions. | RMT | Heavy | Low | **Medium** | INBOX | Hard part is deriving the prediction. |
 | I7 | Scan simple dynamical sequences for Mobius/prime correlation. | Ergodic | Heavy, L10 conjectures none exist | Low | **Medium** | INBOX | Open-ended. |
 | I8 | Structured families (Mersenne-like, elliptic-curve Lucas-Lehmer) with a fast deterministic test. | Prime hunting | Known, active | Medium | **High** | INBOX | Only idea aimed at real search speed. |
+| I9 | NFS-derived: Murphy's alpha-style root optimisation is a smoothness tool; test whether *any* root-structure bonus survives equal pre-sieving for primality (C11 says no for Euler's polynomial; try degree 3-5 and multi-variable forms). | NFS polynomial selection | alpha is proven to track smooth proportion (Barbulescu-Lachand); no source linking alpha to Bateman-Horn found | Low | **Low** | PRIOR-ART | Extend `research/check_forum_premises.py` to cubic/quartic forms. |
+| I10 | Cross-check our gap histograms and lag tests against two independent forum models: BriK's inclusion-exclusion gap densities and titanV's 4-parameter HL gap model (Dejan031 reports it matches natural tails to 1-3% at L ~ 47). | Prime gaps / Hardy-Littlewood | Known heuristics (Oliveira e Silva tables); the forum models are unvetted | Low | **Low-Medium** | INBOX | Compare against Part 1 outputs once the parameter files are downloaded and checked. |
 
 **Prediction for I1 (written before the run):** the dy-vs-ln(kappa) fit will do about as well as the (ln D, ln R) fit (chi2/dof ~ 1)
 but will *not* explain the out-of-sample shortfall of C3, because that shortfall is shared by clean and float-warning fields alike.
@@ -141,6 +145,11 @@ flowchart LR
   L13 -.->|integer-line analogue of| C1
   L12["L12 Mertens: sieve to B gives e^gamma ln B (PROVEN)"]
   L12 -->|fair baseline for| I4
+  C11["C11 Euler poly = pre-sieved baseline (EMPIRICAL)"]
+  C10["C10 q prime => P(r|k)=1/(r-1) (EMPIRICAL)"]
+  C11 -->|measured instance of| L12
+  C11 -->|downgrades| I4
+  L12 -->|explains| C10
   C1 --> C2
   C2 -->|fit tried| C3
   C9 -.->|caveat on| C3
@@ -171,7 +180,7 @@ flowchart LR
   classDef ours fill:#dbeafe,stroke:#2563eb,color:#111
   classDef idea fill:#dcfce7,stroke:#16a34a,color:#111
   class L1,L2,L3,L4,L5,L6,L7,L8,L9,L11,L12,L13 lit
-  class C1,C2,C3,C4,C5,C6,C7,C8,C9 ours
+  class C1,C2,C3,C4,C5,C6,C7,C8,C9,C10,C11 ours
   class I0,I1,I2,I3,I4,I8 idea
 ```
 
@@ -218,6 +227,17 @@ Read the original papers before relying on any statement below.
   number fields: not covered by this search.
 - **RH claim.** Wikipedia page "Alpoge's proof of the Riemann hypothesis", Winbuzzer and AI Weekly coverage of the Clay
   response. Secondary sources only; not read the proof.
+
+- **NFS and prime-finding (searched 2026-12-05, one search per topic).**
+  - Murphy's alpha is computed from the number of roots of a polynomial modulo each prime; small alpha means a high proportion of smooth values, and Barbulescu-Lachand
+    proved this ([Some mathematical remarks on the polynomial selection in NFS](https://arxiv.org/abs/1403.0184)). I found no source linking alpha to the Bateman-Horn constant,
+    though both are products or sums of local terms over root counts.
+  - Rotation and root-optimisation methods exist to maximise roots mod small primes ([Root optimization of polynomials in the number field sieve](https://arxiv.org/abs/1212.1958)).
+  - Proven density of smooth ideals in a number field is lambda_K * rho(u), where **lambda_K is the residue of the Dedekind zeta function at s = 1** (Scourfield, as cited in
+    [Refined Analysis of the Asymptotic Complexity of the Number Field Sieve](https://arxiv.org/abs/2007.02730)). This is the same invariant kappa that I1 asks about for our gap.
+  - Batch smoothness detection (product and remainder trees) is due to Bernstein ([Factoring into coprimes / smooth parts of integers](https://facthacks.cr.yp.to/batchtrial.html));
+    I found nothing tying it to prime-candidate generation. For candidates in arithmetic progressions ordinary sieving is already near-optimal; batch methods could only help
+    unstructured candidate lists (my reasoning, untested).
 
 ---
 
@@ -280,3 +300,35 @@ use AI tools, and claims are mostly unvetted. What follows is what is useful as 
 - **Practical remarks (per forum posts, not verified).** A BPSW counterexample (a composite that passes both tests) would be a notable result; the
   reward Perig mentions is small ($30, Pomerance) and no counterexample is known. Random PRPs are "of no research value"; only proven primes count.
 - Do norms of lattice points in a cubic field deviate from the sieve null in smoothness (not just primality) the way prime-ideal norms do (C1)? Check NFS literature (Murphy alpha, smoothness-correlation papers) before running anything. Low priority and off our prime-finding goal unless it leads to a better prime-rich-candidate generator.
+
+### Second pass: newest first, back to June 2026 (partial)
+
+Coverage: topic lists (Math pages 1-2, Computer Science pages 1-2, Prime Gap Searches pages 1-2, Miscellaneous Math page 1, Probability page 1, Analysis page 1, News page 1) plus
+about ten threads, several only in part (marked). Still **not** covered: Number Theory Discussion Group, Conjectures 'R Us and the other search projects, Factoring subforums, pages beyond 2.
+
+- **No new Mersenne prime since M52** (Oct 2024) according to the News forum, as of early December 2026; GIMPS turned 30 in January 2026
+  ([News](https://www.mersenneforum.org/node/98), [M52 thread](https://www.mersenneforum.org/node/1055976)).
+- **Premise check of a forum claim (C10).** MW1995's thread argues Prime95's P-1 probability model treats k in q = 2kp + 1 as random, while conditioning on q prime makes
+  P(r | k) = 1/(r-1); it reports ~9% more P-1 factors than the model predicts, predicted in advance on held-out ranges
+  ([thread](https://www.mersenneforum.org/node/1132665), read the first ~5,000 of ~7,900 characters; zero replies yet). The author tested several other proposed patterns
+  (residue classes, p-1 structure, gap rigidity of exponents) and reports all null, as ours were. **Our reproduction (C10) confirms the premise only**; the PrimeNet
+  data result is untested and the model comparison is theirs. Per L12 the effect is the same local-factor mechanism as Mertens.
+- **Sieving state of the art.** PrimeAtlas reports 1.59 G numbers/s at 10^25 using a "jump gear" built on Helfgott's improved sieve of Eratosthenes
+  (Math. Comp. 2020), with Lean-checked overflow bounds, and compares itself with primesieve and the Pseudosquares Prime Sieve
+  ([thread](https://www.mersenneforum.org/node/1132042)); a second thread benchmarks an alternative segmented sieve at 10^19 against primesieve
+  ([thread](https://www.mersenneforum.org/node/1116906)); another reports the exact (10^24 + 10^12)-th prime found by sieving 6e13 integers on a consumer PC
+  ([thread](https://www.mersenneforum.org/node/1132604)). All self-reported, unreviewed. Takeaway: nothing from our statistics competes with these sieves.
+- **Gap models.** titanV posts a Hardy-Littlewood/Brent-style gap-density model with fitted correction parameters and claims to reconstruct li(x) to ~5e-6% at e^62
+  from gap histograms; Dejan031 reports an independent unbiased test at L ~ 47 matching to 1-3%
+  ([thread](https://www.mersenneforum.org/node/1125936); read the first ~7,000 of ~17,900 characters). The model is unvetted; the independent overlay is more
+  convincing than the claim. Candidate cross-check for our Part 1 (I10).
+- **Primality proofs.** patnashev explains deterministic tests as finite groups of known order: N-1 (Fermat/Pocklington/Proth) and N+1 (Lucas, LL/LLR), and says
+  there is no known easy construction for endings like +2, -3 or generally +c; elliptic curves exist in principle but not an easy construction for a given +c
+  ([thread](https://www.mersenneforum.org/node/22956); first page, partly read). That open piece is exactly the target of I8. The ECPP record thread was still at 109,297 digits
+  as of early October ([thread](https://www.mersenneforum.org/node/14588)).
+- **RH proof consequences, per members.** If the proof holds, Miller's test with bases up to 2 (ln n)^2 proves primality deterministically: ATH computes ~1.27e11 bases for the
+  109,297-digit ECPP record; danaj notes ECPP/APR-CL are still much faster in practice for 100-2000 digits and give certificates
+  ([thread](https://www.mersenneforum.org/node/1131584), first ~11,000 of ~18,500 characters; page 2 unread). HermannSW tried to verify the Lean proof locally and
+  ran out of disk on a RAM drive part-way through (a setup failure; I did not read his later outcome).
+- **Idea hygiene lesson.** Silverman's 2026 "Algorithmic Idea" (a descent for factoring) was analysed in-thread as an identity in disguise: step (3) is the original problem with the
+  same number N + ab ([thread](https://www.mersenneforum.org/node/1125847)). Before running an experiment on an appealing recursion, check for a hidden identity.

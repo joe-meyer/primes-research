@@ -170,3 +170,10 @@
 - Back-of-envelope check (not a run): 100 intervals near 1e9 holding ~5e5 primes had variance 95,661 vs Poisson 5e5; Montgomery-Soundararajan-type formula (H/ln N)(1 - ln H/ln N) gives ~1.10e5 (within 15%). So the integer-line variance deficit is the known cousin of our torus rigidity gap C1 -> strengthens I0 (read Rudnick-Waxman / KRR first).
 - New literature claims L12 (Mertens: pre-sieved streams need a pre-sieved baseline), L13 (variance deficit); new inbox items (fair-baseline rule, BriK gap formula cross-check, hal1se twin-count data). Forum content treated as unvetted data.
 - 2026-12-05 ~20:00 ET: user-supplied thread 'Can AI break L[1/3] factoring' skimmed (pages 1, 3, 4; page 2 unread); summarised in ideas.md section 7 with all factoring/crypto claims marked unverified. No primality result in it.
+
+## 2026-12-05 ~21:00 ET - two local checks (desktop, single process, ~1 min) + NFS literature + forum second pass
+- `research/check_forum_premises.py`. (a) Primes q = 2kp+1 (p ~ 1e8, k <= 2e5, N = 791,758): P(3|k)=0.5008, P(5|k)=0.2500, P(7|k)=0.1663, P(11|k)=0.0999 vs predicted 1/(r-1) = 0.5, 0.25, 0.1667, 0.1 (random-k would give 0.333, 0.2, 0.143, 0.091). Verifies the premise of a forum claim; nothing about PrimeNet data.
+- (b) Euler's n^2+n+41, n in [1e6, 3e6): prime fraction 0.2295 vs 0.2323 for random integers of the same size coprime to primes <= 37; ratio 0.988 +- 0.004. So the polynomial's Bateman-Horn advantage over plain integers (6.6/ln V) equals what pre-sieving to 37 gives (6.72/ln V): no gain vs an equally pre-sieved baseline (L12, C11). Note: I first mis-normalised the constant (the quoted 3.32 is relative to 1/ln n, i.e. 6.64/ln f) and an in-head estimate of ratio ~0.5 was wrong; the run corrected it.
+- Literature: NFS Murphy alpha / root optimisation / smooth-ideal density lambda_K (Dedekind residue) / Bernstein batch smoothness; added to ideas.md section 5 and I9. lambda_K connects to I1 (kappa).
+- Forum second pass (newest first, back to June 2026; partial coverage listed in ideas.md section 7).
+
