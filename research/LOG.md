@@ -131,3 +131,9 @@
 - Cyclic q=79 (D=6241, R=4.70) at X=1e11 (z=4642): dy(K=30) = -1.43 (vs -0.95 at 1e10); gap deeper at fixed K, as for q=7,9 at 1e11 (-2.3, -2.6 vs -1.55, -1.92) - consistent with the K^2/sqrt(N) cutoff scaling.
 - Quartic Q(zeta16)+ at X=1e10 (z=2154): dy = -2.94+-0.36 at 41 boxes, -1.93+-0.27 at 955, -0.67+-0.11 at 16777, -0.08+-0.04 at 2.6e5 boxes (X=1e9: -2.3+-0.6 at 41, ~0 beyond 3e4). Gap persists to more boxes at larger X, same cutoff behaviour (K^3/sqrt(N)).
 - Desktop: fields 473, 785, 148, 321, 404 done; 316 running. host1: field 756 still in progress after >2h (slow CPU, large regulator).
+
+## 2026-12-05 ~12:25 ET - 13-field regression (7 cyclic + 6 non-cyclic: 148, 316, 321, 404, 473, 785)
+- D=316 (R=3.91): dy(K~30) = -2.20+-0.22 vs predicted -3.05 (shallower again). 6/6 out-of-sample fields shallower than the cyclic-only law by 0.5-0.9.
+- Joint fit at K~30: dy = a + 0.44+-0.10 ln D - 0.63+-0.20 ln R (chi2 2.0/10); at K~50: +0.37+-0.07, -0.55+-0.15 (chi2 2.4/10). ln D alone: chi2 12.0/11 (K30), 16.6/11 (K50) -> worse; R matters (3 sigma). Ratio s_R/s_D = -1.4+-0.5 vs -2 expected if the gap depends on D/R^2 (consistent at 1.1 sigma).
+- One-parameter ln(D/R^2) law now s = +0.38+-0.10 at K~30 (was +0.76+-0.22 from the 7 cyclic fields only): the earlier slope was biased high by the narrow (D,R^2) correlation range, as suspected.
+- Desktop free; next on it: neighbour-conditional test at 1e10.
