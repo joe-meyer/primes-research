@@ -137,3 +137,7 @@
 - Joint fit at K~30: dy = a + 0.44+-0.10 ln D - 0.63+-0.20 ln R (chi2 2.0/10); at K~50: +0.37+-0.07, -0.55+-0.15 (chi2 2.4/10). ln D alone: chi2 12.0/11 (K30), 16.6/11 (K50) -> worse; R matters (3 sigma). Ratio s_R/s_D = -1.4+-0.5 vs -2 expected if the gap depends on D/R^2 (consistent at 1.1 sigma).
 - One-parameter ln(D/R^2) law now s = +0.38+-0.10 at K~30 (was +0.76+-0.22 from the 7 cyclic fields only): the earlier slope was biased high by the narrow (D,R^2) correlation range, as suspected.
 - Desktop free; next on it: neighbour-conditional test at 1e10.
+
+## 2026-12-05 ~13:20 ET - neighbour-conditional test at X=1e10; field 564
+- Q(zeta7)+ and D=473 at X=1e10 (M=2048, z=2154 raw): corr(x, neighbour excess) = -0.0003 at best (w=8-32 cells), 4-8 sigma below null redraws; at X=1e9 the same fields gave -0.0009..-0.0013. The effect is ~3x SMALLER at 10x larger X (R^2 ~ 1e-7). So the leftover neighbour dependence weakens with scale: even less useful for search at larger sizes. (Not yet separated from the fact that windows contain more candidates at larger X.)
+- D=564 (R=5.40): dy(K~30) = -2.25+-0.33 vs predicted -3.10 (shallower again; 7/7 out-of-sample).
