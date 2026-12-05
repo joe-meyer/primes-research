@@ -250,3 +250,7 @@ Watcher still running for 733 (host2), 568 and 756 (host1).
 
 delta = <S_p ln X_r - ln C>: cubic mean +0.39 +- 0.06 over 16 fields, no dependence on ln D (corr -0.03), weak on ln R (+0.33) and ln rho (+0.54, p ~ 0.03 uncorrected, three comparisons). Radial profile (fields 621, 404, 7): ~0.0-0.3 at |m| 16-128, +0.55-0.7 at 256-512, +0.9-1.0 at 512-1024: grows near the crossover n ~ N, so it is a cusp-rounding (finite-N) effect rather than a field constant. Parity classes agree within 0.1 (sign characters not the cause). Field 97 behaves differently (delta ~ 0 to +0.36 until |m| ~ 256, then -0.11, +1.28), so the profile is noisy per field.
 The quartic offset (+1.0-1.4) appears at low pred, so it is a separate, still unexplained effect.
+
+## 2026-12-05 - I12b: z-dependence of S_R (existing data, pre-registered)
+
+Prediction registered in ideas.md (commit 92626f8) before the run: b(z) monotone decreasing in z, b(28000) = 1.0 +- 0.15, a(28000) = 1.0 +- 0.15. Result on out/ctraw_z (field 7, X = 1e9, rings 0 and 1): b = 4.34/4.04, 2.42/2.19, 1.56/1.54, 1.12/1.14, 0.96/1.08 for z = 100, 1000, 5000, 15000, 28000; a(28000) = 1.00/1.05. Passed. At X = 1e10, z = 2154 (out/ctraw10, fields 473 and 7, rings 0-2): b = 2.01-2.51, q = 0.60-0.64, matching X = 1e9, z = 1000 (same u = ln X / ln z = 3.0). So S_R is a function of u (or q).
