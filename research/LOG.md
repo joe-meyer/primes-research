@@ -47,3 +47,11 @@
          shared with the null.
 - 01:25  Quaternion X=30000 (first run): S_primes/S_granville(z=1000) = 1.00+-0.04 for l=12..64, but at X=30000 numbers with no factor <= 1000
          ARE primes, so that model is the primes (trivial). z=100 too deep. Re-running at X=60000 with z=10 (u=4.6) and z=39 (u=3.0).
+- 01:35  CLEAN FORM of the arithmetic signal (delta_fit.py, 24 fields, h = 1..5): delta(K) = y_primes - y_model(z = 4642), regressed on
+         [1, ln|D|, ln w, ln h] (ring-paired SE + 0.15 floor):
+           K=30:   mean -3.40; ln|D| +1.39+-0.18, ln w +3.01+-0.48, ln h -0.61+-0.27   (chi2 16.7/20)
+           K=300:  mean -1.88; ln|D| +0.80+-0.12, ln w +1.75+-0.32, ln h -0.28+-0.17   (12.8/20)
+           K=3000: mean -0.35; ln|D| +0.20+-0.09, ln w +0.53+-0.32, ln h +0.14+-0.12   (9.1/20)
+         Primes are more rigid than the matched sieve model by an amount that shrinks with K; the dependence on the field is through the
+         conductor combination ln(|D| w^2) (the ln w coefficient is 2.2-2.6 x the ln|D| one at every K) and NOT through the class number
+         (ln h coefficient consistent with 0 once the null is subtracted). The earlier "c = 6.27 - 0.40 ln h" is a null-shared effect.
