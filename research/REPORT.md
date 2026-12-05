@@ -160,6 +160,12 @@ So the same structure as the circle (real quadratic: +0.86 per ln D_K, −1.47 p
 in the ratio ≈ −2 expected for a conductor ∝ D/R². The statistical power is modest (6 fields, the range of ln(D/R²) is only 4.5–5.6, since D and R² grow together), so this is consistency with the conductor law, not a measurement of the exponent.
 Not yet in: q = 97 (host1), and 10¹¹ runs for Q(ζ₇)⁺, Q(ζ₉)⁺ (laptop).
 
+**3.4c-quater Scaling in X on the rank-2 torus** (Q(ζ₇)⁺ at X = 10¹¹ on the laptop, z = 4642 ≈ X^(1/3), 2048² grid, exact count 4,118,062,933 = 3 × split + 1). At fixed K, Δy is larger at 10¹¹
+(−2.31 ± 0.31 at K = 30 vs −1.55 ± 0.25 at 10¹⁰), but the two curves coincide when the box count K² is scaled with √X, i.e. K → K·10^(1/4):
+10¹⁰: K = 11.6, 18.8, 30.1, 48.8, 78.8, 128 → Δy = −2.62, −2.03, −1.55, −1.05, −0.63, −0.34;
+10¹¹: K = 22.0, 35.3, 56.9, 93.1, 146, 205 → Δy = −2.84, −2.06, −1.38, −0.83, −0.45, −0.26 (errors 0.1–0.5; all pairs agree within 1σ).
+So on the 2-torus the rigidity gap is a function of K²/√N (boxes per √N) alone, as for the arcs of the circle (K/√N); the cutoff at ≈ 3.3 √N boxes is a property of the problem, not of the run.
+
 **3.4c-bis Quartic field Q(ζ₁₆)⁺: rank-3 torus** (`quartictorus.rs`, `qt_analyze.py`; D = 2048, regulator 2.44, cyclotomic-unit lattice, count exactly 4 × split primes + 0 at 3·10⁶, 10⁸, 10⁹).
 X = 10⁹ (ring 0 has 2.5·10⁷ points, 128³ grid, K boxes per side): Δy = y(primes) − y(z = 2154 null) is −2.3 ± 0.6 at K³ = 41 boxes, −1.25 ± 0.17 at 621, −0.84 ± 0.16 at 1575,
 −0.22 ± 0.09 at 16,800 and zero (0.02 ± 0.04) at 2.6·10⁵. The rigidity again dies where the number of boxes reaches ~3.3 √N_ring (≈ 1.7·10⁴).

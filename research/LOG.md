@@ -103,3 +103,4 @@
 - 09:35  Rank-2 conductor dependence (fields 7, 9, 13, 19, 37, 79 at 1e10; 13/19/37 on host2 CT120, 79 on desktop): dy(K=30) = -1.55, -1.92, -1.94, -1.68, -1.39, -0.93; regression
          +0.72+-0.29 ln D, -1.26+-0.65 ln R; vs ln(D/R^2): +0.80+-0.28 (chi2 1.5/4). Same structure as rank 1 and rank 0. REPORT 3.4c-ter. Quartic 1e10 running on host2 (28 threads);
          q=97 on host1; laptop 1e11 Q(zeta9)+ in progress (Q(zeta7)+ done, exact). Spare CPU now: desktop idle.
+- 09:50  Rank-2 scaling in X: Q(zeta7)+ 1e11 vs 1e10 collapse when K -> K*10^(1/4) (dy -2.8..-0.26 vs -2.6..-0.34, all within 1 sigma). The gap is a function of K^2/sqrt(N). REPORT 3.4c-quater.
