@@ -216,3 +216,13 @@ Found, none of which states a variance conjecture or data for rank >= 1 unit tor
 - Huang-Liu-Rudnick 1903.04005 (almost all narrow sectors; Section 4 real quadratic sketch), Gaussian almost primes 2303.05822, Discrepancies in the distribution of Gaussian primes 2105.02492 (not opened), Lester-Waxman-Yesha 2609.23214 (variance of lattice points in narrow sectors; not opened).
 - Parzanchevski-Sarnak 1704.02106 is quantum-gate construction; the prime-angle result is cited via HLR, not a paper of its own.
 Status: no direct prior art found for cubic/rank-2 unit tori. Unopened: 2105.02492, 2609.23214, 2307.03513, 2509.03657 (only snippets read). Search-engine absence is weak evidence.
+
+## 2026-12-05 - Conductor law test (I0a): structure factor of primes on the cubic unit torus
+
+Method (no new compute; existing histograms, FFT per ring): for each mode m of the M x M histogram, kappa in H (sum 0) with kappa.l1 = m1, kappa.l2 = m2; ln C(m) = ln D + sum_i [Re psi(1/4 + i t_i/2) - ln pi], t_i = 2 pi kappa_i. Prediction fixed before running: S_primes(m) = ln C(m) / ln X_r (Poisson = 1), ln X_r = ln 1e10 - (r + 1/2) ln 2. Correction of my earlier note: the RW cap is the log of the analytic conductor (their 2 ln K for Q(i) is ln k^2), so slope in ln D is 1, not 2.
+Result (ct_hecke_summary.py): 17 fields (D = 49..9409, R = 0.53..5.4), rings 0, 1, 2: slope of binned S_p on prediction 0.93-1.12, intercept -0.06..+0.07, rms 0.022-0.063, mean(S/pred) 1.02-1.07. Field 621 ring 0: S_p = 0.464 at |m| in [50, 68) vs predicted 0.466; 0.601 vs 0.587 at [124, 168); 0.876 vs 0.827 at [758, 1024).
+Variants (ct_hecke_variants.py, ring 0, pooled rms): full conductor 0.030; without ln D 0.297; without regulator dependence (ln D + 3 ln|m| + fitted const) 0.051; per-field free line a + b ln|m| 0.0225.
+Box statistic (ct_hecke_yK.py, field 621): predicted y(K) = (1/K^2) sum_{m != 0} sinc^2 sinc^2 min(ln X_r, ln C) gives 5.56, 7.05, 8.53, 10.04, 11.40, 13.07, 14.46 at K = 22, 35.3, 56.9, 93.1, 146.3, 256, 409.6 vs measured 6.56, 7.59, 8.83, 10.21, 11.51, 13.17, 14.56. K = 13.7: 4.03 vs 5.61. So the model is within 0.1-0.3 for K >= 50 and short by 1-1.6 below K ~ 25.
+Null: S_z2154 vs the same prediction has slope 0.66-0.94, intercept +0.07-0.25, i.e. the z-rough null is NOT Poisson and not described by this law; the primes-minus-null gap dy therefore needs a null model (next step).
+Caveats: sign characters ignored; heuristic input; unexplained +3%; histogram-level (FFT of M x M counts), single X = 1e10.
+Monitor b6rfgw2dl expired (30 min) with no events; hosts still show cubictorus processes running (404 on host2, 756 on host1); not re-armed yet.
