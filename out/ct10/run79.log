@@ -1,1 +1,7 @@
 === q=79 2026-12-05T08:55:21-05:00
+field 79: regulator 4.6975, X = 1.000e10, 6 threads
+[687s] pass 0: 455063953 prime-norm points; rough candidates (z=[100, 1000, 2154]): [1235849919, 821799318, 734871891]; float-round warnings 2532543
+CHECK: prime-norm points 455063953 vs 3 x split primes + 1 = 455063953 -> EXACT MATCH
+[1334s] pass 1 done
+done: 455063953 prime-norm points counted, 455063953 binned (match); total 1334s -> ../out/ct10/hist_CT79_1e10.bin
+=== ALL DONE 2026-12-05T09:17:36-05:00

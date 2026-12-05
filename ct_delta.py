@@ -15,6 +15,7 @@ for k in Ks:
             d.append(a[k] - b[k])
     if len(d) >= 3 and 4 <= k <= 600:
         rowsout.append((k, np.mean(d), np.std(d, ddof=1) / math.sqrt(len(d))))
+json.dump({"field": field, "E": E, "disc": meta.get("disc"), "regulator": meta["regulator"], "rows": rowsout}, open(os.path.join(OUT, f"delta_{field}_{E}.json"), "w"))
 for k, m, e in rowsout[::3]:
     print(f"  K={k:7.1f}  dy={m:6.2f} +- {e:4.2f}")
 for lo, hi in ((8, 40), (30, 150), (30, 400)):

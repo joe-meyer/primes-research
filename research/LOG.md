@@ -100,3 +100,6 @@
          |m| <~ 100 relative to the sieve model (0.06-0.3 vs 0.25-0.6), hits the null near |m| ~ 100-150. Consistent with the variance results; 1D prime diffraction is also diffuse (arXiv 2406.13687).
 - 09:00  Quartic Q(zeta16)+ at 1e9 (desktop, 24 min): count EXACT; dy(primes - z2154) = -2.3+-0.6 (K^3=41), -1.25+-0.17 (621), -0.22+-0.09 (1.7e4), 0 beyond 3e4 boxes.
          My guess ("weak, within -1") was wrong; the 1e8 pre-run used a null (z=2154=X^0.42) that is too deep (almost equals the primes). REPORT 3.4c-bis. Desktop now runs cubic q=79 at 1e10.
+- 09:35  Rank-2 conductor dependence (fields 7, 9, 13, 19, 37, 79 at 1e10; 13/19/37 on host2 CT120, 79 on desktop): dy(K=30) = -1.55, -1.92, -1.94, -1.68, -1.39, -0.93; regression
+         +0.72+-0.29 ln D, -1.26+-0.65 ln R; vs ln(D/R^2): +0.80+-0.28 (chi2 1.5/4). Same structure as rank 1 and rank 0. REPORT 3.4c-ter. Quartic 1e10 running on host2 (28 threads);
+         q=97 on host1; laptop 1e11 Q(zeta9)+ in progress (Q(zeta7)+ done, exact). Spare CPU now: desktop idle.

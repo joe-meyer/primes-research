@@ -152,6 +152,14 @@ at every one of the M² = 2048² positions (periodic), K = M/L boxes per side, y
 Prior art: equidistribution of prime ideals on tori (multi-dimensional Hecke, arXiv 1509.04378) and the spin of prime ideals (arXiv 1110.6331) exist; I found no variance
 measurement on a rank ≥ 2 torus. This search was shallow.
 
+**3.4c-ter Conductor dependence on the rank-2 torus** (`ct_conductor.py`, cyclic cubic fields of prime conductor from `cyc_cubic_params.py`: q = 13, 19, 37, 79 plus Q(ζ₇)⁺, Q(ζ₉)⁺;
+D = 49 … 6241, regulator 0.53 … 4.70; every field passes the exact count 3 × split + 1 at 3·10⁷ and, for the ones run at 10¹⁰, at X = 10¹⁰). Δy(K) = y(primes) − y(z = 2154 null) at K = 30 boxes per side:
+−1.55 ± 0.25 (D = 49), −1.92 ± 0.32 (81), −1.94 ± 0.19 (169), −1.68 ± 0.40 (361), −1.39 ± 0.29 (1369), −0.93 ± 0.31 (6241). Regression on [1, ln D, ln R]:
++0.72 ± 0.29 per ln D and −1.26 ± 0.65 per ln R (K = 30; χ² 0.3/3), and +1.01 ± 0.44 / −1.86 ± 0.98 at K = 20; against ln(D/R²) alone: slope +0.80 ± 0.28 (K = 30), 1.08 ± 0.42 (K = 20), 0.63 ± 0.23 (K = 50).
+So the same structure as the circle (real quadratic: +0.86 per ln D_K, −1.47 per ln R) and the imaginary fields (+1.0 per ln|D|): rigidity weakens with the discriminant and strengthens with the regulator,
+in the ratio ≈ −2 expected for a conductor ∝ D/R². The statistical power is modest (6 fields, the range of ln(D/R²) is only 4.5–5.6, since D and R² grow together), so this is consistency with the conductor law, not a measurement of the exponent.
+Not yet in: q = 97 (host1), and 10¹¹ runs for Q(ζ₇)⁺, Q(ζ₉)⁺ (laptop).
+
 **3.4c-bis Quartic field Q(ζ₁₆)⁺: rank-3 torus** (`quartictorus.rs`, `qt_analyze.py`; D = 2048, regulator 2.44, cyclotomic-unit lattice, count exactly 4 × split primes + 0 at 3·10⁶, 10⁸, 10⁹).
 X = 10⁹ (ring 0 has 2.5·10⁷ points, 128³ grid, K boxes per side): Δy = y(primes) − y(z = 2154 null) is −2.3 ± 0.6 at K³ = 41 boxes, −1.25 ± 0.17 at 621, −0.84 ± 0.16 at 1575,
 −0.22 ± 0.09 at 16,800 and zero (0.02 ± 0.04) at 2.6·10⁵. The rigidity again dies where the number of boxes reaches ~3.3 √N_ring (≈ 1.7·10⁴).
