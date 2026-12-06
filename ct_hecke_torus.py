@@ -71,5 +71,5 @@ if __name__ == "__main__":
             print(f" ring {ring}: pred plain {pl.min():.3f}..{pl.max():.3f}  ngp {ng.min():.3f}..{ng.max():.3f}  artefact delta <(ngp-plain) lnXr> {np.mean((ng - pl) * lnXr):+.2f} (low bin {(ng[0]-pl[0])*lnXr:+.2f}, top bin {(ng[-1]-pl[-1])*lnXr:+.2f})  slope ngp vs plain {sl:.2f}")
     else:
         lo = int(a[3]) if len(a) > 3 else 8; hi = int(a[4]) if len(a) > 4 else None; nb = int(a[5]) if len(a) > 5 else 13
-        meta, _ = score(a[1], a[2], lo, hi, nb, model=os.environ.get("MODEL", "plain"))
+        meta, _ = score(a[1], a[2], lo, hi, nb, model=os.environ.get("MODEL", "plain"), K=int(os.environ.get("K", "1")))
         print(f"{meta['kind']} D={meta['disc']} X={meta['X']:.0e} M={meta['m']} model={os.environ.get('MODEL', 'plain')}")

@@ -383,3 +383,9 @@ Eight searches and three subagent page reads. New items: Lester-Waxman-Yesha 260
 ## 2026-12-06 - I22 quintic Q(zeta_11)^+ at 1e10: scored against the registered criteria
 
 tgpu on the laptop RTX 4070, prime set only, M = 32: 455052411 prime-norm points in 2483 s; 5 x 91010482 + 1 = 455052411 exactly (split-prime count by a sieve to 1e10), so the run is valid. Scoring with ct_hecke_torus.py, window [4,16), 8 bins, rings 0-2: ngp rms 0.045/0.046/0.047, slope 0.797/0.815/0.804, delta +0.84/+0.85/+0.79, top-bin delta -0.06/+0.01/+0.23, S/pred 1.10; plain rms 0.118, slope 1.10/1.11/1.08, delta +2.65/+2.61/+2.48, S/pred 1.32. Criteria: A strict band missed (rms > 0.04, ring-0 slope 0.797), fail line not crossed; B passed (+0.83 in [0.15, 1.1], above the +0.55 point); C passed; D delta passed, slope missed. Offset ladder +0.07, +0.17, +0.15, +0.36, +0.83. delta falls with |m| (+1.6 at |m| 4-6, about 0 at 13-16): unexplained low-|m| excess, also present at rank 3. The K = 1 aliasing truncation is the likely source of the slope mismatch (to test: K = 2).
+
+## 2026-12-06 - Quintic K = 2 check; Baier-Molla read
+
+ct_hecke_torus.py now takes K from the environment. Quintic with K = 2 aliasing shifts (post-hoc, exploratory): slope 0.825/0.839/0.823, rms 0.050, delta +1.02/+1.01/+0.92, top-bin +0.29..+0.47; K = 3 stopped (about 40 min). Rank 3 at K = 2: Q17 +0.28/+0.44/+0.38, Q16 +0.45/+0.46/+0.31 (K = 1: +0.26/+0.44/+0.39, +0.39/+0.41/+0.28). The truncation fixes the slope, not the rms; rank-4 offset +0.83 (K = 1) to +0.98 (K = 2).
+
+Baier-Molla 2509.03657 (subagent read of the arXiv HTML, partly summarised): fixed-width sectors on the same hyperbolic coordinate, Hecke characters |s1/s2|^(iv) with v = pi (n + rho)/ln eps = our t; Bombieri-Vinogradov at level 1/5 (v1) or 1/4 (v2), a mean-square large sieve over the family, no variance, small sectors left to zero-density estimates. Added to section 5 of ideas.md.
