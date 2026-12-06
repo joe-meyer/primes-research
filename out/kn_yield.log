@@ -1,0 +1,18 @@
+  sieve prime 3 (0s)
+  sieve prime 17401 (9s)
+  sieve prime 37847 (18s)
+  sieve prime 59377 (27s)
+  sieve prime 81839 (36s)
+K=300 survivors at z=1e5: 59932 of 600000 (43s); testing...
+primes found 931 in 59932 tests (290s)
+P1: z | survivors | primes | expected primes (sum e^g ln z / ln N over survivors) | ratio
+     100 |  148525 |  931 |   955.4 | 0.974  (+-0.033)
+    1000 |  100191 |  931 |   967.4 | 0.962  (+-0.033)
+   10000 |   75053 |  931 |   965.4 | 0.964  (+-0.033)
+  100000 |   59932 |  931 |   963.9 | 0.966  (+-0.033)
+P2: tercile of predicted survival (low, mid, high): survivors/candidate | primes/survivor | predicted survival (mean prod)
+  survivors/cand 0.0630 | primes/survivor 0.01652 | predicted 0.0575 | primes 208
+  survivors/cand 0.0865 | primes/survivor 0.01492 | predicted 0.0864 | primes 258
+  survivors/cand 0.1502 | primes/survivor 0.01548 | predicted 0.1518 | primes 465
+  top/bottom: per candidate 2.39 (predicted 2.64); per test 0.94
+P3: Spearman(predicted survival, observed survival fraction) = 0.791

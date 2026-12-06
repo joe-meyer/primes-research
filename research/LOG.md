@@ -413,3 +413,7 @@ ct_i20_cross.py (out/i20_cross.log), fields 7 and 148, X = 1e9. Bin-averaged coh
 ## 2026-12-06 - I18 per-bin scoring of the ring-factor conductor: PASSED
 
 CONDUCTOR=ring in ct_hecke_torus.py (NGP, K = 1, leftover weight 1, no free parameter). rms: quintic 0.045-0.047 -> 0.009-0.014, Q17 0.013-0.026 -> 0.008-0.009, 733 0.011-0.020 -> 0.006-0.015 (9 of 9 lower). Mean offset: quintic +0.8 -> +0.01, Q17 +0.26..+0.44 -> -0.06..+0.11, 733 +0.14..+0.19 -> +0.02..+0.07. Quintic low bin +1.63 -> +0.11, top bin -0.06 -> -0.40 (inside +-0.7). All three registered criteria met at all fields. Misses: quintic top bin, 733 ring 2 low bin +0.83, quintic slope 0.92-0.95. Not done: family average (Ratios), ranks 0 and 1, the 16-cubic cohort. (Two copies of ring_perbin.sh ran at once by mistake and wrote to the same log; the content is intact because the runs are deterministic, and Q17 / 733 were rerun on their own logs.)
+
+## 2026-12-06 - I23 large-prime cost model (kn_yield.py): P1, P2 passed, P3 missed by 0.009
+
+N = k 2^n + 1, 300 odd k, n in [1000, 3000), sieve to 1e5, base-3 Fermat on 59932 survivors (931 probable primes, 290 s on 4 processes). P(prime | survives z) matches e^gamma ln z / ln N to 0.96-0.97 at z = 1e2..1e5 (+-0.033). Terciles by predicted k-weight: 2.39x survivors per candidate (predicted 2.64) but primes per test 0.94 of the bottom tercile: k choice saves sieve work, not tests. Spearman 0.791 (registered > 0.8). So at record sizes tests per prime = ln N / (e^gamma ln z); only the sieve depth helps, logarithmically.
