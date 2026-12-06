@@ -375,3 +375,7 @@ rank 0 check of I21: ct_hecke_ngp_1d.py on out/iq10/hist_D4_1e10: ngp == plain (
 ## 2026-12-06 - I21 ranks 0 and 1: regenerated and re-scored (registered; no change)
 
 Regenerated the missing histograms at X = 1e10 on the desktop: angles (GPU, RX 6700 XT) for D = -3, -7, -11 (68, 85, 73 s) and realquad (8 CPU threads) for d = 2, 5, 13, 29, 3, 7 (234, 219, 303, 297, 275, 340 s); every run's prime counts match; output in out/iq10_re and out/rq10_re (about 4 GB of .bin, untracked). ct_hecke_ngp_1d.py: ngp == plain to three decimals in all 9 fields. Rank 0 mean +0.089 (sd 0.142) = C23; rank 1 mean +0.174 (sd 0.447) = C22. Corrected ladder +0.07, +0.17, +0.15, +0.36. Fixed the I21 pointers on C22/C23, which had wrongly said the window explains their offsets.
+
+## 2026-12-06 - Second literature pass for C1 (nothing found; novelty unchanged)
+
+Eight searches and three subagent page reads. New items: Lester-Waxman-Yesha 2609.23214 (lattice points in narrow sectors of Z^2, proves the Chen et al. lower-order term for lattice points, no primes or units), Holm 2309.10018 (one-level density, imaginary quadratic class number 1, constant has log sqrt|D| - log 2 pi but no digamma/conductor term), Baier 2307.03513 and Baier-Molla 2509.03657 (counts, not variance), and a snippet-level hit on arXiv 1211.3256 (prime ideals equidistributed on the (n-1)-torus, first order only). No variance result for unit rank >= 1 and no D or regulator dependence found. Limits: PDFs unreadable, HTML truncated near 40k characters, 2105.02492 unresolved. See section 5 of ideas.md.
