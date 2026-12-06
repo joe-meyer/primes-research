@@ -1,0 +1,38 @@
+"""Consistency check for research/ideas.md (run before committing; see section 0, step 6).
+Reports: (1) C/I rows without a node in the section-3 graph, (2) graph nodes without a ledger/grid row, (3) rows whose status
+text still says pending / running / not queued / still running, (4) C/I/Q ids used in LOG.md that do not exist in ideas.md,
+(5) a warning for any of the last six LOG section titles whose first five letters/digits do not appear anywhere in ideas.md.
+Exit code 1 if any of (1)-(4) is non-empty."""
+import re, sys, os
+here = os.path.dirname(os.path.abspath(__file__))
+doc = open(os.path.join(here, 'ideas.md'), encoding='utf-8').read()
+log = open(os.path.join(here, 'LOG.md'), encoding='utf-8').read()
+EXEMPT_GRAPH = {'I5', 'I6', 'I7', 'I9', 'I10', 'I19b', 'I19d', 'I1', 'I0a', 'C4', 'C5', 'C6', 'C7', 'C8'}  # not drawn on purpose (see the graph's reading note)
+rows = {}
+for l in doc.split('\n'):
+    m = re.match(r'^\| ((?:[LCIQE])\d+[a-z]?) \|', l)
+    if m:
+        rows.setdefault(m.group(1), []).append(l)
+graph = doc[doc.index('```mermaid'):doc.index('```', doc.index('```mermaid') + 10)]
+nodes = set(re.findall(r'^\s+([A-Za-z0-9]+)\[', graph, re.M))
+problems = 0
+miss = sorted(k for k in rows if k[0] in 'CI' and k not in nodes and k not in EXEMPT_GRAPH)
+print('rows without a graph node:', miss or 'none'); problems += len(miss)
+extra = sorted(n for n in nodes if re.match(r'^[LCI]\d+[a-z]?$', n) and n not in rows)
+print('graph nodes without a row:', extra or 'none'); problems += len(extra)
+stale = []
+for k, ls in rows.items():
+    for l in ls:
+        tail = ' '.join(l.split(' | ')[2:]).lower()
+        if re.search(r'\b(pending|still running|not queued|in progress|running 20)', tail) and 'done' not in tail and 'passed' not in tail:
+            stale.append(k)
+print('rows whose status text looks stale:', sorted(set(stale)) or 'none'); problems += len(set(stale))
+used = set(re.findall(r'\b([CI]\d+[a-z]?|Q[1-9])\b', log))  # Q16/Q17 in the LOG are field labels, not queue jobs
+unknown = sorted(u for u in used if u not in rows)
+print('ids used in LOG.md but absent from ideas.md:', unknown or 'none'); problems += len(unknown)
+heads = re.findall(r'^## (20\d\d-\d\d-\d\d)[^-]*- (.*)$', log, re.M)
+norm = lambda t: re.sub(r'[^a-z0-9]', '', t.lower())
+dn = norm(doc)
+late = [h for h in heads[-6:] if norm(h[1])[:5] not in dn]
+print('recent LOG sections not mentioned in ideas.md (warning only):', [h[1][:50] for h in late] or 'none')
+sys.exit(1 if problems else 0)
