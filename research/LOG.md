@@ -304,3 +304,7 @@ ct_hecke_ek.py: primitive cubic characters (f = 9 via generator 2 of (Z/9)*), L'
 ## 2026-12-06 - host check, field 733 collected
 
 host2: 733 exact finished (13640 s, 76M float-round warnings of 455M, hist identical to the copy the watcher had already pulled into out/ctgx). Q17 at 1e10 running (started 01:15 UTC, 28 threads). host1: 756 (float) still running after 12 h, 568 queued. 733 added to ct_hecke_dy.py and ct_hecke_delta.py: out-of-sample dy prediction bias -0.48/-0.38/-0.29 (same as cohort); delta = +0.43; 17-field cubic delta 0.393 +- 0.062.
+
+## 2026-12-06 - Write-up draft and a count correction
+
+research/NOTE_conductor_law.md: 2-page working note (law, evidence by rank, null anatomy, Chen contact, limits, questions for an expert). While writing it I found that the dy pre-registration (I13/C21) was scored on 16 fields (7+8+621), not 17 as I had written; the 17th, field 733, was added afterwards as an out-of-sample check. Text in ideas.md and README.md corrected; numbers unchanged. The parity test (option 3) was dropped: the real-quadratic histogram sums over the sign of y, so it contains only the a = 0 characters and cannot separate psi(1/4) from psi(3/4).
