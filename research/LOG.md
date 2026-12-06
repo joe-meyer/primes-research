@@ -405,3 +405,7 @@ Ring-factor step (registered in 37aba13 before computing). Sanity check of the f
 ## 2026-12-06 - I20: layered Buchstab model of S_R, registered test FAILED
 
 ct_i20_layers.py. The layer weights are correct (sum g_k(1)/k! = u omega(u) to three decimals; w_1 = q), but S_R = sum w_k pred^k / k! gives b_eff 1.0-1.3 against the measured 0.96-4.34 (C18) at u = 1.99-4.42. Implied |A_R|^2/|A_1|^2 = a pred^(b-1)/q = 0.36 (u = 2.95) and 0.06 (u = 4.42): layers k >= 2 cancel most of the prime layer, so mean-square additivity is the wrong assumption. Next: A_R = sum_d mu(d) chi(d) A_all(ring/d).
+
+## 2026-12-06 - I20 cross-spectrum of prime and composite layers (registered, PARTIAL)
+
+ct_i20_cross.py (out/i20_cross.log), fields 7 and 148, X = 1e9. Bin-averaged coherence kappa = -0.6..-0.7 (z = 100), -0.4..-0.5 (z = 1000), -0.26..-0.35 (z = 5000): partial against the registered -0.7 / -0.7 / -0.5, nothing past the fail line. In the lowest |m| bin (pred about 0.3) the composite layer is almost exactly minus the prime layer (kappa = beta = -0.96 at z = 100); the opposition fades as pred rises and at pred 0.85 the layers add (|A_R|^2/|A_1|^2 about 2). My registered 'more negative at larger |m|' was wrong, pred rises with |m|; read against pred it holds.
