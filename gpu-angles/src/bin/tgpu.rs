@@ -140,15 +140,24 @@ fn run_gpu(s: &SetupN, x: u64, m_log2: u32, rings: u32, out_dir: &str, args: &[S
         }
         params[10] = pass;
         let mut cs: i64 = 1; // c values per dispatch
-        let mut dsl: i64 = 1; // d values per dispatch (only once cs covers all c), adapted to keep each dispatch near 0.3 s (TDR ~2 s)
+        let mut dsl: i64 = 1; // d values per dispatch (only once cs covers all c), adapted to keep each dispatch between 0.1 and 0.4 s
         let (mut c, mut d, mut e) = (c_lo, d_lo, e_lo);
         let tg = Instant::now();
         let mut last_report = Instant::now();
         let mut ndisp = 0u64;
+        // measured cost per row (seconds) at each c from the previous slab: costs vary smoothly with d, so it predicts the next
+        // window and keeps a window that crosses from empty to dense rows from running into the driver's timeout (TDR ~ 2 s)
+        let mut row_cost = vec![0f64; ncs as usize];
         while e <= e_hi {
             params[8] = e as i32 as u32;
-            let cn = cs.min(c_hi - c + 1).min(65535);
-            let dn = if c == c_lo && cn == ncs { dsl.min(d_hi - d + 1).min(65535) } else { 1 };
+            let mut cn = cs.min(c_hi - c + 1).min(65535);
+            let mut acc = 0.0;
+            for i in 0..cn {
+                acc += row_cost[(c - c_lo + i) as usize] * 1.5;
+                if acc > 0.4 && i > 0 { cn = i; break; }
+            }
+            let mut dn = if c == c_lo && cn == ncs { dsl.min(d_hi - d + 1).min(65535) } else { 1 };
+            while dn > 1 && acc * dn as f64 > 0.4 { dn /= 2; }
             params[4] = c as i32 as u32;
             params[7] = d as i32 as u32;
             gpu.queue.write_buffer(&pbuf, 0, bytemuck::cast_slice(&params));
@@ -171,12 +180,13 @@ fn run_gpu(s: &SetupN, x: u64, m_log2: u32, rings: u32, out_dir: &str, args: &[S
                 gpu.queue.write_buffer(&cnt_buf, 0, bytemuck::cast_slice(&vec![0u32; rs]));
             }
             let dt = td.elapsed().as_secs_f64();
+            for i in 0..cn { row_cost[(c - c_lo + i) as usize] = dt / (cn * dn) as f64; }
             c += cn;
             if c > c_hi { c = c_lo; d += dn; }
             if d > d_hi { d = d_lo; e += 1; }
             ndisp += 1;
-            if dt < 0.15 { if cs < ncs { cs = (cs * 2).min(ncs); } else { dsl = (dsl * 2).min(4); } }
-            else if dt > 0.8 { if dsl > 1 { dsl /= 2; } else { cs = (cs / 2).max(1); } }
+            if dt < 0.1 { if cs < ncs { cs = (cs * 2).min(ncs); } else { dsl = (dsl * 2).min(4); } }
+            else if dt > 0.4 { if dsl > 1 { dsl /= 2; } else { cs = (cs / 2).max(1); } }
             if last_report.elapsed().as_secs_f64() > 30.0 {
                 println!("pass {pass}: e {} d {}/{} c {}/{}  cs {cs} dsl {dsl}  dispatches {ndisp}  {:.0}s", e - e_lo, d - d_lo, nds, c - c_lo, ncs, tg.elapsed().as_secs_f64());
                 last_report = Instant::now();
