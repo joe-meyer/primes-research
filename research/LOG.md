@@ -421,3 +421,7 @@ N = k 2^n + 1, 300 odd k, n in [1000, 3000), sieve to 1e5, base-3 Fermat on 5993
 ## 2026-12-06 - Literature screen: parity / Liouville sums over ideals with Hecke characters
 
 Three searches (Liouville/Moebius over ideals with Hecke characters; Moebius cancellation on the unit torus; parity problem and Type I/II for number fields). Found classical partial sums of mu and lambda over ideals (Landau, Fujisawa-Minamide 1212.4348, Fujisawa 1305.6015) and the parity problem for Z and F_q[t]; found nothing on the variance of Moebius/Liouville Hecke-character sums over torus cells. Recorded in ideas.md section 5. Next (not yet registered): a Liouville-weighted histogram of the same enumeration and a comparison of its variance with the prime law.
+
+## 2026-12-06 - I24 Liouville parity probe: the sign layer is exactly random (S = 1.00)
+
+cubictorus --liouville (smallest-factor table, signed i32 histogram, Omega checked against trial division for odd n <= 2e6: 0 mismatches), cubic fields 7 and 148 at X = 1e9, rings 0-2, 15 bins of |m| in [8, 512). S_lam = |sum lambda(N a) e(m.theta)|^2 / N = 1.00 +- 0.05 in every bin, slope against pred about 0, ring 0 and ring 2 within 3%, while the prime sum is S_p = pred (0.26-0.93). P1, P3 passed; P2 (S_all < 0.05) failed above |m| of about 70-170 (S_all rises to 0.3-1.2 near the Nyquist frequency; lattice discrepancy, not tested further). The sign layer carries no angular rigidity: consistent with the parity barrier. Side note: zero-mode sum of lambda is negative (up to 9 sigma at field 148).

@@ -12,7 +12,7 @@
 //!
 //! Usage: cubictorus --field 7 --x 1e9 [--m-log2 10] [--rings 6] [--z 100,1000,2154] [--threads N] [--seed 1] [--out ../out/ct] [--check]
 
-use std::sync::atomic::{AtomicU32, AtomicU64, Ordering};
+use std::sync::atomic::{AtomicI32, AtomicU32, AtomicU64, Ordering};
 use std::thread;
 use std::time::Instant;
 
@@ -43,6 +43,7 @@ fn main() {
     let seed: u64 = arg(&args, "--seed", "1").parse().unwrap();
     let out_dir = arg(&args, "--out", "../out/ct");
     let check = args.iter().any(|a| a == "--check");
+    let liouville = args.iter().any(|a| a == "--liouville"); // I24: also write [ring][all, sum of lambda(N)][cells] (u32 / i32) to <stem>_lam.bin
     let raw_last = args.iter().any(|a| a == "--raw-last"); // store the LAST z set unthinned (raw rough candidates) for conditional-probability tests
     let threads: usize = arg(&args, "--threads", "0").parse().unwrap();
     let threads = if threads == 0 { thread::available_parallelism().map(|n| n.get()).unwrap_or(8) } else { threads };
@@ -405,6 +406,67 @@ fn main() {
     });
     eprintln!("[{:.0}s] pass 1 done", t0.elapsed().as_secs_f64());
 
+    // I24 pass 2 (optional): all odd-norm points and the sum of lambda(N) = (-1)^Omega(N) per torus cell, from a smallest-odd-prime-factor table
+    let lam_out: Option<(Vec<AtomicU32>, Vec<AtomicI32>)> = if liouville {
+        let spf_primes = primes_up_to(((x as f64).sqrt() as u64) + 2);
+        let mut spf = vec![0u16; l_odds as usize + 1]; // spf[(n-1)/2] = smallest odd prime factor of n (0 if n is prime or 1)
+        for &p in spf_primes.iter().filter(|&&p| p >= 3) {
+            let p = p as u64;
+            let mut q = p * p;
+            while q <= x {
+                let i = ((q - 1) / 2) as usize;
+                if spf[i] == 0 { spf[i] = p as u16; }
+                q += 2 * p;
+            }
+        }
+        eprintln!("[{:.0}s] spf table ready", t0.elapsed().as_secs_f64());
+        let omega = |mut n: u64| -> u32 {
+            let mut k = 0u32;
+            while n > 1 {
+                let p = spf[((n - 1) / 2) as usize] as u64;
+                k += 1;
+                if p == 0 { break; }
+                n /= p;
+            }
+            k
+        };
+        if std::env::var("LIOUVILLE_CHECK").is_ok() {
+            let lim = x.min(2_000_000);
+            let mut bad = 0u64;
+            let mut n = 3u64;
+            while n <= lim {
+                let (mut t, mut k, mut d) = (n, 0u32, 3u64);
+                while d * d <= t { while t % d == 0 { t /= d; k += 1; } d += 2; }
+                if t > 1 { k += 1; }
+                if k != omega(n) { bad += 1; }
+                n += 2;
+            }
+            eprintln!("LIOUVILLE_CHECK: Omega via spf vs trial division for odd n <= {lim}: {bad} mismatches");
+        }
+        let all: Vec<AtomicU32> = (0..rings1 * cells).map(|_| AtomicU32::new(0)).collect();
+        let lam: Vec<AtomicI32> = (0..rings1 * cells).map(|_| AtomicI32::new(0)).collect();
+        let next = AtomicU64::new(0);
+        let mf = m as f64;
+        thread::scope(|sc| {
+            for _ in 0..threads {
+                sc.spawn(|| loop {
+                    let lo = next.fetch_add(chunk as u64, Ordering::Relaxed) as i64;
+                    if lo >= ncs { break; }
+                    visit(c_lo + lo, c_lo + (lo + chunk).min(ncs), &mut |_a, _b, _c, n, u, v| {
+                        let r = ring_of(n);
+                        let iu = (((u + 0.5) * mf) as usize).min(m - 1);
+                        let iv = (((v + 0.5) * mf) as usize).min(m - 1);
+                        let cell = r * cells + iu * m + iv;
+                        all[cell].fetch_add(1, Ordering::Relaxed);
+                        lam[cell].fetch_add(if omega(n) % 2 == 0 { 1 } else { -1 }, Ordering::Relaxed);
+                    });
+                });
+            }
+        });
+        eprintln!("[{:.0}s] liouville pass done", t0.elapsed().as_secs_f64());
+        Some((all, lam))
+    } else { None };
+
     std::fs::create_dir_all(&out_dir).unwrap();
     let stem = format!("{out_dir}/hist_CT{field}_{:.0e}", x as f64).replace("e+", "e");
     let raw: Vec<u8> = hist.iter().flat_map(|a| a.load(Ordering::Relaxed).to_le_bytes()).collect();
@@ -417,5 +479,15 @@ fn main() {
         t0.elapsed().as_secs_f64()
     );
     std::fs::write(format!("{stem}.json"), json).unwrap();
+    if let Some((all, lam)) = &lam_out {
+        // layout [ring][2][cell]: set 0 = number of odd-norm points (u32), set 1 = sum of lambda(N) (i32), both little endian
+        let mut raw: Vec<u8> = Vec::with_capacity(rings1 * 2 * cells * 4);
+        for r in 0..rings1 {
+            for i in 0..cells { raw.extend_from_slice(&all[r * cells + i].load(Ordering::Relaxed).to_le_bytes()); }
+            for i in 0..cells { raw.extend_from_slice(&lam[r * cells + i].load(Ordering::Relaxed).to_le_bytes()); }
+        }
+        std::fs::write(format!("{stem}_lam.bin"), raw).unwrap();
+        eprintln!("liouville histogram written to {stem}_lam.bin");
+    }
     eprintln!("done: {total_primes} prime-norm points counted, {hsum} binned ({}); total {:.0}s -> {stem}.bin", if total_primes == hsum { "match" } else { "MISMATCH" }, t0.elapsed().as_secs_f64());
 }

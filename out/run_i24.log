@@ -1,0 +1,17 @@
+=== field 7 2026-12-06T18:52:35-05:00
+field 7: regulator 0.5255, X = 1.000e9, 8 threads
+[8s] pass 0: 50846890 prime-norm points; rough candidates (z=[]): []; float-round warnings 0
+[16s] pass 1 done
+[20s] spf table ready
+[32s] liouville pass done
+liouville histogram written to out/lam7/hist_CT7_1e9_lam.bin
+done: 50846890 prime-norm points counted, 50846890 binned (match); total 32s -> out/lam7/hist_CT7_1e9.bin
+=== field 148 2026-12-06T18:53:07-05:00
+field 148: regulator 1.6623, X = 1.000e9, 8 threads
+[9s] pass 0: 50846682 prime-norm points; rough candidates (z=[]): []; float-round warnings 0
+[18s] pass 1 done
+[23s] spf table ready
+[40s] liouville pass done
+liouville histogram written to out/lam148/hist_CT148_1e9_lam.bin
+done: 50846682 prime-norm points counted, 50846682 binned (match); total 40s -> out/lam148/hist_CT148_1e9.bin
+=== ALL DONE 2026-12-06T18:53:48-05:00
