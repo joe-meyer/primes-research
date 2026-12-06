@@ -24,7 +24,14 @@ def pred_maps(lv, r, M, D, X, K=1):
     Ainv = np.linalg.inv(np.vstack([lv, np.ones(n)]))
     def lnC_at(shift):
         q = np.stack([(m + M * s_).ravel() for m, s_ in zip(ms, shift)] + [np.zeros(M ** r)])
-        return (digamma(0.25 + 1j * np.pi * (Ainv @ q)).real - math.log(math.pi)).sum(axis=0).reshape((M,) * r)
+        kap = Ainv @ q
+        if os.environ.get("CONDUCTOR", "law") == "ring":   # I18 ring-factor conductor (derived 2026-12-06)
+            it = 2j * np.pi * kap
+            with np.errstate(all="ignore"):
+                T = sum((2.0 ** (it - 2 * k) / ((it - 2 * k) * (1 - it + 2 * k))).real for k in range(60))
+                v = (2 * digamma(0.5 + it / 2).real - digamma(1 + it / 2).real - math.log(math.pi) + 2 * T).sum(axis=0)
+            return np.nan_to_num(v, nan=0.0, posinf=0.0, neginf=0.0).reshape((M,) * r)   # only the m = 0 mode is singular, outside every window
+        return (digamma(0.25 + 1j * np.pi * kap).real - math.log(math.pi)).sum(axis=0).reshape((M,) * r)
     g0 = lnC_at((0,) * r); acc = np.zeros((M,) * r); wsum = np.zeros((M,) * r)
     for shift in itertools.product(range(-K, K + 1), repeat=r):
         w2 = np.ones((M,) * r)

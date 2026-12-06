@@ -1,0 +1,17 @@
+ ring 0: slope 1.000 icpt +0.003 rms 0.006 mean S/pred 1.006 delta +0.07 (low bin -0.12, top bin +0.26)
+     [  8, 12) n=   244 pred  0.267 S_p  0.262 delta -0.12
+     [ 12, 17) n=   452 pred  0.313 S_p  0.318 delta +0.11
+     [ 17, 25) n=  1052 pred  0.360 S_p  0.366 delta +0.14
+     [ 25, 36) n=  2108 pred  0.407 S_p  0.420 delta +0.28
+     [ 36, 52) n=  4436 pred  0.455 S_p  0.459 delta +0.08
+     [ 52, 75) n=  9160 pred  0.504 S_p  0.508 delta +0.09
+     [ 75,109) n= 19640 pred  0.553 S_p  0.551 delta -0.05
+     [109,158) n= 41124 pred  0.605 S_p  0.608 delta +0.08
+     [158,230) n= 87788 pred  0.658 S_p  0.657 delta -0.02
+     [230,334) n=184232 pred  0.715 S_p  0.715 delta -0.00
+     [334,485) n=388452 pred  0.775 S_p  0.777 delta +0.04
+     [485,705) n=822464 pred  0.836 S_p  0.834 delta -0.05
+     [705,1024) n=1732748 pred  0.889 S_p  0.901 delta +0.26
+ ring 1: slope 1.012 icpt -0.006 rms 0.009 mean S/pred 1.001 delta +0.02 (low bin +0.29, top bin +0.17)
+ ring 2: slope 1.001 icpt +0.002 rms 0.015 mean S/pred 1.006 delta +0.05 (low bin +0.83, top bin +0.39)
+cubic torus (gpu, prime only) D=733 X=1e+10 M=2048 model=ngp
