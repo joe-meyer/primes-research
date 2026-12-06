@@ -6,7 +6,10 @@ E = sys.argv[1] if len(sys.argv) > 1 else "1e10"
 recs = []
 for sub in os.environ.get("CTDIR", "ct10").split(","):
     recs += [json.load(open(f)) for f in sorted(glob.glob(os.path.join(ROOT, "out", sub, f"delta_*_{E}.json")))]
-recs.sort(key=lambda r: r["disc"])
+_by = {}
+for r in recs:
+    _by[r["field"]] = r          # a field present in several dirs (float in ctg, exact in ctgx): the later dir in CTDIR wins
+recs = sorted(_by.values(), key=lambda r: r["disc"])
 print("fields:", [(int(r["field"]), r["disc"], round(r["regulator"], 3)) for r in recs])
 for K0 in (20, 30, 50, 80):
     y, e, X = [], [], []
