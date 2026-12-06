@@ -21,8 +21,8 @@ that sieve structure can be separated from anything else.
   Across 13 cubic fields the gap depends on both the discriminant D and the regulator R (R matters at ~3 sigma), consistent with a D/R^2 law, but a
   one-parameter law fitted on the cyclic fields did **not** extrapolate (all out-of-sample fields were shallower; refuted as a quantitative law).
   Closest prior art (Rudnick-Waxman, Chen et al., Kuperberg-Rodgers-Roditty-Gershon) has now been **read in full** (arXiv HTML versions). The crossover at about sqrt(N) cells matches Rudnick-Waxman's conjecture, whose cap 2 ln K is really twice the log-conductor of the Hecke characters; a naive rank-2 slope prediction from it failed (measured 2.2-2.8 per ln K, not 4). All three papers treat Q(i) or additive lattice boxes only; none treats multiplicative sectors on the unit torus of a field of unit rank >= 1, or dependence on discriminant or regulator. That gap is the possible novelty here. A first citation search (three web searches) found nothing either, so novelty is unconfirmed but plausible. **Result (C13 in `research/ideas.md`):** extending Rudnick-Waxman's random-matrix cap to a cubic field gives a parameter-free law, structure factor of the primes on the unit torus S(m) = ln C(m) / ln X, with C the analytic conductor of the Hecke character (it contains the discriminant and, through the character's frequency, the regulator). It fits 17 totally real cubic fields (D = 49 to 9409) to rms about 0.03 and reproduces the box variance for K >= 50 to within a few percent; dropping the discriminant or the regulator dependence makes it clearly worse. The sieve null is now decomposed as well: it is an exact random thinning of the unthinned z-rough candidate set R (C14), whose own structure factor follows a power of the same law, S_R = a pred^b with b = 1 + 1.37 (u - 2), u = ln X / ln z (C16, C18, C20, checked on a second field), and these pieces together predict the original prime-minus-null gap dy(K) for the 16 cubic fields of the test (17 with the later out-of-sample field 733) with correlation 0.9 and bias about -0.4, which equals the measured offset (C21, pre-registered). On the rank-3 field Q(zeta_16)^+ the law holds in shape and in its discriminant dependence but with a larger, |m|-dependent offset (C15); a second real cyclic quartic (conductor 17, D = 4913) run at X = 1e8 and 1e9 shows the same slope (1.1) and the same offset profile (delta +0.9..+1.4 at low |m| rising to about +1.8..+2.1), so the offset looks like a rank effect, not a property of one field (X = 1e10 run pending, I11b). The offset itself and the linear form of b(u) are not derived.
-  A two-page working note summarising the law, the evidence by unit rank, the null decomposition and the open questions is in [`research/NOTE_conductor_law.md`](research/NOTE_conductor_law.md); it includes the conductor-17 quartic at X = 1e10 (pre-registered I11b, scored 2026-12-06: the quartic offset is a rank effect shared with Q(zeta_16)^+ and its rise with |m| reproduces, but the strict slope/rms band failed and the slope drifts upward with X; claim C19).
-  Exact-norm reruns for several fields were still running when this was published.
+  A two-page working note summarising the law, the evidence by unit rank, the null decomposition and the open questions is in [`research/NOTE_conductor_law.md`](research/NOTE_conductor_law.md); it includes the conductor-17 quartic at X = 1e10 (pre-registered I11b, scored 2026-12-06: the quartic offset is a rank effect shared with Q(zeta_16)^+ and its rise with |m| reproduces, but the strict slope/rms band failed; claim C19). At X = 1e11 (prime-only GPU run, pre-registered, hypothesis H1 passed) the offset has not shrunk and its rise with X is decelerating; the earlier reading that the slope drifts upward with X is withdrawn (claim C19, I19c). The prime fraction of the sieve null is the Buchstab function for every degree (C27).
+  Exact-norm reruns are done for fields 621, 404, 733, 568 and 756; 564 (R = 5.40) is the one float-only field that could matter (C9).
 - **Things that came out null** (each with a prediction written beforehand, see `research/LOG.md`): a torus neighbour-conditional test (a tiny repulsion
   that shrinks with size and is useless for search); a Walsh-Hadamard scan of 6.7e7 bitmasks of the binary representation (nothing beyond residues
   mod small primes); Ulam-type layouts on square, hexagonal, triangular and 3D shells (layout changes visibility, not information); and a formula
@@ -560,16 +560,19 @@ Rubino's package: https://zenodo.org/records/20558075, file
   the heuristic behind it is standard. An earlier version of this README claimed primes "break a provable floor" beyond arcs of ~2 sqrt N; that was
   an artifact of comparing against the wrong floor and has been retracted (see `research/REPORT.md` section 3).
 
-## Status and next steps (2026-12-05)
+## Status and next steps (2026-12-06)
 
 - [x] Gaussian, Eisenstein, nine class-number-1 and 27 higher-class-number imaginary quadratic fields at 10^11 (GPU pipeline, validated bin-for-bin).
 - [x] Null control: sieve models run through every regression; class-number dependence is null-shared; conductor ln(|D|w^2) dependence survives.
 - [x] Real quadratic fields (20 fields, 10^10) and quaternion primes on S^3 (X up to 10^5).
 - [x] Base study, gap-information ceiling vs sieve depth.
-- [ ] Chen et al. weighted/smoothed statistic and their Conjecture 1.2 (needs their Section 9 constants).
+- [x] Chen et al.'s Conjecture 1.2 constants evaluated and compared with the Q(i) offset (C24, I16). Their weighted/smoothed statistic itself is not reproduced.
 - [ ] Function fields F_q[T] as a calibration against a known theorem.
 - [x] Cubic (13 fields) and quartic torus work; neighbour-conditional, Walsh, layout and fit-on-20 tests (null results logged).
-- [ ] Exact-norm reruns for fields 621, 404, 733, 568, 756 (running); then redo the 13-field regression.
-- [ ] Read Rudnick-Waxman and Kuperberg-Rodgers-Roditty-Gershon against the torus statistic (`research/ideas.md`, I0).
-- [ ] Test the gap against the Dedekind zeta residue kappa (I1), a Beurling-primes lab (I2), function-field calibration (I3).
+- [x] Exact-norm reruns for fields 621, 404, 733, 568, 756; regression redone on 19 fields (C9, E7, I1). Open: exact reruns of 564, 469, 785.
+- [x] Degree-generic GPU enumerator `tgpu` (degrees 2-5): cubic 1e11 in 6696 s, quartic 1e11 in 1737 s, first quintic exact at 1e8 (I19-I19d).
+- [ ] Derive the offset (I18) and the rough-set exponent b(u) (I20); analyse the quintic (rank 4).
+- [x] Read Rudnick-Waxman and Kuperberg-Rodgers-Roditty-Gershon against the torus statistic (`research/ideas.md`, I0, done).
+- [x] Test the gap against the Dedekind zeta residue kappa (I1: done, no extra power beyond (D, R)).
+- [ ] A Beurling-primes lab (I2), function-field calibration (I3).
 - [ ] Write-up and expert feedback (Rudnick, Waxman). Any outreach to authors is the maintainer's decision.
