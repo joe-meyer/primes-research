@@ -53,7 +53,7 @@ Chen et al. (arXiv 1901.07386) derive, from the Ratios Conjecture, lower-order t
 ## 6. What I would like checked
 
 * Is the conductor law (or the thinning decomposition, or the straight-line b(u)) known? I could not find it. Pointers to the right keywords would help (variance of prime ideals in sectors/on unit tori, unramified Hecke characters, number fields of degree >= 3).
-* Is there a derivation of the offsets from the Ratios Conjecture for degree n? The Q(i) case works (C24); I18 in `ideas.md` sets out the generalisation but I have not done it.
+* Is there a derivation of the offsets from the Ratios Conjecture for degree n? The Q(i) case works (C24); I18 in `ideas.md` sets out the generalisation. A single-character derivation (ring (X/2, X], explicit formula, contour argument) replaces the digamma conductor by ln C_ring (see I18) and reproduces the fitted offsets bin-averaged (+0.12, +0.35/+0.28, +0.94 against +0.17, +0.40, +0.93 at ranks 2-4); it is not yet a Ratios derivation (no family average, per-bin profile not yet scored).
 * Is the straight line b(u) = 1 + c (u - 2) plausible from a model of rough-number Dirichlet series? A naive independent-convolution argument does not give b > 1.
 
 Code, data summaries and every pre-registration are public at https://github.com/joe-meyer/primes-research (MIT code, CC BY 4.0 text).

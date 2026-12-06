@@ -1,0 +1,8 @@
+== out/params_gen_733.json 2048 8 1024 13
+rank 2: Delta_ring per bin 0.51 0.34 0.23 0.16 0.11 0.08 0.05 0.04 0.03 0.02 0.01 0.01 0.01 | mean +0.12   (G mean +0.04; any t_i ~ 0 modes: 1)
+== out/params_q_17.json 128 8 64 13
+rank 3: Delta_ring per bin 0.82 0.68 0.56 0.48 0.40 0.35 0.29 0.25 0.21 0.18 0.15 0.13 0.11 | mean +0.35   (G mean +0.12; any t_i ~ 0 modes: 1)
+== out/lvec_q16_builtin.json 128 8 64 13
+rank 3: Delta_ring per bin 0.65 0.53 0.43 0.38 0.32 0.27 0.23 0.19 0.16 0.14 0.12 0.10 0.09 | mean +0.28   (G mean +0.09; any t_i ~ 0 modes: 1)
+== out/params_cyc_11.json 32 4 16 8
+rank 4: Delta_ring per bin 1.60 1.31 1.12 0.96 0.80 0.68 0.59 0.49 | mean +0.94   (G mean +0.31; any t_i ~ 0 modes: 1)
