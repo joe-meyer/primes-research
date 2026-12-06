@@ -62,6 +62,8 @@ nodes:
   I19: "I19-I19d GPU enumerator, degree-generic tgpu (DONE)"
   I19c: "I19c rank-3 drift test at 1e11 (H1 passed)"
   I20: "I20 derive b(u) from prime-factor layers (OPEN, pre-registered)"
+  I21: "I21 offset is mostly the histogram cell window (EXPLORATORY)"
+  I22: "I22 rank-4 quintic Q(zeta11)+ 1e10 (REGISTERED)"
 edges:
   - [L1, C1, "null model for", solid]
   - [L13, C1, "integer-line analogue of", dashed]
@@ -143,3 +145,9 @@ edges:
   - [C27, I20, "motivates", solid]
   - [C20, I20, "", solid]
   - [LB, I20, "delay equation, same as", dashed]
+  - [C19, I21, "revised by", dashed]
+  - [C17, I21, "revised by", dashed]
+  - [C23, I21, "revised by", dashed]
+  - [I21, I18, "changes the target of", solid]
+  - [I21, I22, "motivates", solid]
+  - [I11, I22, "", solid]

@@ -571,7 +571,7 @@ Rubino's package: https://zenodo.org/records/20558075, file
 - [x] Cubic (13 fields) and quartic torus work; neighbour-conditional, Walsh, layout and fit-on-20 tests (null results logged).
 - [x] Exact-norm reruns for fields 621, 404, 733, 568, 756; regression redone on 19 fields (C9, E7, I1). Open: exact reruns of 564, 469, 785.
 - [x] Degree-generic GPU enumerator `tgpu` (degrees 2-5): cubic 1e11 in 6696 s, quartic 1e11 in 1737 s, first quintic exact at 1e8 (I19-I19d).
-- [ ] Derive the offset (I18) and the rough-set exponent b(u) (I20); analyse the quintic (rank 4).
+- [ ] Derive the offset (I18) and the rough-set exponent b(u) (I20); run the quintic (rank 4, prediction registered as I22). New 2026-12-06 (I21, exploratory): most of the measured 'rank offset' is the histogram cell window, so I18 now targets the remainder (+0.17 rank 2, +0.36 rank 3).
 - [x] Read Rudnick-Waxman and Kuperberg-Rodgers-Roditty-Gershon against the torus statistic (`research/ideas.md`, I0, done).
 - [x] Test the gap against the Dedekind zeta residue kappa (I1: done, no extra power beyond (D, R)).
 - [ ] A Beurling-primes lab (I2), function-field calibration (I3).
