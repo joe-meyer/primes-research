@@ -31,14 +31,12 @@ Created 2026-12-05. Rule from the start: **novel or unproven things only**, with
 **Update protocol after every experiment** (5 minutes, this is what keeps the map alive):
 1. Add an `E` row in section 4 with the `LOG.md` heading and one-line result.
 2. For each claim it touches: change its status/strength in section 1, or add a new `C` row.
-3. Add/redraw edges in the graph (section 3): *supports*, *refutes*, *motivates*, *depends on*, *may already be covered by*.
+3. Add/redraw edges in `research/graph.yaml` (source of truth; kinds of edge: *supports*, *refutes*, *motivates*, *depends on*, *may already be covered by*), then run `python research/build_graph.py`, which rewrites the mermaid block in section 3. Do not edit that block by hand.
 4. Anything new it suggests goes into the inbox (section 6) with an `I` id, even half-formed.
 5. If a prediction failed, mark the claim REFUTED and say what we got wrong. Never delete it.
 6. Run `python research/check_ideas.py` before committing: it lists claims and ideas without a graph node, ledger rows still saying `pending`/`running`, `LOG.md` headings newer than the last `E` row, and `C`/`I` ids cited in `LOG.md` that are not in this file. Fix what it reports in the same commit. (Added 2026-12-06 after the graph, the experiment ledger and the compute queue had all fallen behind.)
 
-**Why not a database or a tool?** The graph is ~30 nodes. Mermaid inside this file renders in the app, on GitHub and in
-VS Code, and diffs well in git. If it passes ~60 nodes, move nodes/edges to `graph.yaml` and generate the diagram and
-tables with a small script. Until then, hand edits are cheaper than infrastructure.
+**Why not a database or a tool?** The graph passed 60 nodes on 2026-12-06, so its nodes and edges now live in `research/graph.yaml` and `research/build_graph.py` generates the mermaid block (renders in the app, on GitHub and in VS Code). The ledger and grid tables are still hand-written; `check_ideas.py` cross-checks them against the graph.
 
 ---
 
@@ -140,10 +138,11 @@ If chi2 is clearly worse than the two-parameter fit, kappa is not the right inva
 ## 3. Relationship graph
 
 Solid arrows: *supports / feeds*. Dashed: *may already be covered by* or *caveat*. Boxes: grey = literature,
-blue = our claim, green = idea. Redraw after each experiment (it had not been redrawn since C12 until 2026-12-06; if a row in sections 1-2 gets a new C/I number, add its node and edges here in the same commit).
+blue = our claim, green = idea. Generated from `research/graph.yaml` (edit that, then run `python research/build_graph.py`); a new C or I row needs its node and edges there in the same commit, which `check_ideas.py` enforces.
 
 ```mermaid
 flowchart LR
+  %% generated from research/graph.yaml by research/build_graph.py: edit the yaml, not this block
   %% literature
   L1["L1 Cramer-Granville sieve model (CONJ)"]
   L2["L2 RH, Lean-verified (CLAIMED)"]
@@ -155,8 +154,11 @@ flowchart LR
   L8["L8 Rudnick-Waxman / KRR number variance (CONJ)"]
   L9["L9 class number formula (PROVEN)"]
   L11["L11 deterministic prime finding (OPEN)"]
-
-  %% ours
+  L13["L13 integer-line variance deficit (PROVEN under HL)"]
+  L12["L12 Mertens: sieve to B gives e^gamma ln B (PROVEN)"]
+  LCH["Chen et al. Ratios-Conjecture constants for Q(i) (CONJ; used in C24)"]
+  LB["Buchstab function: dimension-1 sieve (PROVEN)"]
+  %% our claims
   C1["C1 rigidity gap dy<0 on cubic torus (EMPIRICAL)"]
   C2["C2 gap depends on D and R (EMPIRICAL)"]
   C3["C3 ln(D/R^2) law extrapolates (REFUTED)"]
@@ -166,7 +168,24 @@ flowchart LR
   C7["C7 fit on 20 primes (NULL)"]
   C8["C8 bases (NULL)"]
   C9["C9 float-norm caveat"]
-
+  C11["C11 Euler poly = pre-sieved baseline (EMPIRICAL)"]
+  C10["C10 q prime => P(r|k)=1/(r-1) (EMPIRICAL)"]
+  C12["C12 RW crossover matches; rank-2 slope 2.2-2.8 not 4"]
+  C13["C13 conductor law S = ln C(m)/ln X_r, no fitted parameter (EMPIRICAL, pre-reg. passed)"]
+  C14["C14 sieve null = random thinning of the rough set (EMPIRICAL)"]
+  C15["C15 rank 3: Q(zeta16)+ offset +1.1..+1.5 (EMPIRICAL, bands partly missed)"]
+  C16["C16 S_R = a pred^b for the rough set (EMPIRICAL)"]
+  C17["C17 offset anatomy: constant at rank 2 (EMPIRICAL)"]
+  C18["C18 b depends on z only via u (EMPIRICAL, pre-reg. passed)"]
+  C19["C19 conductor-17 quartic: offset is a rank effect (EMPIRICAL; slope band failed)"]
+  C20["C20 b(u) linear in u (EMPIRICAL form, not derived)"]
+  C21["C21 closed-form dy(K) for 17 cubic fields (PASSED)"]
+  C22["C22 rank 1 offset +0.17 (PARTLY PASSED)"]
+  C23["C23 rank 0 offset +0.07 (EMPIRICAL)"]
+  C24["C24 Chen constant explains the Q(i) offset (PASSED)"]
+  C25["C25 offset vs L'/L(1,chi) on cubics (FAILED)"]
+  C26["C26 rank-2 offset same at 1e10 and 1e11 (MEASURED)"]
+  C27["C27 q(u) = Buchstab for every degree (MEASURED)"]
   %% ideas
   I0["I0 read RW / KRR"]
   I1["I1 dy vs ln kappa"]
@@ -174,15 +193,23 @@ flowchart LR
   I3["I3 function-field lab"]
   I4["I4 prime-rich polynomials"]
   I8["I8 structured families"]
+  I11["I11 rank-3 test"]
+  I11b["I11b second quartic"]
+  I12["I12 law for S_R"]
+  I12b["I12b z-dependence"]
+  I13["I13 predict dy(K), no new fit"]
+  I14["I14 rank 1"]
+  I15["I15 rank 0"]
+  I16["I16 Chen constant at Q(i)"]
+  I17["I17 offset vs Dedekind constant"]
+  I18["I18 derive offset from generalised Ratios (OPEN)"]
+  I19["I19-I19d GPU enumerator, degree-generic tgpu (DONE)"]
+  I19c["I19c rank-3 drift test at 1e11 (H1 passed)"]
+  I20["I20 derive b(u) from prime-factor layers (OPEN, pre-registered)"]
 
   L1 -->|null model for| C1
-  L13["L13 integer-line variance deficit (PROVEN under HL)"]
   L13 -.->|integer-line analogue of| C1
-  L12["L12 Mertens: sieve to B gives e^gamma ln B (PROVEN)"]
   L12 -->|fair baseline for| I4
-  C11["C11 Euler poly = pre-sieved baseline (EMPIRICAL)"]
-  C10["C10 q prime => P(r|k)=1/(r-1) (EMPIRICAL)"]
-  C12["C12 RW crossover matches; rank-2 slope 2.2-2.8 not 4"]
   L8 -.->|tests| C12
   C12 -->|refines| C1
   C11 -->|measured instance of| L12
@@ -213,63 +240,40 @@ flowchart LR
   C4 -->|closes search use of| C1
   L2 -.->|does not give| L11
   I8 -.->|only route to speed| L11
-
-
-  %% --- conductor-law line (added 2026-12-06; the graph had stopped at C12) ---
-  LCH["Chen et al. Ratios-Conjecture constants for Q(i) (CONJ; used in C24)"]
-  LB["Buchstab function: dimension-1 sieve (PROVEN)"]
-  C13["C13 conductor law S = ln C(m)/ln X_r, no fitted parameter (EMPIRICAL, pre-reg. passed)"]
-  C14["C14 sieve null = random thinning of the rough set (EMPIRICAL)"]
-  C15["C15 rank 3: Q(zeta16)+ offset +1.1..+1.5 (EMPIRICAL, bands partly missed)"]
-  C16["C16 S_R = a pred^b for the rough set (EMPIRICAL)"]
-  C17["C17 offset anatomy: constant at rank 2 (EMPIRICAL)"]
-  C18["C18 b depends on z only via u (EMPIRICAL, pre-reg. passed)"]
-  C19["C19 conductor-17 quartic: offset is a rank effect (EMPIRICAL; slope band failed)"]
-  C20["C20 b(u) linear in u (EMPIRICAL form, not derived)"]
-  C21["C21 closed-form dy(K) for 17 cubic fields (PASSED)"]
-  C22["C22 rank 1 offset +0.17 (PARTLY PASSED)"]
-  C23["C23 rank 0 offset +0.07 (EMPIRICAL)"]
-  C24["C24 Chen constant explains the Q(i) offset (PASSED)"]
-  C25["C25 offset vs L'/L(1,chi) on cubics (FAILED)"]
-  C26["C26 rank-2 offset same at 1e10 and 1e11 (MEASURED)"]
-  C27["C27 q(u) = Buchstab for every degree (MEASURED)"]
-  I11["I11 rank-3 test"]
-  I11b["I11b second quartic"]
-  I12["I12 law for S_R"]
-  I12b["I12b z-dependence"]
-  I13["I13 predict dy(K), no new fit"]
-  I14["I14 rank 1"]
-  I15["I15 rank 0"]
-  I16["I16 Chen constant at Q(i)"]
-  I17["I17 offset vs Dedekind constant"]
-  I18["I18 derive offset from generalised Ratios (OPEN)"]
-  I19["I19-I19d GPU enumerator, degree-generic tgpu (DONE)"]
-  I19c["I19c rank-3 drift test at 1e11 (H1 passed)"]
-  I20["I20 derive b(u) from prime-factor layers (OPEN, pre-registered)"]
-
   L8 -.->|variance formula generalised to| C13
   C12 -->|crossover supports| C13
   C13 -->|explains the D and R dependence of| C2
   C13 --> C14
   C1 -.->|null of| C14
-  C14 --> I12 --> C16 --> I12b --> C18 --> C20
+  C14 --> I12
+  I12 --> C16
+  C16 --> I12b
+  I12b --> C18
+  C18 --> C20
   C13 --> I13
   C14 --> I13
   C16 --> I13
   C20 --> I13
   I13 --> C21
   C21 -.->|closed form of| C1
-  C13 --> I11 --> C15 --> I11b --> C19
-  C13 --> I14 --> C22
-  C13 --> I15 --> C23
+  C13 --> I11
+  I11 --> C15
+  C15 --> I11b
+  I11b --> C19
+  C13 --> I14
+  I14 --> C22
+  C13 --> I15
+  I15 --> C23
   C13 --> C17
   C22 --> C17
   C23 --> C17
   C15 --> C17
   C19 --> C17
   LCH --> I16
-  C23 --> I16 --> C24
-  C24 --> I17 --> C25
+  C23 --> I16
+  I16 --> C24
+  C24 --> I17
+  I17 --> C25
   C24 --> I18
   C17 --> I18
   C25 -.->|rules out the simple version of| I18
@@ -287,8 +291,8 @@ flowchart LR
   classDef lit fill:#eee,stroke:#888,color:#222
   classDef ours fill:#dbeafe,stroke:#2563eb,color:#111
   classDef idea fill:#dcfce7,stroke:#16a34a,color:#111
-  class L1,L2,L3,L4,L5,L6,L7,L8,L9,L11,L12,L13,LCH,LB lit
-  class C1,C2,C3,C4,C5,C6,C7,C8,C9,C10,C11,C12,C13,C14,C15,C16,C17,C18,C19,C20,C21,C22,C23,C24,C25,C26,C27 ours
+  class L1,L2,L3,L4,L5,L6,L7,L8,L9,L11,L13,L12,LCH,LB lit
+  class C1,C2,C3,C4,C5,C6,C7,C8,C9,C11,C10,C12,C13,C14,C15,C16,C17,C18,C19,C20,C21,C22,C23,C24,C25,C26,C27 ours
   class I0,I1,I2,I3,I4,I8,I11,I11b,I12,I12b,I13,I14,I15,I16,I17,I18,I19,I19c,I20 idea
 ```
 

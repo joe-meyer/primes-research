@@ -1,0 +1,145 @@
+# Relationship graph for ideas.md section 3: the single source of truth. Edit this file, then run `python research/build_graph.py`
+# (it rewrites the mermaid block in ideas.md). Node id prefix gives the colour: L = literature, C = our claim, I = idea.
+# Edges: [from, to, "label" (may be empty), solid|dashed]. solid = supports / feeds, dashed = may already be covered by / caveat / analogue.
+nodes:
+  L1: "L1 Cramer-Granville sieve model (CONJ)"
+  L2: "L2 RH, Lean-verified (CLAIMED)"
+  L3: "L3 Littlewood sign changes (PROVEN)"
+  L4: "L4 no polynomial always prime (PROVEN)"
+  L5: "L5 not automatic; digits (PROVEN)"
+  L6: "L6 Entin: Bateman-Horn large q (PROVEN)"
+  L7: "L7 Cramer overestimates variance (CONJ)"
+  L8: "L8 Rudnick-Waxman / KRR number variance (CONJ)"
+  L9: "L9 class number formula (PROVEN)"
+  L11: "L11 deterministic prime finding (OPEN)"
+  C1: "C1 rigidity gap dy<0 on cubic torus (EMPIRICAL)"
+  C2: "C2 gap depends on D and R (EMPIRICAL)"
+  C3: "C3 ln(D/R^2) law extrapolates (REFUTED)"
+  C4: "C4 neighbour effect, useless for search (NULL)"
+  C5: "C5 bitmasks (NULL)"
+  C6: "C6 layouts (NULL)"
+  C7: "C7 fit on 20 primes (NULL)"
+  C8: "C8 bases (NULL)"
+  C9: "C9 float-norm caveat"
+  I0: "I0 read RW / KRR"
+  I1: "I1 dy vs ln kappa"
+  I2: "I2 Beurling lab"
+  I3: "I3 function-field lab"
+  I4: "I4 prime-rich polynomials"
+  I8: "I8 structured families"
+  L13: "L13 integer-line variance deficit (PROVEN under HL)"
+  L12: "L12 Mertens: sieve to B gives e^gamma ln B (PROVEN)"
+  C11: "C11 Euler poly = pre-sieved baseline (EMPIRICAL)"
+  C10: "C10 q prime => P(r|k)=1/(r-1) (EMPIRICAL)"
+  C12: "C12 RW crossover matches; rank-2 slope 2.2-2.8 not 4"
+  LCH: "Chen et al. Ratios-Conjecture constants for Q(i) (CONJ; used in C24)"
+  LB: "Buchstab function: dimension-1 sieve (PROVEN)"
+  C13: "C13 conductor law S = ln C(m)/ln X_r, no fitted parameter (EMPIRICAL, pre-reg. passed)"
+  C14: "C14 sieve null = random thinning of the rough set (EMPIRICAL)"
+  C15: "C15 rank 3: Q(zeta16)+ offset +1.1..+1.5 (EMPIRICAL, bands partly missed)"
+  C16: "C16 S_R = a pred^b for the rough set (EMPIRICAL)"
+  C17: "C17 offset anatomy: constant at rank 2 (EMPIRICAL)"
+  C18: "C18 b depends on z only via u (EMPIRICAL, pre-reg. passed)"
+  C19: "C19 conductor-17 quartic: offset is a rank effect (EMPIRICAL; slope band failed)"
+  C20: "C20 b(u) linear in u (EMPIRICAL form, not derived)"
+  C21: "C21 closed-form dy(K) for 17 cubic fields (PASSED)"
+  C22: "C22 rank 1 offset +0.17 (PARTLY PASSED)"
+  C23: "C23 rank 0 offset +0.07 (EMPIRICAL)"
+  C24: "C24 Chen constant explains the Q(i) offset (PASSED)"
+  C25: "C25 offset vs L'/L(1,chi) on cubics (FAILED)"
+  C26: "C26 rank-2 offset same at 1e10 and 1e11 (MEASURED)"
+  C27: "C27 q(u) = Buchstab for every degree (MEASURED)"
+  I11: "I11 rank-3 test"
+  I11b: "I11b second quartic"
+  I12: "I12 law for S_R"
+  I12b: "I12b z-dependence"
+  I13: "I13 predict dy(K), no new fit"
+  I14: "I14 rank 1"
+  I15: "I15 rank 0"
+  I16: "I16 Chen constant at Q(i)"
+  I17: "I17 offset vs Dedekind constant"
+  I18: "I18 derive offset from generalised Ratios (OPEN)"
+  I19: "I19-I19d GPU enumerator, degree-generic tgpu (DONE)"
+  I19c: "I19c rank-3 drift test at 1e11 (H1 passed)"
+  I20: "I20 derive b(u) from prime-factor layers (OPEN, pre-registered)"
+edges:
+  - [L1, C1, "null model for", solid]
+  - [L13, C1, "integer-line analogue of", dashed]
+  - [L12, I4, "fair baseline for", solid]
+  - [L8, C12, "tests", dashed]
+  - [C12, C1, "refines", solid]
+  - [C11, L12, "measured instance of", solid]
+  - [C11, I4, "downgrades", solid]
+  - [L12, C10, "explains", solid]
+  - [C1, C2, "", solid]
+  - [C2, C3, "fit tried", solid]
+  - [C9, C3, "caveat on", dashed]
+  - [C1, C4, "", solid]
+  - [L7, C1, "analogous deficit", dashed]
+  - [L8, C1, "may already cover", dashed]
+  - [L8, I0, "", solid]
+  - [C1, I0, "", solid]
+  - [L9, I1, "rewrites D/R^2 as kappa", solid]
+  - [C2, I1, "motivates", solid]
+  - [I1, C2, "tests", dashed]
+  - [L1, I2, "", solid]
+  - [I2, C1, "separates structure from density", dashed]
+  - [L6, I3, "", solid]
+  - [C1, I3, "", solid]
+  - [L1, I4, "", solid]
+  - [L2, C7, "pins error term", solid]
+  - [L3, C7, "fluctuations unavoidable", solid]
+  - [L4, C7, "", solid]
+  - [L5, C5, "", solid]
+  - [L5, C8, "", solid]
+  - [C5, C6, "", solid]
+  - [C4, C1, "closes search use of", solid]
+  - [L2, L11, "does not give", dashed]
+  - [I8, L11, "only route to speed", dashed]
+  - [L8, C13, "variance formula generalised to", dashed]
+  - [C12, C13, "crossover supports", solid]
+  - [C13, C2, "explains the D and R dependence of", solid]
+  - [C13, C14, "", solid]
+  - [C1, C14, "null of", dashed]
+  - [C14, I12, "", solid]
+  - [I12, C16, "", solid]
+  - [C16, I12b, "", solid]
+  - [I12b, C18, "", solid]
+  - [C18, C20, "", solid]
+  - [C13, I13, "", solid]
+  - [C14, I13, "", solid]
+  - [C16, I13, "", solid]
+  - [C20, I13, "", solid]
+  - [I13, C21, "", solid]
+  - [C21, C1, "closed form of", dashed]
+  - [C13, I11, "", solid]
+  - [I11, C15, "", solid]
+  - [C15, I11b, "", solid]
+  - [I11b, C19, "", solid]
+  - [C13, I14, "", solid]
+  - [I14, C22, "", solid]
+  - [C13, I15, "", solid]
+  - [I15, C23, "", solid]
+  - [C13, C17, "", solid]
+  - [C22, C17, "", solid]
+  - [C23, C17, "", solid]
+  - [C15, C17, "", solid]
+  - [C19, C17, "", solid]
+  - [LCH, I16, "", solid]
+  - [C23, I16, "", solid]
+  - [I16, C24, "", solid]
+  - [C24, I17, "", solid]
+  - [I17, C25, "", solid]
+  - [C24, I18, "", solid]
+  - [C17, I18, "", solid]
+  - [C25, I18, "rules out the simple version of", dashed]
+  - [I19, C26, "enables", solid]
+  - [C13, C26, "", solid]
+  - [I19, I19c, "", solid]
+  - [C19, I19c, "", solid]
+  - [I19c, C19, "H1 passed, slope drift withdrawn", solid]
+  - [LB, C27, "matches measured q", solid]
+  - [C14, C27, "", solid]
+  - [C27, I20, "motivates", solid]
+  - [C20, I20, "", solid]
+  - [LB, I20, "delay equation, same as", dashed]
