@@ -33,7 +33,10 @@ def pred_maps(lv, r, M, D, X, K=1):
     mm = np.sqrt(sum(m ** 2 for m in ms)); plain, ngp = [], []
     for ring in range(3):
         lnXr = math.log(X) - (ring + 0.5) * math.log(2)
-        plain.append((math.log(D) + g0) / lnXr); ngp.append(acc / lnXr + (1 - wsum))
+        pl = (math.log(D) + g0) / lnXr; plain.append(pl)
+        rem = os.environ.get("REM", "one")   # value given to the leftover weight 1 - sum(w2): 'one' (default), 'local' (plain pred at m), 'alias' (weighted mean of the included aliases)
+        fill = 1.0 if rem == "one" else (pl if rem == "local" else (acc / lnXr) / np.maximum(wsum, 1e-12))
+        ngp.append(acc / lnXr + (1 - wsum) * fill)
     return mm, plain, ngp
 def bins(lo, hi, nb): return np.unique(np.round(np.geomspace(lo, hi, nb + 1)).astype(int))
 def score(stem, params, lo=8, hi=None, nb=13, quiet=False, model="plain", K=1):
