@@ -288,3 +288,7 @@ Six searches (two extended): variance of prime ideals in sectors / unit lattice 
 ## 2026-12-05 - I14: rank 1 (real quadratic fields), pre-registered
 
 realquad at X = 1e10 for d = 2, 5, 13, 29, 3, 7 on the desktop (8 threads, 220-330 s each; histograms deleted after analysis, jsons kept in out/rq10). ct_hecke_rq.py: slope 0.91-1.18, rms 0.09-0.17, delta(pred < 0.75) +0.17 mean over fields (sd 0.45). Criteria: offset band met, slope band met in 15/18, rms < 0.07 missed (bin noise), no-lnD > 0.2 not met (D in 5..29). Recorded honestly as partial (C22). Note: 3 of the six fields were run with 8 threads concurrently with nothing else heavy on the desktop; no stability issue observed.
+
+## 2026-12-05 - I15: rank 0 (imaginary quadratic fields), pre-registered, passed
+
+angles built on the laptop (sources synced, sanity run at 1e9 in 8.6 s), then D = -4, -3, -7, -11 at X = 1e10, bins 2^22, z = 100,1000,2154: 66-75 s each on the RTX 4070 (sieve 18 s + gpu 48 s). Results copied to out/iq10 (bins for D = -3, -7, -11 deleted, D = -4 kept for the Chen K_Phi comparison I16). ct_hecke_iq.py: slope 0.94-1.06, intercepts within 0.06, delta mean +0.07. Registered criteria met (C23). Offset ladder rank 0..3: +0.07, +0.17, +0.39, +1.1..1.4.
