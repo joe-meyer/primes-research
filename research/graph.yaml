@@ -63,7 +63,7 @@ nodes:
   I19c: "I19c rank-3 drift test at 1e11 (H1 passed)"
   I20: "I20 derive b(u) from prime-factor layers (OPEN, pre-registered)"
   I21: "I21 offset is mostly the histogram cell window (EXPLORATORY)"
-  I22: "I22 rank-4 quintic Q(zeta11)+ 1e10 (REGISTERED)"
+  I22: "I22 rank-4 quintic 1e10: offset +0.83, strict fit missed (MEASURED)"
 edges:
   - [L1, C1, "null model for", solid]
   - [L13, C1, "integer-line analogue of", dashed]
