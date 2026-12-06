@@ -320,3 +320,7 @@ Host2 finished in 10596 s, CHECK EXACT MATCH (455052036 prime-norm points). Pull
 ## 2026-12-06 - host check; 568 (exact) moved to host2
 
 All hosts checked: host2 idle, laptop and desktop idle, host1 still on 756 (float, cubictorus2, 22.5 h, 7 threads, no pass-0 line yet). Field 568 (R = 6.09) was queued behind 756 on host1 (7 threads); instead started it on idle host2 CT120 (cubictorus3 exact, 28 threads, `/root/queue4_h2.sh`, log `/root/queue4_h2.log`, output `/root/ctgx/hist_CT568_1e10.*`, 08:35 EST); removed the waiting `queue_h1.sh` on host1 so 568 is not run twice. `watch3.sh` (copy of watch2.sh with items 568@host2 and 756@host1) pulls both and runs ct_delta when they finish. Expected duration for 568: a few hours (733 took 13640 s at R about 5-6).
+
+## 2026-12-06 - I19 started: GPU enumerator for prime-only torus runs (pre-registered)
+
+Scoped item 3 from the open list. Reading cubictorus.rs: the CPU cost is the full-bitmap sieve (about 6 GB at 1e11) plus ~5e10 lattice points with f64 logs. Key simplification found: the norm of a totally positive element is positive and below 2^64, so the determinant evaluated in wrapping u64 arithmetic is the exact norm; no HugeInt/limb_ops is needed up to X about 2e15 (the earlier "128-bit exact norms" worry applies to the CPU i128 route only). Primality on the GPU by trial division + deterministic Miller-Rabin with an f64-quotient mulmod. Design, acceptance criteria and the speed target are written in ideas.md I19 before any code runs.
