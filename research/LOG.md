@@ -345,3 +345,8 @@ Result (acceptance (1)): the GPU .bin is byte-identical to the CPU histograms (s
 ## 2026-12-06 - I1 closed (ln kappa regression)
 
 With 568 and 756 exact in, ct_conductor.py (19 fields) already contains the regression on ln kappa: for h = 1, ln kappa = ln 4 + ln R - (1/2) ln D, so dy = a + s ln(D/R^2) is the ln-kappa-only fit. s = +0.35/+0.33/+0.28/+0.23 at K = 20/30/50/80, chi2 12.2/8.6/9.9/12.0 on 17 dof; free (ln D, ln R) fit chi2 5.3/3.9/3.3/3.6 on 16 dof with the ln R coefficient about -2x the ln D one within 1-2 sigma. Kappa alone is not rejected, but it is marginally worse (delta chi2 3-7). Exploratory: I1 never had a numeric prediction under its row.
+
+
+## 2026-12-06 - Buchstab check of q(u) (C27); I20 registered
+
+Question from the user: does q (the prime fraction of the thinning null) need an n-dependent integral or derivative? Computed the Buchstab function numerically (delay equation (u omega)' = omega(u-1)) and compared 1/(u omega(u)) with the measured q = primes/rough candidates: field 7 z scan at 1e9 agrees to 0.004 for u = 2-3 and 0.013 at u = 4.4; the z = 2154 layers at 1e10 of cubic 7, cubic 733, Q16 and Q17 agree to 0.003 in rings 0-2; Q(zeta_11)^+ (n = 5) and Q(sqrt 5) (n = 2) at 1e8 agree to 0.009. So q has no n-dependence at leading order (zeta_K has a simple pole: a dimension-1 sieve); n enters only through the conductor and constants (kappa, ln D, ln R). That leaves b(u) as the object that could still hide an integral; registered I20 (derive b(u) from the number-of-prime-factors decomposition of R, with the weights from Buchstab-type integrals) before computing anything. Recorded as C27 (exploratory).
