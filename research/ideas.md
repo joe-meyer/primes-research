@@ -137,7 +137,7 @@ If chi2 is clearly worse than the two-parameter fit, kappa is not the right inva
 ## 3. Relationship graph
 
 Solid arrows: *supports / feeds*. Dashed: *may already be covered by* or *caveat*. Boxes: grey = literature,
-blue = our claim, green = idea. Redraw after each experiment.
+blue = our claim, green = idea. Redraw after each experiment (it had not been redrawn since C12 until 2026-12-06; if a row in sections 1-2 gets a new C/I number, add its node and edges here in the same commit).
 
 ```mermaid
 flowchart LR
@@ -211,16 +211,85 @@ flowchart LR
   L2 -.->|does not give| L11
   I8 -.->|only route to speed| L11
 
+
+  %% --- conductor-law line (added 2026-12-06; the graph had stopped at C12) ---
+  LCH["Chen et al. Ratios-Conjecture constants for Q(i) (CONJ; used in C24)"]
+  LB["Buchstab function: dimension-1 sieve (PROVEN)"]
+  C13["C13 conductor law S = ln C(m)/ln X_r, no fitted parameter (EMPIRICAL, pre-reg. passed)"]
+  C14["C14 sieve null = random thinning of the rough set (EMPIRICAL)"]
+  C15["C15 rank 3: Q(zeta16)+ offset +1.1..+1.5 (EMPIRICAL, bands partly missed)"]
+  C16["C16 S_R = a pred^b for the rough set (EMPIRICAL)"]
+  C17["C17 offset anatomy: constant at rank 2 (EMPIRICAL)"]
+  C18["C18 b depends on z only via u (EMPIRICAL, pre-reg. passed)"]
+  C19["C19 conductor-17 quartic: offset is a rank effect (EMPIRICAL; slope band failed)"]
+  C20["C20 b(u) linear in u (EMPIRICAL form, not derived)"]
+  C21["C21 closed-form dy(K) for 17 cubic fields (PASSED)"]
+  C22["C22 rank 1 offset +0.17 (PARTLY PASSED)"]
+  C23["C23 rank 0 offset +0.07 (EMPIRICAL)"]
+  C24["C24 Chen constant explains the Q(i) offset (PASSED)"]
+  C25["C25 offset vs L'/L(1,chi) on cubics (FAILED)"]
+  C26["C26 rank-2 offset same at 1e10 and 1e11 (MEASURED)"]
+  C27["C27 q(u) = Buchstab for every degree (MEASURED)"]
+  I11["I11 rank-3 test"]
+  I11b["I11b second quartic"]
+  I12["I12 law for S_R"]
+  I12b["I12b z-dependence"]
+  I13["I13 predict dy(K), no new fit"]
+  I14["I14 rank 1"]
+  I15["I15 rank 0"]
+  I16["I16 Chen constant at Q(i)"]
+  I17["I17 offset vs Dedekind constant"]
+  I18["I18 derive offset from generalised Ratios (OPEN)"]
+  I19["I19-I19d GPU enumerator, degree-generic tgpu (DONE)"]
+  I19c["I19c rank-3 drift test at 1e11 (H1 passed)"]
+  I20["I20 derive b(u) from prime-factor layers (OPEN, pre-registered)"]
+
+  L8 -.->|variance formula generalised to| C13
+  C12 -->|crossover supports| C13
+  C13 -->|explains the D and R dependence of| C2
+  C13 --> C14
+  C1 -.->|null of| C14
+  C14 --> I12 --> C16 --> I12b --> C18 --> C20
+  C13 --> I13
+  C14 --> I13
+  C16 --> I13
+  C20 --> I13
+  I13 --> C21
+  C21 -.->|closed form of| C1
+  C13 --> I11 --> C15 --> I11b --> C19
+  C13 --> I14 --> C22
+  C13 --> I15 --> C23
+  C13 --> C17
+  C22 --> C17
+  C23 --> C17
+  C15 --> C17
+  C19 --> C17
+  LCH --> I16
+  C23 --> I16 --> C24
+  C24 --> I17 --> C25
+  C24 --> I18
+  C17 --> I18
+  C25 -.->|rules out the simple version of| I18
+  I19 -->|enables| C26
+  C13 --> C26
+  I19 --> I19c
+  C19 --> I19c
+  I19c -->|H1 passed, slope drift withdrawn| C19
+  LB -->|matches measured q| C27
+  C14 --> C27
+  C27 -->|motivates| I20
+  C20 --> I20
+  LB -.->|delay equation, same as| I20
+
   classDef lit fill:#eee,stroke:#888,color:#222
   classDef ours fill:#dbeafe,stroke:#2563eb,color:#111
   classDef idea fill:#dcfce7,stroke:#16a34a,color:#111
-  class L1,L2,L3,L4,L5,L6,L7,L8,L9,L11,L12,L13 lit
-  class C1,C2,C3,C4,C5,C6,C7,C8,C9,C10,C11,C12 ours
-  class I0,I1,I2,I3,I4,I8 idea
+  class L1,L2,L3,L4,L5,L6,L7,L8,L9,L11,L12,L13,LCH,LB lit
+  class C1,C2,C3,C4,C5,C6,C7,C8,C9,C10,C11,C12,C13,C14,C15,C16,C17,C18,C19,C20,C21,C22,C23,C24,C25,C26,C27 ours
+  class I0,I1,I2,I3,I4,I8,I11,I11b,I12,I12b,I13,I14,I15,I16,I17,I18,I19,I19c,I20 idea
 ```
 
-**Reading the graph:** every NULL node (C4-C8) is a closed branch; the live frontier is C1/C2 and the ideas hanging off it.
-The one genuine "search tool" question (L11) is untouched by anything we have, and I8 is the only idea aimed at it.
+**Reading the graph:** the left block (C1-C12, I0-I8) is the original cubic-torus rigidity question and its closed null branches (C4-C8). The conductor-law line (C13 onwards, added 2026-12-06) is what grew out of C12: C13 is the hub; I11/I14/I15 test it at ranks 3, 1, 0; I12/I12b/I13 decompose the sieve null and close the loop to the original statistic dy (C21); C17 collects the offset by rank and feeds the open derivation I18; C25 (failed) shows the simple Dedekind-constant version of I18 does not work. C26 (rank 2) and the I19c drift test (rank 3) show the offset does not shrink with X. C27 (q is the Buchstab function) leaves b(u) as the one fitted function (I20). The live frontier is I18 and I20. The one genuine "search tool" question (L11) is untouched by anything we have, and I8 is the only idea aimed at it. Not drawn: engineering-only items (I19b, I19d, Q1-Q4, the compute queue in 4b), the NULL claims C4-C8 beyond their own branch, and I5-I7, I9, I10 (inbox).
 
 ---
 
