@@ -296,3 +296,7 @@ angles built on the laptop (sources synced, sanity run at 1e9 in 8.6 s), then D 
 ## 2026-12-05 - I16: Chen et al. K_Phi vs the Q(i) offset (pre-registered, passed)
 
 Fetched the HTML of arXiv 1901.07386 (a first attempt at the /pdf/ URL triggered a browser download dialog on the user's screen: do not use /pdf/ URLs in the browser pane). Constants (9.25)-(9.27) coded without mpmath (Euler-Maclaurin Hurwitz zeta, numeric log-derivative, Euler sum over p = 3 mod 4 to 2e4); converged K_Phi/C_Phi = 4.279. Compared with the weighted Q(i) histogram (D = -4, X = 1e10): see C24. Chen's formula and the data agree to ~0.01 in R for 0.2 <= lambda <= 0.45; my digamma-only model is 0.02-0.03 too high; the difference is the arithmetic constants (about -0.5 in delta units). New hypothesis I17 (offset = Euler-Kronecker-type constants of K).
+
+## 2026-12-05 - I17: offset vs L'/L(1,chi) on cyclic cubic fields (pre-registered, FAILED)
+
+ct_hecke_ek.py: primitive cubic characters (f = 9 via generator 2 of (Z/9)*), L'/L(1) by central difference of Hurwitz-zeta sums (h = 1e-3); sanity |L(1,chi)|^2 = 0.3002 for f = 7 vs 0.3003 from the class number formula. corr(delta, a_K) = -0.34, fail line |corr| < 0.5: failed. Delta sd across the 7 fields (0.069) is comparable with the measurement noise so the test could only refute; recorded as C25 and a better test (I18, absolute prediction from a generalised K_Phi) added.
