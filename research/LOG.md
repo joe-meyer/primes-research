@@ -371,3 +371,7 @@ ct_hecke_ngp_cubic.py: the 16 cubic fields of C17 at 1e10, same binning as ct_he
 Q5: tgpu on the laptop RTX 4070, field 756 at 1e10 with the null sets: 2776 s, 455042165 prime-norm points, pass-0 counts match, histogram byte-identical (sha256 7f19505928...) to the CPU exact result out/ctgx/hist_CT756_1e10.bin. (The earlier attempt with the old ctgpu was killed on purpose to rebuild.)
 
 rank 0 check of I21: ct_hecke_ngp_1d.py on out/iq10/hist_D4_1e10: ngp == plain (deltas -0.162/-0.155/+0.362), as registered. Corrected offset ladder by rank: +0.07, +0.17, +0.15 (16 cubics), +0.36; rank 2 is not above rank 1 within the rank-1 spread. Histograms for the other rank-0 fields and all rank-1 fields no longer exist on disk (only D4's .bin survived); regenerate after the quintic.
+
+## 2026-12-06 - I21 ranks 0 and 1: regenerated and re-scored (registered; no change)
+
+Regenerated the missing histograms at X = 1e10 on the desktop: angles (GPU, RX 6700 XT) for D = -3, -7, -11 (68, 85, 73 s) and realquad (8 CPU threads) for d = 2, 5, 13, 29, 3, 7 (234, 219, 303, 297, 275, 340 s); every run's prime counts match; output in out/iq10_re and out/rq10_re (about 4 GB of .bin, untracked). ct_hecke_ngp_1d.py: ngp == plain to three decimals in all 9 fields. Rank 0 mean +0.089 (sd 0.142) = C23; rank 1 mean +0.174 (sd 0.447) = C22. Corrected ladder +0.07, +0.17, +0.15, +0.36. Fixed the I21 pointers on C22/C23, which had wrongly said the window explains their offsets.
