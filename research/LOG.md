@@ -300,3 +300,7 @@ Fetched the HTML of arXiv 1901.07386 (a first attempt at the /pdf/ URL triggered
 ## 2026-12-05 - I17: offset vs L'/L(1,chi) on cyclic cubic fields (pre-registered, FAILED)
 
 ct_hecke_ek.py: primitive cubic characters (f = 9 via generator 2 of (Z/9)*), L'/L(1) by central difference of Hurwitz-zeta sums (h = 1e-3); sanity |L(1,chi)|^2 = 0.3002 for f = 7 vs 0.3003 from the class number formula. corr(delta, a_K) = -0.34, fail line |corr| < 0.5: failed. Delta sd across the 7 fields (0.069) is comparable with the measurement noise so the test could only refute; recorded as C25 and a better test (I18, absolute prediction from a generalised K_Phi) added.
+
+## 2026-12-06 - host check, field 733 collected
+
+host2: 733 exact finished (13640 s, 76M float-round warnings of 455M, hist identical to the copy the watcher had already pulled into out/ctgx). Q17 at 1e10 running (started 01:15 UTC, 28 threads). host1: 756 (float) still running after 12 h, 568 queued. 733 added to ct_hecke_dy.py and ct_hecke_delta.py: out-of-sample dy prediction bias -0.48/-0.38/-0.29 (same as cohort); delta = +0.43; 17-field cubic delta 0.393 +- 0.062.

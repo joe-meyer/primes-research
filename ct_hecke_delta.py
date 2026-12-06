@@ -2,7 +2,7 @@
 import json, math, os, numpy as np
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "ct_hecke_summary.py")).read().split('print("dir field')[0])
 rows = []
-for sub, fl in (("ct10", "7 9 13 19 37 79 97"), ("ctg", "148 316 321 404 469 473 564 785"), ("ctgx", "621")):
+for sub, fl in (("ct10", "7 9 13 19 37 79 97"), ("ctg", "148 316 321 404 469 473 564 785"), ("ctgx", "621 733")):
     for field in fl.split():
         stem = os.path.join(ROOT, "out", sub, f"hist_CT{field}_1e10"); meta = json.load(open(stem + ".json")); M = meta["m"]; rings = meta["rings"]; sets = 1 + len(meta["z"])
         pj = lattice(field, meta); l1 = np.array(pj["l1"]); l2 = np.array(pj["l2"]); D = float(meta["disc"]); R = abs(l1[0] * l2[1] - l1[1] * l2[0]) / 4

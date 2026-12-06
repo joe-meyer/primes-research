@@ -6,7 +6,7 @@ exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "ct_hecke_sum
 L = int(os.environ.get("LMAX", 1500)); NR = int(os.environ.get("RINGS", 6)); Ks = [20.0, 30.0, 50.0]; X = 1e10; Z = 2154
 uq = np.array([1.99, 2.12, 2.39, 2.95, 4.43]); qq = np.array([0.995, 0.897, 0.754, 0.604, 0.415])
 m = np.arange(-L, L + 1); sk = {K: np.sinc(m / K) ** 2 for K in Ks}
-fields = [("ct10", f) for f in "7 9 13 19 37 79 97".split()] + [("ctg", f) for f in "148 316 321 404 469 473 564 785".split()] + [("ctgx", "621")]
+fields = [("ct10", f) for f in "7 9 13 19 37 79 97".split()] + [("ctg", f) for f in "148 316 321 404 469 473 564 785".split()] + [("ctgx", "621"), ("ctgx", "733")]
 res = []
 for sub, field in fields:
     meta = json.load(open(os.path.join(ROOT, "out", sub, f"hist_CT{field}_1e10.json")))
