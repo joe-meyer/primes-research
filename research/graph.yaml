@@ -63,7 +63,8 @@ nodes:
   I19c: "I19c rank-3 drift test at 1e11 (H1 passed)"
   I20: "I20 derive b(u) from prime-factor layers (OPEN, pre-registered)"
   I21: "I21 offset is mostly the histogram cell window (EXPLORATORY)"
-  I23: "I23 large-prime cost model (OPEN)"
+  I23: "I23 large-prime cost model (DONE)"
+  I24: "I24 Liouville parity probe on the torus (OPEN)"
   I22: "I22 rank-4 quintic 1e10: offset +0.83, strict fit missed (MEASURED)"
 edges:
   - [L1, C1, "null model for", solid]
@@ -153,4 +154,6 @@ edges:
   - [I21, I22, "motivates", solid]
   - [I11, I22, "", solid]
   - [I4, I23, "", solid]
+  - [I20, I24, "parity reading", dashed]
+  - [L11, I24, "context", dashed]
   - [L11, I23, "context", dashed]
