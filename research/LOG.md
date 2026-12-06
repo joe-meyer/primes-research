@@ -417,3 +417,7 @@ CONDUCTOR=ring in ct_hecke_torus.py (NGP, K = 1, leftover weight 1, no free para
 ## 2026-12-06 - I23 large-prime cost model (kn_yield.py): P1, P2 passed, P3 missed by 0.009
 
 N = k 2^n + 1, 300 odd k, n in [1000, 3000), sieve to 1e5, base-3 Fermat on 59932 survivors (931 probable primes, 290 s on 4 processes). P(prime | survives z) matches e^gamma ln z / ln N to 0.96-0.97 at z = 1e2..1e5 (+-0.033). Terciles by predicted k-weight: 2.39x survivors per candidate (predicted 2.64) but primes per test 0.94 of the bottom tercile: k choice saves sieve work, not tests. Spearman 0.791 (registered > 0.8). So at record sizes tests per prime = ln N / (e^gamma ln z); only the sieve depth helps, logarithmically.
+
+## 2026-12-06 - Literature screen: parity / Liouville sums over ideals with Hecke characters
+
+Three searches (Liouville/Moebius over ideals with Hecke characters; Moebius cancellation on the unit torus; parity problem and Type I/II for number fields). Found classical partial sums of mu and lambda over ideals (Landau, Fujisawa-Minamide 1212.4348, Fujisawa 1305.6015) and the parity problem for Z and F_q[t]; found nothing on the variance of Moebius/Liouville Hecke-character sums over torus cells. Recorded in ideas.md section 5. Next (not yet registered): a Liouville-weighted histogram of the same enumeration and a comparison of its variance with the prime law.
