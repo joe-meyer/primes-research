@@ -13,7 +13,7 @@
 use std::thread;
 
 pub mod torus;
-pub mod torus4;
+pub mod torusn;
 
 /// A class-number-1 imaginary quadratic field.
 #[derive(Clone, Copy, Debug)]

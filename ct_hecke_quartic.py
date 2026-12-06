@@ -1,6 +1,6 @@
 """I11: conductor law on the rank-3 torus of Q(zeta_16)^+.  Prediction (fixed beforehand): S_primes(m) = ln C(m)/ln X_r,
 ln C = ln D + sum_{i=1..4}[Re psi(1/4 + i t_i/2) - ln pi], t_i = 2 pi kappa_i, kappa in R^4, sum 0, kappa.l_j = m_j, l_j = 2 log|xi_a|, a = 3,5,7.
-Usage: python ct_hecke_quartic.py [E=1e10]"""
+Usage: [QTDIR=qtgpu] python ct_hecke_quartic.py [E=1e10] [label]"""
 import json, math, os, sys
 import numpy as np
 ROOT = os.path.dirname(os.path.abspath(__file__))
@@ -12,7 +12,7 @@ def digamma(z):
     return acc + np.log(z) - 0.5 / z - z2 * (1/12 - z2 * (1/120 - z2 * (1/252 - z2 / 240)))
 E = sys.argv[1] if len(sys.argv) > 1 else "1e10"
 LAB = sys.argv[2] if len(sys.argv) > 2 else "16"   # 16 = Q(zeta16)+ (built-in); otherwise out/params_q_<LAB>.json
-stem = os.path.join(ROOT, "out", "qt", f"hist_QT{LAB}_{E}")
+stem = os.path.join(ROOT, "out", os.environ.get("QTDIR", "qt"), f"hist_QT{LAB}_{E}")
 meta = json.load(open(stem + ".json")); M = meta["m"]; rings = meta["rings"]; sets = 1 + len(meta["z"]); D = float(meta["disc"]); X = float(meta["X"])
 js = [1, 3, 5, 7]
 lv = np.array([[2 * math.log(abs(math.sin(math.pi * a * j / 16) / math.sin(math.pi * j / 16))) for j in js] for a in (3, 5, 7)])

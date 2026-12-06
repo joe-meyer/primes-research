@@ -3,8 +3,8 @@ import json, math, os, sys
 import numpy as np
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "ct_hecke_quartic.py")).read().split("E = sys.argv")[0])
 LAB = sys.argv[1] if len(sys.argv) > 1 else "16"
-for E in ("1e8", "1e9", "1e10"):
-    stem = os.path.join(ROOT, "out", "qt", f"hist_QT{LAB}_{E}")
+for E in ("1e8", "1e9", "1e10", "1e11"):
+    stem = os.path.join(ROOT, "out", os.environ.get("QTDIR", "qt"), f"hist_QT{LAB}_{E}")
     if not os.path.exists(stem + ".json"): continue
     meta = json.load(open(stem + ".json")); M = meta["m"]; rings = meta["rings"]; sets = 1 + len(meta["z"]); D = float(meta["disc"]); X = float(meta["X"])
     lv = np.array([[2 * math.log(abs(math.sin(math.pi * a * j / 16) / math.sin(math.pi * j / 16))) for j in (1, 3, 5, 7)] for a in (3, 5, 7)])

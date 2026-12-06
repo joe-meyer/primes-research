@@ -1,4 +1,4 @@
-//! Field set-up and box geometry shared by the cubic-torus tools (`ctgpu`, `mmcheck`).
+//! Cubic field set-up and box geometry used by `mmcheck` (the GPU enumerator itself uses the degree-generic `torusn`).
 
 pub fn arg(args: &[String], k: &str, d: &str) -> String {
     args.iter().position(|a| a == k).and_then(|i| args.get(i + 1)).cloned().unwrap_or(d.to_string())
