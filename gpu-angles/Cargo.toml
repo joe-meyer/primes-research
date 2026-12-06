@@ -13,6 +13,8 @@ megamath = { path = "../../megamath-main/megamath" }
 # Must be the exact wgpu megamath pins, so device and queue types are shared.
 wgpu = { git = "https://github.com/gfx-rs/wgpu", rev = "60cef2be828e03ba54e2e1598001b4625c0c2163" }
 pollster = "1.0.3"
+num-bigint = "0.5"
+num-traits = "0.2"
 bytemuck = { version = "1.25.2", features = ["derive"] }
 
 [profile.release]

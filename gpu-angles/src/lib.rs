@@ -12,6 +12,8 @@
 
 use std::thread;
 
+pub mod torus;
+
 /// A class-number-1 imaginary quadratic field.
 #[derive(Clone, Copy, Debug)]
 pub struct Field {

@@ -301,6 +301,8 @@ version = "0.1.0"
 dependencies = [
  "bytemuck",
  "megamath",
+ "num-bigint",
+ "num-traits",
  "pollster",
  "wgpu",
 ]

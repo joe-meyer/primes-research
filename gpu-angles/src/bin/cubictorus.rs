@@ -199,7 +199,19 @@ fn main() {
                 if a_hi <= a_lo {
                     continue;
                 }
-                for a in (a_lo.floor() as i64)..=(a_hi.ceil() as i64) {
+                // N(a_lo + t) = prod (t + d_i) is increasing in t >= 0, so every point with N <= X has a <= a_lo + t* where N = X
+                // (I19: the box above is 99.9% points with N > X for large regulators; this keeps exactly the same accepted points)
+                let (d0, d1, d2) = (a_lo + bf * th[0] + cf * th[0] * th[0], a_lo + bf * th[1] + cf * th[1] * th[1], a_lo + bf * th[2] + cf * th[2] * th[2]);
+                let mut t_hi = (xf.cbrt() + 1.0).min(a_hi - a_lo + 1.0);
+                if (t_hi + d0) * (t_hi + d1) * (t_hi + d2) > xf {
+                    let mut t_lo = 0.0f64;
+                    for _ in 0..52 {
+                        let mid = 0.5 * (t_lo + t_hi);
+                        if (mid + d0) * (mid + d1) * (mid + d2) > xf { t_hi = mid } else { t_lo = mid }
+                    }
+                }
+                let a_top = ((a_lo + t_hi).ceil() as i64 + 1).min(a_hi.ceil() as i64);
+                for a in (a_lo.floor() as i64)..=a_top {
                     let e = emb(a, b, c);
                     if !(e[0] > 0.0 && e[1] > 0.0 && e[2] > 0.0) {
                         continue;
