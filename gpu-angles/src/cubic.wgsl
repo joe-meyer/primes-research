@@ -10,16 +10,22 @@ enable wgpu_f64;
 const RINGS: u32 = __RINGS__u;
 const M: u32 = __M__u;
 const BASES7: u32 = __BASES7__u;
+const NZ: u32 = __NZ__u;                 // number of null models (rough sets); 0 = primes only
+const KS = array<u32, __NZMAX__>(__KS__); // number of odd primes <= z_j
+const KTD: u32 = __KTD__u;               // odd primes used for trial division: max(KS last, 45)
+const SETS: u32 = 1u + NZ;
+const RS: u32 = (RINGS + 1u) * SETS;
 
-// P (u32 words): 0,1 X   2 unused   3 unused   4 c0 (i32)   5 b_lo (i32)   6 nb   7 p   8 q   9 r  (f = x^3 + p x^2 + q x + r)
+// P (u32 words): 0,1 X   4 c0 (i32)   5 b_lo (i32)   6 nb   7 p   8 q   9 r  (f = x^3 + p x^2 + q x + r)   10 pass (0 count, 1 bin)   11,12 seed
 @group(0) @binding(0) var<storage, read> P: array<u32>;
 // F (f64): 0..2 theta   3..5 bmax   6..9 inverse of the unit-log matrix (row major)   10 X   11 M   12 cbrt(X)
 @group(0) @binding(1) var<storage, read> F: array<f64>;
 @group(0) @binding(2) var<storage, read_write> hist: array<atomic<u32>>;   // (RINGS + 1) * M * M
+@group(0) @binding(4) var<storage, read> PR: array<u32>;                   // odd primes 3, 5, 7, ...
+@group(0) @binding(5) var<storage, read> THR: array<u32>;                  // per (ring, model): acceptance threshold, low and high word
+@group(0) @binding(6) var<storage, read_write> counts: array<atomic<u32>>; // RS counters, read back and zeroed after every pass-0 dispatch
+var<workgroup> wc: array<atomic<u32>, RS>;
 @group(0) @binding(3) var<storage, read_write> stats: array<atomic<u32>>;  // 4: points that passed the f32 cell prefilter but failed the exact f64 cell test (rare)
-
-const SP = array<u32, 45>(3u, 5u, 7u, 11u, 13u, 17u, 19u, 23u, 29u, 31u, 37u, 41u, 43u, 47u, 53u, 59u, 61u, 67u, 71u, 73u, 79u, 83u, 89u,
-    97u, 101u, 103u, 107u, 109u, 113u, 127u, 131u, 137u, 139u, 149u, 151u, 157u, 163u, 167u, 173u, 179u, 181u, 191u, 193u, 197u, 199u);
 
 fn mulmod(a: u64, b: u64, n: u64, nf: f64) -> u64 {
     let q = u64(f64(a) * f64(b) / nf);
@@ -52,17 +58,8 @@ fn strong_probable_prime(n: u64, d: u64, s: u32, base: u64, nf: f64) -> bool {
     return false;
 }
 
-// n odd, n >= 3
-fn is_prime(n: u64) -> bool {
-    let lo = u32(n & 0xFFFFFFFFlu);
-    let hi = u32(n >> 32u);
-    for (var k = 0u; k < 45u; k = k + 1u) {
-        let p = SP[k];
-        let m32 = (0xFFFFFFFFu % p + 1u) % p;
-        let r = ((hi % p) * m32 + (lo % p)) % p;
-        if (r == 0u) { return n == u64(p); }
-    }
-    if (n < 44521lu) { return true; }     // 211^2: no prime factor below 211
+// Miller-Rabin on n odd with no prime factor <= PR[KTD-1] and n > that bound squared
+fn mr_prime(n: u64) -> bool {
     let nf = f64(n);
     var d = n - 1lu;
     var s = 0u;
@@ -77,6 +74,36 @@ fn is_prime(n: u64) -> bool {
         if (!strong_probable_prime(n, d, s, 17lu, nf)) { return false; }
     }
     return true;
+}
+
+fn to_u64(a: i64) -> u64 {
+    let lo = u32(a & 0xFFFFFFFFli);
+    let hi = u32((a >> 32u) & 0xFFFFFFFFli);
+    return u64(lo) | (u64(hi) << 32u);
+}
+
+fn gcd32(x0: u32, y0: u32) -> u32 {
+    var x = x0;
+    var y = y0;
+    while (y != 0u) {
+        let t = x % y;
+        x = y;
+        y = t;
+    }
+    return x;
+}
+
+fn abs32(a: i64) -> u32 {
+    if (a < 0li) { return u32(-a); }
+    return u32(a);
+}
+
+// the same mixing as `hash` in cubictorus.rs
+fn hash_abcj(a: i64, b: i64, c: i64, j: u32, seed: u64) -> u64 {
+    var z = (to_u64(a) * 0x9E3779B97F4A7C15lu) ^ ((to_u64(b) + 0xD1B54A32D192ED03lu) * 0xC2B2AE3D27D4EB4Flu) ^ (to_u64(c) * 0x165667B19E3779F9lu) ^ (seed + u64(j) * 0x632BE5ABlu);
+    z = (z ^ (z >> 30u)) * 0xBF58476D1CE4E5B9lu;
+    z = (z ^ (z >> 27u)) * 0x94D049BB133111EBlu;
+    return z ^ (z >> 31u);
 }
 
 // natural log of x > 0 (x up to ~1e15), double precision: x = m 2^k, ln m = 2 atanh((m-1)/(m+1))
@@ -109,8 +136,7 @@ fn cubic_norm(a: i64, b: i64, c: i64, p: i64, q: i64, r: i64) -> i64 {
     return a * (m11 * m22 - m12 * m21) - m01 * (b * m22 - m12 * c) + m02 * (b * m21 - m11 * c);
 }
 
-@compute @workgroup_size(256)
-fn main(@builtin(workgroup_id) wg: vec3<u32>, @builtin(local_invocation_index) lid: u32) {
+fn process(wg: vec3<u32>, lid: u32) {
     let bi = wg.x * 256u + lid;
     if (bi >= P[6]) { return; }
     let c = bitcast<i32>(P[4]) + i32(wg.y);
@@ -142,11 +168,17 @@ fn main(@builtin(workgroup_id) wg: vec3<u32>, @builtin(local_invocation_index) l
     let p = i64(bitcast<i32>(P[7]));
     let q = i64(bitcast<i32>(P[8]));
     let r = i64(bitcast<i32>(P[9]));
+    let pass_ = P[10];
+    let seed = u64(P[11]) | (u64(P[12]) << 32u);
     let bi64 = i64(b);
     let ci64 = i64(c);
     let inv00 = F[6]; let inv01 = F[7]; let inv10 = F[8]; let inv11 = F[9];
     let mf = F[11];
     let margin = 0.002f;
+    let plast = PR[KTD - 1u];
+    let bsq = u64(plast + 1u) * u64(plast + 1u);
+    var cnt: array<u32, RS>;
+    for (var i = 0u; i < RS; i = i + 1u) { cnt[i] = 0u; }
     for (var a = a_start; a <= a_end; a = a + 1li) {
         let af = f64(a);
         let e0 = af + bf * th0 + cf * th0 * th0;
@@ -164,7 +196,26 @@ fn main(@builtin(workgroup_id) wg: vec3<u32>, @builtin(local_invocation_index) l
         let ne = cubic_norm(a, bi64, ci64, p, q, r);
         if (ne < 3li || ne > xi || (ne & 1li) == 0li) { continue; }
         let n = u64(ne);
-        if (!is_prime(n)) { continue; }
+        // smallest odd prime factor among the first KTD odd primes
+        let lo = u32(n & 0xFFFFFFFFlu);
+        let hi = u32(n >> 32u);
+        var kmin = KTD;
+        for (var k = 0u; k < KTD; k = k + 1u) {
+            let pk = PR[k];
+            let m32 = (0xFFFFFFFFu % pk + 1u) % pk;
+            if (((hi % pk) * m32 + (lo % pk)) % pk == 0u) { kmin = k; break; }
+        }
+        var is_p = false;
+        if (kmin < KTD) { is_p = (n == u64(PR[kmin])); }
+        else if (n < bsq) { is_p = true; }
+        else { is_p = mr_prime(n); }
+        var rough = false;
+        var primitive = false;
+        if (NZ > 0u && kmin >= KS[0]) {
+            primitive = gcd32(gcd32(abs32(a), abs32(bi64)), abs32(ci64)) == 1u;
+            rough = primitive;
+        }
+        if (!(is_p || rough)) { continue; }
         // exact cell test and bin
         let lm = ln64(nf) / 3.0lf;
         let l0 = ln64(e0) - lm;
@@ -177,6 +228,44 @@ fn main(@builtin(workgroup_id) wg: vec3<u32>, @builtin(local_invocation_index) l
         while (ring < RINGS && n <= thr) { ring = ring + 1u; thr = thr / 2lu; }
         let iu = min(u32((u + 0.5lf) * mf), M - 1u);
         let iv = min(u32((v + 0.5lf) * mf), M - 1u);
-        atomicAdd(&hist[(ring * M + iu) * M + iv], 1u);
+        let cell = iu * M + iv;
+        if (pass_ == 0u) {
+            if (is_p) { cnt[ring * SETS] = cnt[ring * SETS] + 1u; }
+            if (rough) {
+                for (var j = 0u; j < NZ; j = j + 1u) {
+                    if (kmin >= KS[j]) { cnt[ring * SETS + 1u + j] = cnt[ring * SETS + 1u + j] + 1u; }
+                }
+            }
+        } else {
+            if (is_p) { atomicAdd(&hist[(ring * SETS) * M * M + cell], 1u); }
+            if (rough) {
+                for (var j = 0u; j < NZ; j = j + 1u) {
+                    if (kmin >= KS[j]) {
+                        let tj = (ring * NZ + j) * 2u;
+                        let th = u64(THR[tj]) | (u64(THR[tj + 1u]) << 32u);
+                        if (hash_abcj(a, bi64, ci64, j, seed) <= th) { atomicAdd(&hist[(ring * SETS + 1u + j) * M * M + cell], 1u); }
+                    }
+                }
+            }
+        }
+    }
+    if (pass_ == 0u) {
+        for (var i = 0u; i < RS; i = i + 1u) {
+            if (cnt[i] > 0u) { atomicAdd(&wc[i], cnt[i]); }
+        }
+    }
+}
+
+@compute @workgroup_size(256)
+fn main(@builtin(workgroup_id) wg: vec3<u32>, @builtin(local_invocation_index) lid: u32) {
+    for (var i = lid; i < RS; i = i + 256u) { atomicStore(&wc[i], 0u); }
+    workgroupBarrier();
+    process(wg, lid);
+    workgroupBarrier();
+    if (P[10] == 0u) {
+        for (var i = lid; i < RS; i = i + 256u) {
+            let v = atomicLoad(&wc[i]);
+            if (v > 0u) { atomicAdd(&counts[i], v); }
+        }
     }
 }

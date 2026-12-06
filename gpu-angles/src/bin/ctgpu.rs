@@ -38,10 +38,20 @@ fn main() {
 fn run_gpu(s: &Setup, g: &Geom, x: u64, m_log2: u32, rings: u32, out_dir: &str, args: &[String]) {
     use wgpu::util::DeviceExt;
     let t0 = Instant::now();
+    let zs: Vec<u32> = arg(args, "--z", "100,1000,2154").split(',').filter(|v| !v.is_empty()).map(|v| v.parse().unwrap()).collect();
+    let seed: u64 = arg(args, "--seed", "1").parse().unwrap();
+    let nz = zs.len() as u32;
+    let sets = 1 + nz as u64;
     let m: u64 = 1 << m_log2;
     let cells = m * m;
     let rings1 = rings as u64 + 1;
-    let hist_words = rings1 * cells;
+    let hist_words = rings1 * sets * cells;
+    let rs = (rings1 * sets) as usize;
+    // odd primes for trial division: up to max(z, 199), at least the 45 odd primes below 200
+    let zmax = zs.iter().copied().max().unwrap_or(0).max(199);
+    let odd_primes: Vec<u32> = gpu_angles::primes_up_to(zmax as u64).into_iter().filter(|&p| p > 2).collect();
+    let ks: Vec<u32> = zs.iter().map(|&z| odd_primes.iter().filter(|&&p| p <= z).count() as u32).collect();
+    let ktd = (*ks.last().unwrap_or(&0)).max(45);
     let instance = wgpu::Instance::new(wgpu::InstanceDescriptor { backends: wgpu::Backends::PRIMARY, ..wgpu::InstanceDescriptor::new_without_display_handle() });
     let adapter = pollster::block_on(instance.request_adapter(&wgpu::RequestAdapterOptions { power_preference: wgpu::PowerPreference::HighPerformance, ..Default::default() })).expect("adapter");
     let info = adapter.get_info();
@@ -52,9 +62,16 @@ fn run_gpu(s: &Setup, g: &Geom, x: u64, m_log2: u32, rings: u32, out_dir: &str, 
     let (device, queue) = pollster::block_on(adapter.request_device(&wgpu::DeviceDescriptor { label: Some("ctgpu"), required_features: need, required_limits: limits.clone(), ..Default::default() })).expect("device");
     let gpu = megamath::executor::gpu::Gpu::from_parts(info.clone(), false, device, queue);
     let dev = &gpu.device;
-    println!("{} | field {} X={:.3e} M=2^{} rings={}", gpu.describe(), s.field, x as f64, m_log2, rings);
+    println!("{} | field {} X={:.3e} M=2^{} rings={} z={:?} seed={}", gpu.describe(), s.field, x as f64, m_log2, rings, zs, seed);
 
-    let src = KERNEL.replace("__RINGS__", &rings.to_string()).replace("__M__", &m.to_string()).replace("__BASES7__", &((x >= 2_152_302_898_747) as u32).to_string());
+    let src = KERNEL
+        .replace("__RINGS__", &rings.to_string())
+        .replace("__M__", &m.to_string())
+        .replace("__BASES7__", &((x >= 2_152_302_898_747) as u32).to_string())
+        .replace("__NZMAX__", &nz.max(1).to_string())
+        .replace("__NZ__", &nz.to_string())
+        .replace("__KS__", &if ks.is_empty() { "0u".to_string() } else { ks.iter().map(|k| format!("{k}u")).collect::<Vec<_>>().join(", ") })
+        .replace("__KTD__", &ktd.to_string());
     let module = dev.create_shader_module(wgpu::ShaderModuleDescriptor { label: Some("ctgpu"), source: wgpu::ShaderSource::Wgsl(src.into()) });
     for mm in &pollster::block_on(module.get_compilation_info()).messages {
         println!("shader {:?}: {} at {:?}", mm.message_type, mm.message, mm.location);
@@ -67,6 +84,10 @@ fn run_gpu(s: &Setup, g: &Geom, x: u64, m_log2: u32, rings: u32, out_dir: &str, 
     let pbuf = dev.create_buffer(&wgpu::BufferDescriptor { label: None, size: 64 * 4, usage: wgpu::BufferUsages::STORAGE | wgpu::BufferUsages::COPY_DST, mapped_at_creation: false });
     let hist_buf = dev.create_buffer(&wgpu::BufferDescriptor { label: None, size: hist_words * 4, usage: wgpu::BufferUsages::STORAGE | wgpu::BufferUsages::COPY_SRC, mapped_at_creation: false });
     let stats_buf = dev.create_buffer(&wgpu::BufferDescriptor { label: None, size: 16 * 4, usage: wgpu::BufferUsages::STORAGE | wgpu::BufferUsages::COPY_SRC | wgpu::BufferUsages::COPY_DST, mapped_at_creation: false });
+    let pr_buf = dev.create_buffer_init(&wgpu::util::BufferInitDescriptor { label: None, contents: bytemuck::cast_slice(&odd_primes), usage: wgpu::BufferUsages::STORAGE });
+    let thr_buf = dev.create_buffer(&wgpu::BufferDescriptor { label: None, size: ((rings1 * nz.max(1) as u64) * 8).max(16), usage: wgpu::BufferUsages::STORAGE | wgpu::BufferUsages::COPY_DST, mapped_at_creation: false });
+    let cnt_buf = dev.create_buffer(&wgpu::BufferDescriptor { label: None, size: (rs as u64) * 4, usage: wgpu::BufferUsages::STORAGE | wgpu::BufferUsages::COPY_SRC | wgpu::BufferUsages::COPY_DST, mapped_at_creation: false });
+    let cnt_stage = dev.create_buffer(&wgpu::BufferDescriptor { label: None, size: (rs as u64) * 4, usage: wgpu::BufferUsages::MAP_READ | wgpu::BufferUsages::COPY_DST, mapped_at_creation: false });
     let bg = dev.create_bind_group(&wgpu::BindGroupDescriptor {
         label: None,
         layout: &pipeline.get_bind_group_layout(0),
@@ -75,6 +96,9 @@ fn run_gpu(s: &Setup, g: &Geom, x: u64, m_log2: u32, rings: u32, out_dir: &str, 
             wgpu::BindGroupEntry { binding: 1, resource: fbuf.as_entire_binding() },
             wgpu::BindGroupEntry { binding: 2, resource: hist_buf.as_entire_binding() },
             wgpu::BindGroupEntry { binding: 3, resource: stats_buf.as_entire_binding() },
+            wgpu::BindGroupEntry { binding: 4, resource: pr_buf.as_entire_binding() },
+            wgpu::BindGroupEntry { binding: 5, resource: thr_buf.as_entire_binding() },
+            wgpu::BindGroupEntry { binding: 6, resource: cnt_buf.as_entire_binding() },
         ],
     });
     let nb = (g.b_hi - g.b_lo + 1) as u32;
@@ -88,37 +112,73 @@ fn run_gpu(s: &Setup, g: &Geom, x: u64, m_log2: u32, rings: u32, out_dir: &str, 
     params[7] = s.poly[0] as i32 as u32;
     params[8] = s.poly[1] as i32 as u32;
     params[9] = s.poly[2] as i32 as u32;
+    params[11] = seed as u32;
+    params[12] = (seed >> 32) as u32;
     let ncs = g.c_hi - g.c_lo + 1;
-    let mut cs: i64 = 1; // c values per dispatch, adapted to keep each dispatch near 0.3 s (Windows TDR is about 2 s)
-    let mut c = g.c_lo;
-    let tg = Instant::now();
-    let mut last_report = Instant::now();
-    let mut ndisp = 0u64;
-    while c <= g.c_hi {
-        let n = cs.min(g.c_hi - c + 1).min(65535);
-        params[4] = c as i32 as u32;
-        gpu.queue.write_buffer(&pbuf, 0, bytemuck::cast_slice(&params));
-        let td = Instant::now();
-        let mut enc = dev.create_command_encoder(&Default::default());
-        {
-            let mut p = enc.begin_compute_pass(&Default::default());
-            p.set_pipeline(&pipeline);
-            p.set_bind_group(0, &bg, &[]);
-            p.dispatch_workgroups(gx, n as u32, 1);
+    let mut cnt = vec![0u64; rs];
+    let mut t_pass = [0f64; 2];
+    let first_pass = if nz == 0 { 1 } else { 0 };
+    for pass in first_pass..2u32 {
+        if pass == 1 && nz > 0 {
+            // acceptance thresholds exactly as cubictorus: p = primes / candidates per (ring, model)
+            let mut thr = vec![0u32; (rings1 as usize) * nz as usize * 2];
+            for r in 0..rings1 as usize {
+                for j in 0..nz as usize {
+                    let cand = cnt[r * sets as usize + 1 + j] as f64;
+                    let p = if cand > 0.0 { (cnt[r * sets as usize] as f64 / cand).min(1.0) } else { 0.0 };
+                    let t: u64 = if p >= 1.0 { u64::MAX } else { (p * 18446744073709551616.0) as u64 };
+                    thr[(r * nz as usize + j) * 2] = t as u32;
+                    thr[(r * nz as usize + j) * 2 + 1] = (t >> 32) as u32;
+                }
+            }
+            gpu.queue.write_buffer(&thr_buf, 0, bytemuck::cast_slice(&thr));
         }
-        gpu.queue.submit([enc.finish()]);
-        gpu.wait().expect("wait");
-        let dt = td.elapsed().as_secs_f64();
-        c += n;
-        ndisp += 1;
-        if dt < 0.15 { cs = (cs * 2).min(65535); } else if dt > 0.8 { cs = (cs / 2).max(1); }
-        if last_report.elapsed().as_secs_f64() > 30.0 {
-            println!("c {}/{}  cs {cs}  dispatches {ndisp}  {:.0}s", c - g.c_lo, ncs, tg.elapsed().as_secs_f64());
-            last_report = Instant::now();
+        params[10] = pass;
+        let mut cs: i64 = 1; // c values per dispatch, adapted to keep each dispatch near 0.3 s (Windows TDR is about 2 s)
+        let mut c = g.c_lo;
+        let tg = Instant::now();
+        let mut last_report = Instant::now();
+        let mut ndisp = 0u64;
+        while c <= g.c_hi {
+            let n = cs.min(g.c_hi - c + 1).min(65535);
+            params[4] = c as i32 as u32;
+            gpu.queue.write_buffer(&pbuf, 0, bytemuck::cast_slice(&params));
+            let td = Instant::now();
+            let mut enc = dev.create_command_encoder(&Default::default());
+            {
+                let mut p = enc.begin_compute_pass(&Default::default());
+                p.set_pipeline(&pipeline);
+                p.set_bind_group(0, &bg, &[]);
+                p.dispatch_workgroups(gx, n as u32, 1);
+            }
+            if pass == 0 {
+                enc.copy_buffer_to_buffer(&cnt_buf, 0, &cnt_stage, 0, (rs as u64) * 4);
+            }
+            gpu.queue.submit([enc.finish()]);
+            gpu.wait().expect("wait");
+            if pass == 0 {
+                let v = gpu.read_back(&cnt_stage, (rs as u64) * 4).expect("counts");
+                for (a, b) in cnt.iter_mut().zip(v.iter()) { *a += *b as u64; }
+                gpu.queue.write_buffer(&cnt_buf, 0, bytemuck::cast_slice(&vec![0u32; rs]));
+            }
+            let dt = td.elapsed().as_secs_f64();
+            c += n;
+            ndisp += 1;
+            if dt < 0.15 { cs = (cs * 2).min(65535); } else if dt > 0.8 { cs = (cs / 2).max(1); }
+            if last_report.elapsed().as_secs_f64() > 30.0 {
+                println!("pass {pass}: c {}/{}  cs {cs}  dispatches {ndisp}  {:.0}s", c - g.c_lo, ncs, tg.elapsed().as_secs_f64());
+                last_report = Instant::now();
+            }
+        }
+        gpu.check_health().expect("device health");
+        t_pass[pass as usize] = tg.elapsed().as_secs_f64();
+        if pass == 0 {
+            let primes0: u64 = (0..rings1 as usize).map(|r| cnt[r * sets as usize]).sum();
+            println!("[{:.0}s] pass 0: {primes0} prime-norm points; rough candidates {:?}", t0.elapsed().as_secs_f64(),
+                (0..nz as usize).map(|j| (0..rings1 as usize).map(|r| cnt[r * sets as usize + 1 + j]).sum::<u64>()).collect::<Vec<_>>());
         }
     }
-    gpu.check_health().expect("device health");
-    let t_gpu = tg.elapsed().as_secs_f64();
+    let t_gpu = t_pass[0] + t_pass[1];
     let stage = dev.create_buffer(&wgpu::BufferDescriptor { label: None, size: hist_words * 4, usage: wgpu::BufferUsages::MAP_READ | wgpu::BufferUsages::COPY_DST, mapped_at_creation: false });
     let mut enc = dev.create_command_encoder(&Default::default());
     enc.copy_buffer_to_buffer(&hist_buf, 0, &stage, 0, hist_words * 4);
@@ -129,17 +189,38 @@ fn run_gpu(s: &Setup, g: &Geom, x: u64, m_log2: u32, rings: u32, out_dir: &str, 
     enc.copy_buffer_to_buffer(&stats_buf, 0, &sstage, 0, 64);
     gpu.queue.submit([enc.finish()]);
     let st = gpu.read_back(&sstage, 64).expect("stats");
-    let counts: Vec<u64> = (0..rings1 as usize).map(|r| hist[r * cells as usize..(r + 1) * cells as usize].iter().map(|&v| v as u64).sum()).collect();
-    let total: u64 = counts.iter().sum();
+    // prime points per ring from the histogram (set 0), cross-checked against pass 0
+    let prime_hist: Vec<u64> = (0..rings1 as usize).map(|r| {
+        let base = r * sets as usize * cells as usize;
+        hist[base..base + cells as usize].iter().map(|&v| v as u64).sum()
+    }).collect();
+    let total: u64 = prime_hist.iter().sum();
+    if nz > 0 {
+        let c0: Vec<u64> = (0..rings1 as usize).map(|r| cnt[r * sets as usize]).collect();
+        println!("pass 0 vs histogram prime counts per ring: {}", if c0 == prime_hist { "match" } else { "MISMATCH" });
+    } else {
+        for r in 0..rings1 as usize { cnt[r * sets as usize] = prime_hist[r]; }
+    }
+    // floors as cubictorus: 1 - p
+    let mut floors = vec![f64::NAN; rings1 as usize * nz as usize];
+    for r in 0..rings1 as usize {
+        for j in 0..nz as usize {
+            let cand = cnt[r * sets as usize + 1 + j] as f64;
+            let p = if cand > 0.0 { (cnt[r * sets as usize] as f64 / cand).min(1.0) } else { 0.0 };
+            floors[r * nz as usize + j] = 1.0 - p;
+        }
+    }
     std::fs::create_dir_all(out_dir).unwrap();
     let stem = format!("{out_dir}/hist_CT{}_{:.0e}", s.field, x as f64).replace("e+", "e");
     std::fs::write(format!("{stem}.bin"), bytemuck::cast_slice(&hist)).unwrap();
     let json = format!(
-        "{{\"field\": {}, \"kind\": \"cubic torus (gpu, prime only)\", \"disc\": {}, \"regulator\": {}, \"X\": {x}, \"m\": {m}, \"rings\": {rings}, \"z\": [], \"counts\": {counts:?}, \"hist_primes\": {total}, \"adapter\": \"{}\", \"exact_cell_rejects\": {}, \"seconds\": {{\"gpu\": {t_gpu:.1}, \"total\": {:.1}}}}}",
-        s.field, s.disc, s.regulator, info.name, st[4], t0.elapsed().as_secs_f64()
+        "{{\"field\": {}, \"kind\": \"cubic torus (gpu)\", \"disc\": {}, \"regulator\": {}, \"X\": {x}, \"m\": {m}, \"rings\": {rings}, \"z\": {zs:?}, \"seed\": {seed}, \"counts\": {cnt:?}, \"hist_primes\": {total}, \"floors_ring_major\": [{}], \"adapter\": \"{}\", \"exact_cell_rejects\": {}, \"seconds\": {{\"pass0\": {:.1}, \"pass1\": {:.1}, \"total\": {:.1}}}}}",
+        s.field, s.disc, s.regulator,
+        floors.iter().map(|f| if f.is_nan() { "null".to_string() } else { format!("{f:.6}") }).collect::<Vec<_>>().join(", "),
+        info.name, st[4], t_pass[0], t_pass[1], t0.elapsed().as_secs_f64()
     );
     std::fs::write(format!("{stem}.json"), json).unwrap();
-    println!("done: {total} prime-norm points; per ring {counts:?}; f64-cell rejects {}; gpu {t_gpu:.1}s ({ndisp} dispatches) total {:.1}s -> {stem}.bin", st[4], t0.elapsed().as_secs_f64());
+    println!("done: {total} prime-norm points; per ring {prime_hist:?}; f64-cell rejects {}; gpu {t_gpu:.1}s (pass 0 {:.1}s, pass 1 {:.1}s) total {:.1}s -> {stem}.bin", st[4], t_pass[0], t_pass[1], t0.elapsed().as_secs_f64());
     if args.iter().any(|a| a == "--check") {
         check_split(s, x, total);
     }
