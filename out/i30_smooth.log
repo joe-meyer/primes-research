@@ -1,0 +1,26 @@
+field 7 ring 0 y=1000000 u=1.50 smooth fraction d=0.502 | S_sm - S_thin: lowest 4 bins -0.342, highest 4 bins -0.001 | S_sm 0.071 0.123 ... 0.692; S_thin 0.499 0.499 ... 0.691
+field 7 ring 0 y=  31623 u=2.00 smooth fraction d=0.214 | S_sm - S_thin: lowest 4 bins -0.630, highest 4 bins +0.001 | S_sm 0.079 0.110 ... 0.879; S_thin 0.786 0.787 ... 0.868
+field 7 ring 0 y=   1000 u=3.00 smooth fraction d=0.024 | S_sm - S_thin: lowest 4 bins -0.609, highest 4 bins +0.045 | S_sm 0.225 0.361 ... 1.031; S_thin 0.976 0.976 ... 0.985
+field 7 ring 0 y=    178 u=4.00 smooth fraction d=0.001 | S_sm - S_thin: lowest 4 bins -0.200, highest 4 bins +0.338 | S_sm 0.506 0.828 ... 1.348; S_thin 0.999 0.999 ... 0.999
+field 7 ring 1 y=1000000 u=1.50 smooth fraction d=0.533 | S_sm - S_thin: lowest 4 bins -0.288, highest 4 bins +0.002 | S_sm 0.133 0.165 ... 0.749; S_thin 0.467 0.468 ... 0.749
+field 7 ring 1 y=  31623 u=2.00 smooth fraction d=0.245 | S_sm - S_thin: lowest 4 bins -0.587, highest 4 bins +0.001 | S_sm 0.085 0.100 ... 0.887; S_thin 0.755 0.756 ... 0.885
+field 7 ring 1 y=   1000 u=3.00 smooth fraction d=0.030 | S_sm - S_thin: lowest 4 bins -0.583, highest 4 bins +0.043 | S_sm 0.342 0.347 ... 1.026; S_thin 0.970 0.970 ... 0.986
+field 7 ring 1 y=    178 u=4.00 smooth fraction d=0.002 | S_sm - S_thin: lowest 4 bins -0.163, highest 4 bins +0.310 | S_sm 0.492 0.767 ... 1.318; S_thin 0.998 0.998 ... 0.999
+field 148 ring 0 y=1000000 u=1.50 smooth fraction d=0.503 | S_sm - S_thin: lowest 4 bins -0.379, highest 4 bins -0.005 | S_sm 0.057 0.088 ... 0.653; S_thin 0.498 0.498 ... 0.648
+field 148 ring 0 y=  31623 u=2.00 smooth fraction d=0.217 | S_sm - S_thin: lowest 4 bins -0.687, highest 4 bins -0.005 | S_sm 0.062 0.069 ... 0.858; S_thin 0.784 0.784 ... 0.848
+field 148 ring 0 y=   1000 u=3.00 smooth fraction d=0.024 | S_sm - S_thin: lowest 4 bins -0.688, highest 4 bins +0.040 | S_sm 0.175 0.268 ... 1.038; S_thin 0.976 0.976 ... 0.983
+field 148 ring 0 y=    178 u=4.00 smooth fraction d=0.002 | S_sm - S_thin: lowest 4 bins -0.364, highest 4 bins +0.239 | S_sm 0.262 0.748 ... 1.256; S_thin 0.998 0.998 ... 0.998
+field 148 ring 1 y=1000000 u=1.50 smooth fraction d=0.534 | S_sm - S_thin: lowest 4 bins -0.323, highest 4 bins -0.001 | S_sm 0.084 0.135 ... 0.672; S_thin 0.467 0.468 ... 0.671
+field 148 ring 1 y=  31623 u=2.00 smooth fraction d=0.248 | S_sm - S_thin: lowest 4 bins -0.637, highest 4 bins +0.002 | S_sm 0.066 0.090 ... 0.852; S_thin 0.753 0.753 ... 0.847
+field 148 ring 1 y=   1000 u=3.00 smooth fraction d=0.030 | S_sm - S_thin: lowest 4 bins -0.628, highest 4 bins +0.038 | S_sm 0.210 0.347 ... 1.030; S_thin 0.970 0.970 ... 0.981
+field 148 ring 1 y=    178 u=4.00 smooth fraction d=0.003 | S_sm - S_thin: lowest 4 bins -0.331, highest 4 bins +0.217 | S_sm 0.229 0.877 ... 1.228; S_thin 0.997 0.997 ... 0.998
+field 316 ring 0 y=1000000 u=1.50 smooth fraction d=0.486 | S_sm - S_thin: lowest 4 bins -0.389, highest 4 bins -0.002 | S_sm 0.072 0.105 ... 0.652; S_thin 0.515 0.515 ... 0.649
+field 316 ring 0 y=  31623 u=2.00 smooth fraction d=0.199 | S_sm - S_thin: lowest 4 bins -0.688, highest 4 bins -0.002 | S_sm 0.077 0.096 ... 0.873; S_thin 0.802 0.802 ... 0.857
+field 316 ring 0 y=   1000 u=3.00 smooth fraction d=0.021 | S_sm - S_thin: lowest 4 bins -0.661, highest 4 bins +0.054 | S_sm 0.245 0.244 ... 1.049; S_thin 0.979 0.979 ... 0.985
+field 316 ring 0 y=    178 u=4.00 smooth fraction d=0.001 | S_sm - S_thin: lowest 4 bins -0.209, highest 4 bins +0.359 | S_sm 0.588 0.664 ... 1.380; S_thin 0.999 0.999 ... 0.999
+field 316 ring 1 y=1000000 u=1.50 smooth fraction d=0.513 | S_sm - S_thin: lowest 4 bins -0.349, highest 4 bins -0.001 | S_sm 0.093 0.108 ... 0.688; S_thin 0.488 0.489 ... 0.685
+field 316 ring 1 y=  31623 u=2.00 smooth fraction d=0.229 | S_sm - S_thin: lowest 4 bins -0.647, highest 4 bins +0.005 | S_sm 0.086 0.084 ... 0.874; S_thin 0.772 0.772 ... 0.860
+field 316 ring 1 y=   1000 u=3.00 smooth fraction d=0.026 | S_sm - S_thin: lowest 4 bins -0.605, highest 4 bins +0.049 | S_sm 0.286 0.272 ... 1.038; S_thin 0.974 0.974 ... 0.984
+field 316 ring 1 y=    178 u=4.00 smooth fraction d=0.002 | S_sm - S_thin: lowest 4 bins -0.205, highest 4 bins +0.324 | S_sm 0.599 0.711 ... 1.342; S_thin 0.998 0.998 ... 0.999
+u<=2 combos 12: P1 (diff <= -0.10) 12; null reading (|diff| < 0.05) 0; other direction (diff >= +0.10) 0.   u>=3 combos 12: P2 (|diff| < 0.05) 0
+thresholds scaled to 12 combos: need 10

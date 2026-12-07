@@ -1,0 +1,19 @@
+=== field 7 2026-12-06T19:39:23-05:00
+field 7: regulator 0.5255, X = 1.000e9, 8 threads
+[21s] pass 1 done
+[39s] liouville pass done
+smooth histogram (4 thresholds [1000000, 31623, 1000, 178]) written to out/i30/f7/hist_CT7_1e9_sm.bin
+done: 50846890 prime-norm points counted, 50846890 binned (match); total 39s -> out/i30/f7/hist_CT7_1e9.bin
+=== field 148 2026-12-06T19:40:03-05:00
+field 148: regulator 1.6623, X = 1.000e9, 8 threads
+[24s] pass 1 done
+[45s] liouville pass done
+smooth histogram (4 thresholds [1000000, 31623, 1000, 178]) written to out/i30/f148/hist_CT148_1e9_sm.bin
+done: 50846682 prime-norm points counted, 50846682 binned (match); total 45s -> out/i30/f148/hist_CT148_1e9.bin
+=== field 316 2026-12-06T19:40:48-05:00
+field 316: regulator 3.9135, X = 1.000e9, 8 threads
+[28s] pass 1 done
+[50s] liouville pass done
+smooth histogram (4 thresholds [1000000, 31623, 1000, 178]) written to out/i30/f316/hist_CT316_1e9_sm.bin
+done: 50845106 prime-norm points counted, 50845106 binned (match); total 50s -> out/i30/f316/hist_CT316_1e9.bin
+=== ALL DONE 2026-12-06T19:41:37-05:00

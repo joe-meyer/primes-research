@@ -1,0 +1,16 @@
+field 7 ring 0 d=0.5000: hash-thinned minus S_thin: lowest 4 bins -0.021, highest 4 bins +0.002, all bins rms 0.030
+field 7 ring 0 d=0.2000: hash-thinned minus S_thin: lowest 4 bins +0.015, highest 4 bins +0.004, all bins rms 0.030
+field 7 ring 0 d=0.0241: hash-thinned minus S_thin: lowest 4 bins +0.059, highest 4 bins +0.005, all bins rms 0.049
+field 7 ring 0 d=0.0010: hash-thinned minus S_thin: lowest 4 bins -0.063, highest 4 bins +0.003, all bins rms 0.050
+field 7 ring 1 d=0.4999: hash-thinned minus S_thin: lowest 4 bins +0.065, highest 4 bins +0.002, all bins rms 0.045
+field 7 ring 1 d=0.1999: hash-thinned minus S_thin: lowest 4 bins +0.032, highest 4 bins +0.006, all bins rms 0.041
+field 7 ring 1 d=0.0239: hash-thinned minus S_thin: lowest 4 bins +0.069, highest 4 bins -0.003, all bins rms 0.054
+field 7 ring 1 d=0.0010: hash-thinned minus S_thin: lowest 4 bins -0.015, highest 4 bins -0.001, all bins rms 0.048
+field 316 ring 0 d=0.5000: hash-thinned minus S_thin: lowest 4 bins +0.007, highest 4 bins -0.001, all bins rms 0.014
+field 316 ring 0 d=0.2000: hash-thinned minus S_thin: lowest 4 bins +0.009, highest 4 bins -0.001, all bins rms 0.025
+field 316 ring 0 d=0.0240: hash-thinned minus S_thin: lowest 4 bins +0.047, highest 4 bins -0.002, all bins rms 0.065
+field 316 ring 0 d=0.0010: hash-thinned minus S_thin: lowest 4 bins -0.016, highest 4 bins +0.002, all bins rms 0.040
+field 316 ring 1 d=0.5000: hash-thinned minus S_thin: lowest 4 bins -0.013, highest 4 bins +0.001, all bins rms 0.022
+field 316 ring 1 d=0.2001: hash-thinned minus S_thin: lowest 4 bins +0.045, highest 4 bins -0.001, all bins rms 0.035
+field 316 ring 1 d=0.0240: hash-thinned minus S_thin: lowest 4 bins -0.006, highest 4 bins -0.000, all bins rms 0.050
+field 316 ring 1 d=0.0010: hash-thinned minus S_thin: lowest 4 bins -0.049, highest 4 bins +0.002, all bins rms 0.033

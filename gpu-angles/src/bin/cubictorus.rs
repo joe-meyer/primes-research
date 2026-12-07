@@ -43,7 +43,9 @@ fn main() {
     let seed: u64 = arg(&args, "--seed", "1").parse().unwrap();
     let out_dir = arg(&args, "--out", "../out/ct");
     let check = args.iter().any(|a| a == "--check");
-    let liouville = args.iter().any(|a| a == "--liouville"); // I24: also write [ring][all, sum of lambda(N)][cells] (u32 / i32) to <stem>_lam.bin
+    let smooth_ys: Vec<u64> = arg(&args, "--smooth", "").split(',').filter(|t| !t.is_empty()).map(|t| t.parse().unwrap()).collect(); // I30: y-smooth counts per cell -> <stem>_sm.bin ([ring][ys][cells] u32); implies the pass-2 (all-count) output
+    let hash_ds: Vec<f64> = arg(&args, "--hash-control", "").split(',').filter(|t| !t.is_empty()).map(|t| t.parse().unwrap()).collect(); // I30 control: keep a point if splitmix(norm) < d -> <stem>_hc.bin
+    let liouville = args.iter().any(|a| a == "--liouville") || args.iter().any(|a| a == "--smooth") || args.iter().any(|a| a == "--hash-control"); // I24: also write [ring][all, sum of lambda(N)][cells] (u32 / i32) to <stem>_lam.bin
     let raw_last = args.iter().any(|a| a == "--raw-last"); // store the LAST z set unthinned (raw rough candidates) for conditional-probability tests
     let threads: usize = arg(&args, "--threads", "0").parse().unwrap();
     let threads = if threads == 0 { thread::available_parallelism().map(|n| n.get()).unwrap_or(8) } else { threads };
@@ -445,6 +447,20 @@ fn main() {
         }
         let all: Vec<AtomicU32> = (0..rings1 * cells).map(|_| AtomicU32::new(0)).collect();
         let lam: Vec<AtomicI32> = (0..rings1 * cells).map(|_| AtomicI32::new(0)).collect();
+        let lpf = |mut n: u64| -> u64 { // largest prime factor of an odd n (spf table covers factors up to sqrt(x); a remaining cofactor with no spf entry is prime)
+            let mut best = 1u64;
+            while n > 1 {
+                let p = spf[((n - 1) / 2) as usize] as u64;
+                if p == 0 { best = best.max(n); break; }
+                best = best.max(p);
+                n /= p;
+            }
+            best
+        };
+        let ny = smooth_ys.len();
+        let nh = hash_ds.len();
+        let hc: Vec<AtomicU32> = (0..rings1 * nh.max(1) * cells).map(|_| AtomicU32::new(0)).collect();
+        let sm: Vec<AtomicU32> = (0..rings1 * ny.max(1) * cells).map(|_| AtomicU32::new(0)).collect();
         let next = AtomicU64::new(0);
         let mf = m as f64;
         thread::scope(|sc| {
@@ -459,11 +475,43 @@ fn main() {
                         let cell = r * cells + iu * m + iv;
                         all[cell].fetch_add(1, Ordering::Relaxed);
                         lam[cell].fetch_add(if omega(n) % 2 == 0 { 1 } else { -1 }, Ordering::Relaxed);
+                        if nh > 0 {
+                            let mut z = n.wrapping_add(0x9E3779B97F4A7C15);
+                            z = (z ^ (z >> 30)).wrapping_mul(0xBF58476D1CE4E5B9);
+                            z = (z ^ (z >> 27)).wrapping_mul(0x94D049BB133111EB);
+                            z ^= z >> 31;
+                            let u01 = (z >> 11) as f64 / (1u64 << 53) as f64;
+                            for (j, &dd) in hash_ds.iter().enumerate() {
+                                if u01 < dd { hc[(r * nh + j) * cells + iu * m + iv].fetch_add(1, Ordering::Relaxed); }
+                            }
+                        }
+                        if ny > 0 {
+                            let l = lpf(n);
+                            for (j, &y) in smooth_ys.iter().enumerate() {
+                                if l <= y { sm[(r * ny + j) * cells + iu * m + iv].fetch_add(1, Ordering::Relaxed); }
+                            }
+                        }
                     });
                 });
             }
         });
         eprintln!("[{:.0}s] liouville pass done", t0.elapsed().as_secs_f64());
+        if nh > 0 {
+            std::fs::create_dir_all(&out_dir).unwrap();
+            let stem = format!("{out_dir}/hist_CT{field}_{:.0e}", x as f64).replace("e+", "e");
+            let mut raw: Vec<u8> = Vec::with_capacity(rings1 * nh * cells * 4);
+            for v in hc.iter() { raw.extend_from_slice(&v.load(Ordering::Relaxed).to_le_bytes()); }
+            std::fs::write(format!("{stem}_hc.bin"), raw).unwrap();
+            eprintln!("hash-control histogram ({nh} densities) written to {stem}_hc.bin");
+        }
+        if ny > 0 {
+            std::fs::create_dir_all(&out_dir).unwrap();
+            let stem = format!("{out_dir}/hist_CT{field}_{:.0e}", x as f64).replace("e+", "e");
+            let mut raw: Vec<u8> = Vec::with_capacity(rings1 * ny * cells * 4);
+            for v in sm.iter() { raw.extend_from_slice(&v.load(Ordering::Relaxed).to_le_bytes()); }
+            std::fs::write(format!("{stem}_sm.bin"), raw).unwrap();
+            eprintln!("smooth histogram ({ny} thresholds {smooth_ys:?}) written to {stem}_sm.bin");
+        }
         Some((all, lam))
     } else { None };
 
