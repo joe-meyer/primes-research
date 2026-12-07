@@ -231,6 +231,7 @@ flowchart LR
   I20["I20 derive b(u) from prime-factor layers (OPEN, pre-registered)"]
   I21["I21 offset is mostly the histogram cell window (EXPLORATORY)"]
   I23["I23 large-prime cost model (DONE)"]
+  I29["I29 factoring pivot: where can we find factors faster (INBOX)"]
   I28["I28 amplitude ~ rho^-1.6 passes on 3 fresh fields (PASSED, rule fitted post hoc)"]
   I27["I27 1e9 confirmation: shape transfers, amplitude does not (FAILED)"]
   I26["I26 S_R formula, one constant, out of sample PASSED"]
@@ -330,6 +331,8 @@ flowchart LR
   I25 --> I26
   I26 --> I27
   I27 --> I28
+  I8 -.-> I29
+  I23 -.->|same ceiling logic| I29
   I24 -.-> I25
   L11 -.->|context| I24
   L11 -.->|context| I23
@@ -339,7 +342,7 @@ flowchart LR
   classDef idea fill:#dcfce7,stroke:#16a34a,color:#111
   class L1,L2,L3,L4,L5,L6,L7,L8,L9,L11,L13,L12,LCH,LB lit
   class C1,C2,C3,C4,C5,C6,C7,C8,C9,C11,C10,C12,C13,C14,C15,C16,C17,C18,C19,C20,C21,C22,C23,C24,C25,C26,C27 ours
-  class I0,I1,I2,I3,I4,I8,I11,I11b,I12,I12b,I13,I14,I15,I16,I17,I18,I19,I19c,I20,I21,I23,I28,I27,I26,I25,I24,I22 idea
+  class I0,I1,I2,I3,I4,I8,I11,I11b,I12,I12b,I13,I14,I15,I16,I17,I18,I19,I19c,I20,I21,I23,I29,I28,I27,I26,I25,I24,I22 idea
 ```
 
 **Reading the graph:** the left block (C1-C12, I0-I8) is the original cubic-torus rigidity question and its closed null branches (C4-C8). The conductor-law line (C13 onwards, added 2026-12-06) is what grew out of C12: C13 is the hub; I11/I14/I15 test it at ranks 3, 1, 0; I12/I12b/I13 decompose the sieve null and close the loop to the original statistic dy (C21); C17 collects the offset by rank and feeds the open derivation I18; C25 (failed) shows the simple Dedekind-constant version of I18 does not work. C26 (rank 2) and the I19c drift test (rank 3) show the offset does not shrink with X. C27 (q is the Buchstab function) leaves b(u) as the one fitted function (I20). The live frontier is I18 and I20. The one genuine "search tool" question (L11) is untouched by anything we have, and I8 is the only idea aimed at it. Not drawn: engineering-only items (I19b, I19d, Q1-Q4, the compute queue in 4b), the NULL claims C4-C8 beyond their own branch, and I5-I7, I9, I10 (inbox).

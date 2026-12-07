@@ -165,7 +165,6 @@ edges:
   - [I26, I27, "", solid]
   - [I27, I28, "", solid]
   - [I8, I29, "", dashed]
-  - [I9, I29, "", dashed]
   - [I23, I29, "same ceiling logic", dashed]
   - [I24, I25, "", dashed]
   - [L11, I24, "context", dashed]
