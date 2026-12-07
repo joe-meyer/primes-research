@@ -64,6 +64,7 @@ nodes:
   I20: "I20 derive b(u) from prime-factor layers (OPEN, pre-registered)"
   I21: "I21 offset is mostly the histogram cell window (EXPLORATORY)"
   I23: "I23 large-prime cost model (DONE)"
+  I25: "I25 diagonal model of S_R from the all-ideals law (OPEN)"
   I24: "I24 Liouville signs: S = 1.00, no rigidity (MEASURED)"
   I22: "I22 rank-4 quintic 1e10: offset +0.83, strict fit missed (MEASURED)"
 edges:
@@ -155,5 +156,7 @@ edges:
   - [I11, I22, "", solid]
   - [I4, I23, "", solid]
   - [I20, I24, "parity reading", dashed]
+  - [I20, I25, "", solid]
+  - [I24, I25, "", dashed]
   - [L11, I24, "context", dashed]
   - [L11, I23, "context", dashed]
