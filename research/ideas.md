@@ -215,7 +215,7 @@ flowchart LR
   I20["I20 derive b(u) from prime-factor layers (OPEN, pre-registered)"]
   I21["I21 offset is mostly the histogram cell window (EXPLORATORY)"]
   I23["I23 large-prime cost model (DONE)"]
-  I27["I27 confirm the S_R formula at 1e9: fresh fields and ring 1 (OPEN)"]
+  I27["I27 1e9 confirmation: shape transfers, amplitude does not (FAILED)"]
   I26["I26 S_R formula, one constant, out of sample PASSED"]
   I25["I25 diagonal model of S_R: exponent right, amplitude off (PARTIAL)"]
   I24["I24 Liouville signs: S = 1.00, no rigidity (MEASURED)"]

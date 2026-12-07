@@ -1,0 +1,24 @@
+field   7 z=  100 ring 1 u=4.27 | b_meas 4.04 b_model 3.73 | 15/15 within x2 | median model/meas 1.19
+field   7 z= 1000 ring 1 u=2.85 | b_meas 2.19 b_model 2.17 | 15/15 within x2 | median model/meas 1.06
+field   7 z= 5000 ring 1 u=2.31 | b_meas 1.54 b_model 1.67 | 15/15 within x2 | median model/meas 0.96
+field   7 z=15000 ring 1 u=2.05 | b_meas 1.14 b_model 1.47 | 15/15 within x2 | median model/meas 0.90
+field   7 z=28000 ring 1 u=1.92 | b_meas 1.08 b_model 1.38 | 15/15 within x2 | median model/meas 0.88
+field 148 z=  100 ring 1 u=4.27 | b_meas 3.84 b_model 3.79 | 15/15 within x2 | median model/meas 0.98
+field 148 z= 1000 ring 1 u=2.85 | b_meas 2.15 b_model 2.16 | 15/15 within x2 | median model/meas 1.07
+field 148 z= 5000 ring 1 u=2.31 | b_meas 1.49 b_model 1.67 | 15/15 within x2 | median model/meas 1.00
+field 321 z=  100 ring 0 u=4.42 | b_meas 3.71 b_model 3.97 |  3/15 within x2 | median model/meas 2.34
+field 321 z=  100 ring 1 u=4.27 | b_meas 3.62 b_model 3.83 |  2/15 within x2 | median model/meas 2.46
+field 321 z= 1000 ring 0 u=2.95 | b_meas 2.34 b_model 2.36 |  0/15 within x2 | median model/meas 2.68
+field 321 z= 1000 ring 1 u=2.85 | b_meas 2.10 b_model 2.26 |  0/15 within x2 | median model/meas 2.69
+field 321 z= 5000 ring 0 u=2.39 | b_meas 1.58 b_model 1.79 |  0/15 within x2 | median model/meas 2.61
+field 321 z= 5000 ring 1 u=2.31 | b_meas 1.35 b_model 1.72 |  2/15 within x2 | median model/meas 2.57
+field 404 z=  100 ring 0 u=4.42 | b_meas 3.63 b_model 3.84 | 15/15 within x2 | median model/meas 1.57
+field 404 z=  100 ring 1 u=4.27 | b_meas 3.48 b_model 3.70 | 15/15 within x2 | median model/meas 1.63
+field 404 z= 1000 ring 0 u=2.95 | b_meas 2.30 b_model 2.26 | 15/15 within x2 | median model/meas 1.77
+field 404 z= 1000 ring 1 u=2.85 | b_meas 2.17 b_model 2.17 | 15/15 within x2 | median model/meas 1.75
+field 404 z= 5000 ring 0 u=2.39 | b_meas 1.65 b_model 1.75 | 15/15 within x2 | median model/meas 1.68
+field 404 z= 5000 ring 1 u=2.31 | b_meas 1.39 b_model 1.68 | 15/15 within x2 | median model/meas 1.66
+field 473 z= 1000 ring 0 u=2.95 | b_meas 2.29 b_model 2.31 |  0/15 within x2 | median model/meas 2.53
+field 473 z= 1000 ring 1 u=2.85 | b_meas 2.16 b_model 2.21 |  0/15 within x2 | median model/meas 2.56
+
+cases 22: >=12/15 bins in 14 (64%), <8/15 in 8, b within 0.7 in 22 (100%); median model/meas over all bins 1.71 (10-90%: 0.92-2.68)

@@ -1,0 +1,39 @@
+=== field 321 z=100 2026-12-06T19:06:07-05:00
+field 321: regulator 2.5693, X = 1.000e9, 8 threads
+[20s] pass 0: 50847589 prime-norm points; rough candidates (z=[100]): [116764423]; float-round warnings 0
+[40s] pass 1 done
+done: 50847589 prime-norm points counted, 50847589 binned (match); total 40s -> out/i27/f321_z100/hist_CT321_1e9.bin
+=== field 321 z=1000 2026-12-06T19:06:47-05:00
+field 321: regulator 2.5693, X = 1.000e9, 8 threads
+[18s] pass 0: 50847589 prime-norm points; rough candidates (z=[1000]): [81696307]; float-round warnings 0
+[37s] pass 1 done
+[72s] liouville pass done
+done: 50847589 prime-norm points counted, 50847589 binned (match); total 72s -> out/i27/f321_z1000/hist_CT321_1e9.bin
+=== field 321 z=5000 2026-12-06T19:07:59-05:00
+field 321: regulator 2.5693, X = 1.000e9, 8 threads
+[19s] pass 0: 50847589 prime-norm points; rough candidates (z=[5000]): [64397442]; float-round warnings 0
+[36s] pass 1 done
+done: 50847589 prime-norm points counted, 50847589 binned (match); total 36s -> out/i27/f321_z5000/hist_CT321_1e9.bin
+=== field 404 z=100 2026-12-06T19:08:35-05:00
+field 404: regulator 3.7599, X = 1.000e9, 8 threads
+[20s] pass 0: 50845983 prime-norm points; rough candidates (z=[100]): [116983969]; float-round warnings 0
+[40s] pass 1 done
+done: 50845983 prime-norm points counted, 50845983 binned (match); total 40s -> out/i27/f404_z100/hist_CT404_1e9.bin
+=== field 404 z=1000 2026-12-06T19:09:15-05:00
+field 404: regulator 3.7599, X = 1.000e9, 8 threads
+[20s] pass 0: 50845983 prime-norm points; rough candidates (z=[1000]): [80862272]; float-round warnings 0
+[39s] pass 1 done
+[70s] liouville pass done
+done: 50845983 prime-norm points counted, 50845983 binned (match); total 70s -> out/i27/f404_z1000/hist_CT404_1e9.bin
+=== field 404 z=5000 2026-12-06T19:10:25-05:00
+field 404: regulator 3.7599, X = 1.000e9, 8 threads
+[21s] pass 0: 50845983 prime-norm points; rough candidates (z=[5000]): [64227851]; float-round warnings 0
+[40s] pass 1 done
+done: 50845983 prime-norm points counted, 50845983 binned (match); total 40s -> out/i27/f404_z5000/hist_CT404_1e9.bin
+=== field 473 liouville (rho) 2026-12-06T19:11:04-05:00
+field 473: regulator 2.8432, X = 1.000e9, 8 threads
+[14s] pass 0: 50846083 prime-norm points; rough candidates (z=[]): []; float-round warnings 0
+[28s] pass 1 done
+[60s] liouville pass done
+done: 50846083 prime-norm points counted, 50846083 binned (match); total 60s -> out/i27/f473_rho/hist_CT473_1e9.bin
+=== ALL DONE 2026-12-06T19:12:05-05:00

@@ -433,3 +433,7 @@ Exploratory fit: variance of the plain sum over all odd-norm ideals S_all = c (C
 ## 2026-12-06 - I26 one-constant amplitude, tested on field 148: PASSED
 
 S_R = (5.4/ln^2 z) (1/P_z) sum_d Nd^-1 min(1, 0.5 sqrt(C/N_all(x/Nd))); constant fitted on field 7 only. Field 148, ring 0, X = 1e9: 15/15 bins within a factor 2 at z = 100, 1000, 5000; model/measured 0.91-1.19; b_model 3.93, 2.25, 1.74 vs 4.01, 2.37, 1.56. Replaces the fitted a(u), b(u) of C20 by a computable formula. No derivation of the 5.4/ln^2 z; the S_all constants were fitted on both fields' I24 data; two cubic fields, X = 1e9, ring 0 only.
+
+## 2026-12-06 - I27 confirmation of the I26 formula at X = 1e9: shape passes, amplitude fails
+
+22 cases (ring 1 of fields 7 and 148; fresh fields 321, 404, 473; z = 100, 1000, 5000; rings 0-1). b_model within 0.7 of the measured b in 22 of 22. Amplitude: 14 of 22 cases with >= 12/15 bins within a factor 2 (registered 90%), 8 cases below 8/15, median model/measured 1.71. Fields 7 and 148 ratio about 1.0; 404 about 1.7; 321 and 473 about 2.5. The overshoot tracks the ideal density rho = kappa_odd (0.26-0.27 vs 0.37-0.50), about (rho/0.268)^1.6, collinear with R/sqrt(D) so not separable with 5 fields (exploratory). The sqrt(C/N) law for all ideals transfers (alpha 0.445-0.498 on the three new fields). The I26 amplitude 5.4/ln^2 z is therefore field-dependent; I26's pass was two fields at one rho.
