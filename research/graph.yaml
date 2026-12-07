@@ -64,6 +64,7 @@ nodes:
   I20: "I20 derive b(u) from prime-factor layers (OPEN, pre-registered)"
   I21: "I21 offset is mostly the histogram cell window (EXPLORATORY)"
   I23: "I23 large-prime cost model (DONE)"
+  I30: "I30 smooth-norm points vs random thinning (PLANNED, pre-registered)"
   I29: "I29 factoring pivot: where can we find factors faster (INBOX)"
   I28: "I28 amplitude ~ rho^-1.6 passes on 3 fresh fields (PASSED, rule fitted post hoc)"
   I27: "I27 1e9 confirmation: shape transfers, amplitude does not (FAILED)"
@@ -164,6 +165,8 @@ edges:
   - [I25, I26, "", solid]
   - [I26, I27, "", solid]
   - [I27, I28, "", solid]
+  - [I29, I30, "option (c)", solid]
+  - [C14, I30, "thinning null", dashed]
   - [I8, I29, "", dashed]
   - [I23, I29, "same ceiling logic", dashed]
   - [I24, I25, "", dashed]
