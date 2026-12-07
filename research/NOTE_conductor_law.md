@@ -32,7 +32,7 @@ Evidence (all with the formula fixed beforehand):
 | 0 | 4 imaginary quadratic | 0.94-1.06 | +0.07 +- 0.06 |
 | 1 | 6 real quadratic | 0.91-1.18 (rms limited by bin noise, 0.09-0.17) | +0.17 +- 0.18 |
 | 2 | 17 cubic | 0.93-1.12, rms 0.022-0.063 per field | +0.393 +- 0.062 (sd across fields) |
-| 3 | Q(zeta_16)^+, conductor 17 | 1.0-1.18 (Q(zeta_16)^+); 1.14-1.26 (conductor 17 at 1e10; 1.16-1.24 at 1e11, no monotone drift) | about +1.1..+1.6, rising with |m| (+0.6..+1.2 at |m| < 24, +2.1..+2.5 at |m| 48-64 for conductor 17: +2.09 / +2.37 / +2.49 at 1e9 / 1e10 / 1e11, the rise slowing) |
+| 3 | Q(zeta_16)^+, conductor 17 | 1.0-1.18 (Q(zeta_16)^+); 1.14-1.26 (conductor 17 at 1e10; 1.16-1.24 at 1e11, no monotone drift) | about +1.1..+1.6, rising with \|m\| (+0.6..+1.2 at \|m\| < 24, +2.1..+2.5 at \|m\| 48-64 for conductor 17: +2.09 / +2.37 / +2.49 at 1e9 / 1e10 / 1e11, the rise slowing) |
 
 Dropping ln D (or, for the cubic fields, the regulator dependence through kappa) makes the fit clearly worse (rms 0.30 vs 0.03 at rank 2, 0.4-0.5 vs 0.06 at rank 3; at ranks 0 and 1 the discriminant range tested is too small to see it). The same formula reproduces the box variance y_primes(K) of the cubic fields for K >= 50 and the measured slope 2.2-2.8 per ln K (a naive extrapolation of Rudnick-Waxman to rank 2 predicted 4).
 
