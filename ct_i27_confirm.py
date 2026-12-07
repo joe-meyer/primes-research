@@ -4,6 +4,7 @@ import json, math, os, sys
 import numpy as np
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "ct_hecke_summary.py")).read().split('print("dir field')[0])
 AMP, C0, X = 5.4, 0.5, 1e9; lnX = math.log(X)
+RHOP = float(os.environ.get("RHOP", "0")); CASES = os.environ.get("CASES", "i27")   # amplitude 5.4 (0.268 / rho)^RHOP / ln^2 z
 POLY7 = [1, 1, -2, -1]
 def primes_to(n):
     s = np.ones(n + 1, bool); s[:2] = False
@@ -36,6 +37,9 @@ for z, dd in {100: "out/ctraw_z148/z100", 1000: "out/ctraw", 5000: "out/ctraw_z1
 for f in ("321", "404"):
     for z in (100, 1000, 5000): cases.append((f, z, f"out/i27/f{f}_z{z}", (0, 1), f"out/i27/f{f}_z1000"))
 cases.append(("473", 1000, "out/ctraw", (0, 1), "out/i27/f473_rho"))
+if CASES == "i28":
+    cases = [(f, z, f"out/i28/f{f}_z{z}", (0, 1), f"out/i28/f{f}_z1000") for f in ("316", "785", "568") for z in (100, 1000, 5000)]
+if CASES == "i27ref": cases = [c for c in cases if c[0] in ("321", "404", "473")]
 tot, ok12, bad8, bok, ratios, rows = 0, 0, 0, 0, [], []
 cache = {}
 for field, z, dd, rs, lamdir in cases:
@@ -59,7 +63,7 @@ for field, z, dd, rs, lamdir in cases:
         lnXr = lnX - (ring + 0.5) * math.log(2); pred = lnCb / lnXr; xr = X / 2 ** ring
         R = raw[ring, sets - 1].astype(float); SR = np.abs(np.fft.fft2(R)) ** 2 / R.sum(); meas = np.array([SR[s].mean() for s in sel])
         y = xr * np.exp(-ts); Nall = rho * y / 2; ok = Nall >= 1
-        mod = np.array([(v[ok] * np.minimum(1.0, C0 * np.sqrt(math.exp(lc) / Nall[ok]))).sum() / Pz for lc in lnCb]) * AMP / math.log(z) ** 2
+        mod = np.array([(v[ok] * np.minimum(1.0, C0 * np.sqrt(math.exp(lc) / Nall[ok]))).sum() / Pz for lc in lnCb]) * AMP * (0.268 / rho) ** RHOP / math.log(z) ** 2
         bm = np.polyfit(np.log(pred), np.log(meas), 1)[0]; bq = np.polyfit(np.log(pred), np.log(mod), 1)[0]
         within = int(np.sum((mod / meas > 0.5) & (mod / meas < 2))); tot += 1; ok12 += within >= 12; bad8 += within < 8; bok += abs(bm - bq) <= 0.7
         ratios += list(mod / meas); u = lnXr / math.log(z)
