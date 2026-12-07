@@ -1,0 +1,10 @@
+field 7 (in-sample reference), amp 5.4: z | u | b_meas | b_model | bins within factor 2 (of 15) | model/meas at pred 0.30, 0.55, 0.85
+  z=  100 u=4.42 | b_meas 4.34 | b_model 3.90 | 15/15 | 1.18  1.21  1.01
+  z= 1000 u=2.95 | b_meas 2.42 | b_model 2.27 | 15/15 | 1.23  1.10  1.02
+  z= 5000 u=2.39 | b_meas 1.56 | b_model 1.74 | 15/15 | 0.80  1.02  1.01
+  z=15000 u=2.12 | b_meas 1.12 | b_model 1.53 | 15/15 | 0.62  0.91  0.97
+  z=28000 u=1.99 | b_meas 0.96 | b_model 1.43 | 15/15 | 0.53  0.86  0.95
+field 148 (OUT OF SAMPLE), amp 5.4: z | u | b_meas | b_model | bins within factor 2 (of 15) | model/meas at pred 0.30, 0.55, 0.85
+  z=  100 u=4.42 | b_meas 4.01 | b_model 3.93 | 15/15 | 0.91  1.10  0.92
+  z= 1000 u=2.95 | b_meas 2.37 | b_model 2.25 | 15/15 | 1.11  1.19  1.04
+  z= 5000 u=2.39 | b_meas 1.56 | b_model 1.74 | 15/15 | 0.93  1.03  1.04

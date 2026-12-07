@@ -429,3 +429,7 @@ cubictorus --liouville (smallest-factor table, signed i32 histogram, Omega check
 ## 2026-12-06 - I25 diagonal model of the rough-set sum: exponent passes, amplitude fails
 
 Exploratory fit: variance of the plain sum over all odd-norm ideals S_all = c (C/N)^alpha, alpha 0.45-0.48, c 0.35-0.48 (scatter factor 1.4-1.9). Registered model (c = 0.5, alpha = 0.5, independent d-terms, A_R = sum_d mu(d) chi(d) A_all(x/Nd)): b_model = 3.90, 2.27, 1.74, 1.53, 1.43 against measured 4.34, 2.42, 1.56, 1.12, 0.96 at z = 100 ... 28000 (inside 0.7 each), but S_R is 4-40x too large (0 of 15 bins within a factor 2 at every z; exceeds 1 for z >= 1000, pred >= 0.55). The d-terms add coherently, not as random phases. Post-hoc: (meas/model) ln^2 z is roughly constant (4.4-6.2); to be registered and tested on field 148 next.
+
+## 2026-12-06 - I26 one-constant amplitude, tested on field 148: PASSED
+
+S_R = (5.4/ln^2 z) (1/P_z) sum_d Nd^-1 min(1, 0.5 sqrt(C/N_all(x/Nd))); constant fitted on field 7 only. Field 148, ring 0, X = 1e9: 15/15 bins within a factor 2 at z = 100, 1000, 5000; model/measured 0.91-1.19; b_model 3.93, 2.25, 1.74 vs 4.01, 2.37, 1.56. Replaces the fitted a(u), b(u) of C20 by a computable formula. No derivation of the 5.4/ln^2 z; the S_all constants were fitted on both fields' I24 data; two cubic fields, X = 1e9, ring 0 only.
