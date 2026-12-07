@@ -1,0 +1,20 @@
+field 316 z=  100 ring 0 u=4.42 | b_meas 3.44 b_model 3.71 | 13/15 within x2 | median model/meas 0.64
+field 316 z=  100 ring 1 u=4.27 | b_meas 3.32 b_model 3.60 | 13/15 within x2 | median model/meas 0.67
+field 316 z= 1000 ring 0 u=2.95 | b_meas 2.27 b_model 2.20 | 15/15 within x2 | median model/meas 0.75
+field 316 z= 1000 ring 1 u=2.85 | b_meas 2.13 b_model 2.12 | 15/15 within x2 | median model/meas 0.73
+field 316 z= 5000 ring 0 u=2.39 | b_meas 1.56 b_model 1.71 | 15/15 within x2 | median model/meas 0.67
+field 316 z= 5000 ring 1 u=2.31 | b_meas 1.45 b_model 1.65 | 14/15 within x2 | median model/meas 0.66
+field 785 z=  100 ring 0 u=4.42 | b_meas 3.86 b_model 4.27 |  3/15 within x2 | median model/meas 2.48
+field 785 z=  100 ring 1 u=4.27 | b_meas 3.70 b_model 4.12 |  3/15 within x2 | median model/meas 2.53
+field 785 z= 1000 ring 0 u=2.95 | b_meas 2.14 b_model 2.31 |  0/15 within x2 | median model/meas 3.01
+field 785 z= 1000 ring 1 u=2.85 | b_meas 2.07 b_model 2.22 |  0/15 within x2 | median model/meas 3.04
+field 785 z= 5000 ring 0 u=2.39 | b_meas 1.55 b_model 1.78 |  0/15 within x2 | median model/meas 2.92
+field 785 z= 5000 ring 1 u=2.31 | b_meas 1.42 b_model 1.71 |  0/15 within x2 | median model/meas 2.91
+field 568 z=  100 ring 0 u=4.42 | b_meas 3.25 b_model 3.67 | 14/15 within x2 | median model/meas 0.86
+field 568 z=  100 ring 1 u=4.27 | b_meas 3.13 b_model 3.55 | 14/15 within x2 | median model/meas 0.87
+field 568 z= 1000 ring 0 u=2.95 | b_meas 2.17 b_model 2.22 | 15/15 within x2 | median model/meas 0.91
+field 568 z= 1000 ring 1 u=2.85 | b_meas 1.98 b_model 2.13 | 15/15 within x2 | median model/meas 0.91
+field 568 z= 5000 ring 0 u=2.39 | b_meas 1.53 b_model 1.72 | 15/15 within x2 | median model/meas 0.87
+field 568 z= 5000 ring 1 u=2.31 | b_meas 1.29 b_model 1.66 | 15/15 within x2 | median model/meas 0.87
+
+cases 18: >=12/15 bins in 12 (67%), <8/15 in 6, b within 0.7 in 18 (100%); median model/meas over all bins 0.88 (10-90%: 0.64-2.99)
