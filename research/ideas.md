@@ -40,6 +40,20 @@ Created 2026-12-05. Rule from the start: **novel or unproven things only**, with
 
 ---
 
+## 0b. Where we stand (snapshot 2026-12-06)
+
+**Established (measured; pre-registered where marked in the rows):** the conductor law for prime-ideal variance on unit-log tori (C13); the ring-factor conductor removes the rank offsets at ranks 2-4 with no free parameter (I18, per-bin scoring passed); the z-rough set follows S_R = a pred^b with b(u) from a Dickman-weighted sum of a sqrt(C/N) all-ideals law (I25-I27, 22 of 22); its amplitude follows 5.4 (0.268/rho)^1.6 / ln^2 z on three fresh fields (I28, 18 of 18, median 0.95; the version without rho fails 6 of 18); the Liouville sign layer has no angular structure, S = 1.00 (I24); large-prime cost model, P(prime | survives to z) = e^gamma ln z / ln N independent of k (I23).
+
+**Failed or refuted, kept on purpose:** C3 (ln(D/R^2) law does not extrapolate), C25/I17 (Dedekind constant does not explain the offset), the layered Buchstab model (I20), I23 P3, I24 P2, the I25 amplitude, the I26 amplitude on new fields (I27).
+
+**Not found:** any speed-up of sieving, candidate selection or prime finding. The Mertens ceiling (cost per prime = ln N / (e^gamma ln z)) bounds anything built on candidate selection, the rigidity is a variance of counts per cell and says nothing about which candidate is prime, and the one handle that could break parity (the sign layer) is random. Deterministic prime construction stays open (L11).
+
+**Open:** a derivation of the amplitude (why rho^-1.6 / ln^2 z; rho is collinear with R/sqrt(D) across 11 fields); X = 1e10 and a quartic field for I28; the family-average (Ratios) derivation of the ring conductor and the rank 0/1 and 16-cubic re-score (I18); lattice discrepancy at high |m| (I24 P2); exact reruns of 564, 469, 785.
+
+**Direction from 2026-12-06:** the user asked to flip to finding factors faster; ideas I29 onwards (section 2) cover that and each gets a literature check before any run.
+
+---
+
 ## 1. Claim ledger
 
 ### Literature (not ours)
@@ -134,6 +148,7 @@ Novelty odds are our honest guess *after* the literature check in section 5. Com
 | I6 | Compare dy variance to GUE/RMT predictions. | RMT | Heavy | Low | **Medium** | INBOX | Hard part is deriving the prediction. |
 | I7 | Scan simple dynamical sequences for Mobius/prime correlation. | Ergodic | Heavy, L10 conjectures none exist | Low | **Medium** | INBOX | Open-ended. |
 | I8 | Structured families (Mersenne-like, elliptic-curve Lucas-Lehmer) with a fast deterministic test. | Prime hunting | Known, active | Medium | **High** | INBOX | Only idea aimed at real search speed. |
+| I29 | **Factoring pivot (2026-12-06, user request): where could new math or our tooling find factors faster?** Triage before any run, all hypotheses: (a) small factors of special-form numbers (k 2^n + 1, Mersenne, Fermat cofactors): sieving and trial factoring are already close to optimal, so only a new constraint on the factors could help; (b) ECM / P-1 / P+1 stages 1 and 2 on GPUs using megamath's Montgomery arithmetic: engineering rather than new math, with a possible niche in a cross-vendor wgpu implementation; (c) NFS side: does the smoothness probability of a norm depend on the position on the unit-log torus / lattice, beyond Murphy's alpha and E? (our rough-set measurements, C16 and C27, are the primality-complement of this and the direct smooth-set analogue is untested); (d) general factoring (QS, NFS) improvements: decades of tuning, a new idea from us is unlikely. | Factoring | Large and mostly not yet searched: GMP-ECM, GPU ECM (Bernstein et al. 2009 and later work, from memory, to be verified), mfaktc / mfakto, sr2sieve, CADO-NFS, msieve; (c) not searched | Unknown; (a) and (d) low expected | Medium | INBOX | Literature screen of (a)-(c) (what exists, GPU ECM on Vulkan, angular dependence of smoothness in NFS), then pick one and register a prediction before running. If the screen does not decide, ask the user which sense of 'find factors' is meant (small factors of special-form numbers vs general semiprimes). |
 | I9 | NFS-derived: Murphy's alpha-style root optimisation is a smoothness tool; test whether *any* root-structure bonus survives equal pre-sieving for primality (C11 says no for Euler's polynomial; try degree 3-5 and multi-variable forms). | NFS polynomial selection | alpha is proven to track smooth proportion (Barbulescu-Lachand); no source linking alpha to Bateman-Horn found | Low | **Low** | PRIOR-ART | Extend `research/check_forum_premises.py` to cubic/quartic forms. |
 | I10 | Cross-check our gap histograms and lag tests against two independent forum models: BriK's inclusion-exclusion gap densities and titanV's 4-parameter HL gap model (Dejan031 reports it matches natural tails to 1-3% at L ~ 47). | Prime gaps / Hardy-Littlewood | Known heuristics (Oliveira e Silva tables); the forum models are unvetted | Low | **Low-Medium** | INBOX | Compare against Part 1 outputs once the parameter files are downloaded and checked. |
 
