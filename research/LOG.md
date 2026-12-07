@@ -445,3 +445,7 @@ Rule registered before any data (af8f292): amplitude = 5.4 (0.268 / rho)^1.6 / l
 ## 2026-12-06 - Checkpoint and pivot
 
 Documented the state of the prime-pattern work (README summary and status list, ideas.md section 0b): a measured, partly derived description of how primes and sieve survivors sit on the unit-log tori, and no speed-up for sieving or prime finding. Pivot, at the user's request: look for where new math could find factors faster; registered as I29 onwards with literature checks first.
+
+## 2026-12-06 - I29 factoring screen (a): small factors of special-form numbers
+
+Three standard searches (sr2sieve / srsieve, mfaktc / mfakto, GPU sieves and GPU ECM): the area is mature and GPU-optimised (BSGS discrete-log sieves for k 2^n + 1, 2kp + 1 candidate sieves with q = 1, 7 mod 8 for Mersenne, ECM on graphics cards since 2009). Our one new-math idea, power-residue pre-filters beyond q = +-1 mod 8, is killed by cost: the test needs an exponent about (q-1)/l, about 78 squarings at q about 2^80, against 27 for 2^p mod q at p about 1e8. No run made. Remaining options: (c) smooth-norm regularity per torus cell (our data, long shot) or (b) wgpu ECM (engineering).
