@@ -65,6 +65,7 @@ nodes:
   I21: "I21 offset is mostly the histogram cell window (EXPLORATORY)"
   I23: "I23 large-prime cost model (DONE)"
   C28: "C28 smooth-norm points far more regular than thinning at low m (EMPIRICAL)"
+  I31: "I31 wide low-volume sweep for leads (PLANNED, pre-registered)"
   I30: "I30 smooth-norm points vs random thinning (DONE: P1 passed, P2 failed)"
   I29: "I29 factoring pivot: where can we find factors faster (INBOX)"
   I28: "I28 amplitude ~ rho^-1.6 passes on 3 fresh fields (PASSED, rule fitted post hoc)"
@@ -168,6 +169,8 @@ edges:
   - [I27, I28, "", solid]
   - [I29, I30, "option (c)", solid]
   - [I30, C28, "", solid]
+  - [I30, I31, "", solid]
+  - [C28, I31, "Omega layers", dashed]
   - [C14, I30, "thinning null", dashed]
   - [I8, I29, "", dashed]
   - [I23, I29, "same ceiling logic", dashed]
