@@ -66,6 +66,7 @@ nodes:
   I23: "I23 large-prime cost model (DONE)"
   C28: "C28 smooth-norm points far more regular than thinning at low m (EMPIRICAL)"
   C29: "C29 congruence-defined sets are lattice-rigid; Omega layers flatter than thinning (EMPIRICAL)"
+  I32: "I32 sublattice-coset model of congruence sets (PLANNED, pre-registered)"
   I31: "I31 wide low-volume sweep (DONE: B1, B3 passed, B2 failed; no lead)"
   I30: "I30 smooth-norm points vs random thinning (DONE: P1 passed, P2 failed)"
   I29: "I29 factoring pivot: where can we find factors faster (INBOX)"
@@ -172,6 +173,8 @@ edges:
   - [I30, C28, "", solid]
   - [I30, I31, "", solid]
   - [I31, C29, "", solid]
+  - [C29, I32, "", solid]
+  - [I25, I32, "S_all law", dashed]
   - [C28, C29, "same direction", dashed]
   - [C28, I31, "Omega layers", dashed]
   - [C14, I30, "thinning null", dashed]
