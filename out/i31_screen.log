@@ -1,0 +1,269 @@
+I31 screen: 18 discovery and 18 hold-out fields; D_set (low 4 bins | high 4 bins), median over discovery fields
+--- x7 ring 0
+  lam+1        d~0.4992  low: med -0.007 same-sign 56% (n=18) | high: med -0.001 same-sign 61% (n=18)
+  lam-1        d~0.5008  low: med -0.001 same-sign 50% (n=18) | high: med -0.002 same-sign 61% (n=18)
+  omega1       d~0.1350  low: med -0.386 same-sign 100% (n=18) | high: med -0.033 same-sign 100% (n=18)
+  prime        d~0.1350  low: med -0.386 same-sign 100% (n=18) | high: med -0.033 same-sign 100% (n=18)
+  rough100     d~0.2450  low: med -0.582 same-sign 100% (n=18) | high: med -0.056 same-sign 100% (n=18)
+  rough1000    d~0.1668  low: med -0.493 same-sign 100% (n=18) | high: med -0.041 same-sign 100% (n=18)
+  smooth_u1.5  d~0.5266  low: med -0.249 same-sign 100% (n=18) | high: med -0.008 same-sign 94% (n=18)
+  smooth_u2    d~0.2417  low: med -0.471 same-sign 100% (n=18) | high: med -0.012 same-sign 89% (n=18)
+  smooth_u3    d~0.0385  low: med -0.494 same-sign 100% (n=18) | high: med +0.032 same-sign 78% (n=18)
+  mod3_1       d~0.2963  low: med -0.663 same-sign 100% (n=18) | high: med -0.030 same-sign 94% (n=18)
+  mod3_2       d~0.2963  low: med -0.660 same-sign 100% (n=18) | high: med -0.028 same-sign 94% (n=18)
+  mod4_1       d~0.5000  low: med -0.473 same-sign 100% (n=18) | high: med +0.001 same-sign 50% (n=18)
+  mod4_3       d~0.5000  low: med -0.473 same-sign 100% (n=18) | high: med +0.005 same-sign 56% (n=18)
+  mod5_1       d~0.1921  low: med -0.731 same-sign 100% (n=18) | high: med +0.014 same-sign 67% (n=18)
+  mod5_2       d~0.1921  low: med -0.688 same-sign 100% (n=18) | high: med -0.018 same-sign 61% (n=18)
+  mod5_3       d~0.1921  low: med -0.693 same-sign 100% (n=18) | high: med -0.018 same-sign 67% (n=18)
+  mod5_4       d~0.1921  low: med -0.726 same-sign 100% (n=18) | high: med +0.014 same-sign 67% (n=18)
+  mod8_1       d~0.2500  low: med -0.646 same-sign 100% (n=18) | high: med +0.014 same-sign 94% (n=18)
+  mod8_3       d~0.2500  low: med -0.647 same-sign 100% (n=18) | high: med -0.002 same-sign 56% (n=18)
+  mod8_5       d~0.2500  low: med -0.646 same-sign 100% (n=18) | high: med -0.001 same-sign 56% (n=18)
+  mod8_7       d~0.2500  low: med -0.647 same-sign 100% (n=18) | high: med +0.010 same-sign 78% (n=18)
+  omega2       d~0.2926  low: med -0.173 same-sign 100% (n=18) | high: med -0.025 same-sign 94% (n=18)
+  omega3       d~0.2684  low: med -0.188 same-sign 100% (n=18) | high: med +0.002 same-sign 56% (n=18)
+  omega4       d~0.1651  low: med -0.242 same-sign 100% (n=18) | high: med -0.014 same-sign 94% (n=18)
+  omega5       d~0.0819  low: med -0.255 same-sign 100% (n=18) | high: med -0.024 same-sign 94% (n=18)
+  squarefree   d~0.7039  low: med -0.254 same-sign 100% (n=18) | high: med -0.030 same-sign 94% (n=18)
+--- x7 ring 1
+  lam+1        d~0.4982  low: med +0.008 same-sign 56% (n=18) | high: med -0.001 same-sign 56% (n=18)
+  lam-1        d~0.5018  low: med +0.008 same-sign 56% (n=18) | high: med -0.001 same-sign 56% (n=18)
+  omega1       d~0.1411  low: med -0.377 same-sign 100% (n=18) | high: med -0.015 same-sign 94% (n=18)
+  prime        d~0.1411  low: med -0.377 same-sign 100% (n=18) | high: med -0.015 same-sign 94% (n=18)
+  rough100     d~0.2451  low: med -0.552 same-sign 100% (n=18) | high: med -0.028 same-sign 94% (n=18)
+  rough1000    d~0.1635  low: med -0.437 same-sign 100% (n=18) | high: med -0.019 same-sign 94% (n=18)
+  smooth_u1.5  d~0.5699  low: med -0.199 same-sign 100% (n=18) | high: med -0.004 same-sign 72% (n=18)
+  smooth_u2    d~0.2823  low: med -0.389 same-sign 100% (n=18) | high: med -0.006 same-sign 83% (n=18)
+  smooth_u3    d~0.0502  low: med -0.450 same-sign 100% (n=18) | high: med +0.020 same-sign 83% (n=18)
+  mod3_1       d~0.2963  low: med -0.644 same-sign 100% (n=18) | high: med -0.010 same-sign 78% (n=18)
+  mod3_2       d~0.2964  low: med -0.631 same-sign 100% (n=18) | high: med -0.008 same-sign 72% (n=18)
+  mod4_1       d~0.5000  low: med -0.467 same-sign 100% (n=18) | high: med +0.004 same-sign 67% (n=18)
+  mod4_3       d~0.5000  low: med -0.467 same-sign 100% (n=18) | high: med +0.001 same-sign 61% (n=18)
+  mod5_1       d~0.1921  low: med -0.651 same-sign 100% (n=18) | high: med +0.017 same-sign 72% (n=18)
+  mod5_2       d~0.1921  low: med -0.637 same-sign 100% (n=18) | high: med -0.011 same-sign 61% (n=18)
+  mod5_3       d~0.1922  low: med -0.644 same-sign 100% (n=18) | high: med -0.014 same-sign 67% (n=18)
+  mod5_4       d~0.1921  low: med -0.667 same-sign 100% (n=18) | high: med +0.016 same-sign 72% (n=18)
+  mod8_1       d~0.2500  low: med -0.537 same-sign 100% (n=18) | high: med +0.014 same-sign 100% (n=18)
+  mod8_3       d~0.2500  low: med -0.555 same-sign 100% (n=18) | high: med +0.003 same-sign 67% (n=18)
+  mod8_5       d~0.2500  low: med -0.559 same-sign 100% (n=18) | high: med +0.000 same-sign 50% (n=18)
+  mod8_7       d~0.2501  low: med -0.528 same-sign 100% (n=18) | high: med +0.011 same-sign 89% (n=18)
+  omega2       d~0.2979  low: med -0.178 same-sign 100% (n=18) | high: med -0.013 same-sign 89% (n=18)
+  omega3       d~0.2669  low: med -0.167 same-sign 100% (n=18) | high: med +0.002 same-sign 56% (n=18)
+  omega4       d~0.1609  low: med -0.209 same-sign 100% (n=18) | high: med -0.006 same-sign 67% (n=18)
+  omega5       d~0.0788  low: med -0.236 same-sign 100% (n=18) | high: med -0.012 same-sign 89% (n=18)
+  squarefree   d~0.7038  low: med -0.251 same-sign 100% (n=18) | high: med -0.011 same-sign 83% (n=18)
+--- x8 ring 0
+  lam+1        d~0.4996  low: med -0.004 same-sign 61% (n=18) | high: med -0.001 same-sign 56% (n=18)
+  lam-1        d~0.5004  low: med +0.003 same-sign 56% (n=18) | high: med +0.000 same-sign 50% (n=18)
+  omega1       d~0.1179  low: med -0.467 same-sign 100% (n=18) | high: med -0.046 same-sign 100% (n=18)
+  prime        d~0.1179  low: med -0.467 same-sign 100% (n=18) | high: med -0.046 same-sign 100% (n=18)
+  rough100     d~0.2443  low: med -0.669 same-sign 100% (n=18) | high: med -0.095 same-sign 100% (n=18)
+  rough1000    d~0.1731  low: med -0.609 same-sign 100% (n=18) | high: med -0.069 same-sign 100% (n=18)
+  smooth_u1.5  d~0.5376  low: med -0.290 same-sign 100% (n=18) | high: med -0.010 same-sign 100% (n=18)
+  smooth_u2    d~0.2509  low: med -0.564 same-sign 100% (n=18) | high: med -0.021 same-sign 100% (n=18)
+  smooth_u3    d~0.0348  low: med -0.619 same-sign 100% (n=18) | high: med +0.010 same-sign 72% (n=18)
+  mod3_1       d~0.2963  low: med -0.678 same-sign 100% (n=18) | high: med -0.078 same-sign 94% (n=18)
+  mod3_2       d~0.2963  low: med -0.681 same-sign 100% (n=18) | high: med -0.075 same-sign 94% (n=18)
+  mod4_1       d~0.5000  low: med -0.488 same-sign 100% (n=18) | high: med -0.011 same-sign 67% (n=18)
+  mod4_3       d~0.5000  low: med -0.484 same-sign 100% (n=18) | high: med -0.009 same-sign 67% (n=18)
+  mod5_1       d~0.1920  low: med -0.754 same-sign 100% (n=18) | high: med -0.006 same-sign 56% (n=18)
+  mod5_2       d~0.1920  low: med -0.750 same-sign 100% (n=18) | high: med -0.042 same-sign 72% (n=18)
+  mod5_3       d~0.1920  low: med -0.756 same-sign 100% (n=18) | high: med -0.043 same-sign 72% (n=18)
+  mod5_4       d~0.1920  low: med -0.760 same-sign 100% (n=18) | high: med -0.010 same-sign 56% (n=18)
+  mod8_1       d~0.2500  low: med -0.714 same-sign 100% (n=18) | high: med +0.000 same-sign 50% (n=18)
+  mod8_3       d~0.2500  low: med -0.715 same-sign 100% (n=18) | high: med -0.002 same-sign 61% (n=18)
+  mod8_5       d~0.2500  low: med -0.719 same-sign 100% (n=18) | high: med -0.007 same-sign 61% (n=18)
+  mod8_7       d~0.2500  low: med -0.715 same-sign 100% (n=18) | high: med +0.001 same-sign 50% (n=18)
+  omega2       d~0.2748  low: med -0.206 same-sign 100% (n=18) | high: med -0.042 same-sign 94% (n=18)
+  omega3       d~0.2708  low: med -0.224 same-sign 100% (n=18) | high: med -0.006 same-sign 100% (n=18)
+  omega4       d~0.1772  low: med -0.301 same-sign 100% (n=18) | high: med -0.019 same-sign 100% (n=18)
+  omega5       d~0.0917  low: med -0.318 same-sign 100% (n=18) | high: med -0.040 same-sign 94% (n=18)
+  squarefree   d~0.7038  low: med -0.277 same-sign 100% (n=18) | high: med -0.054 same-sign 94% (n=18)
+--- x8 ring 1
+  lam+1        d~0.4994  low: med -0.008 same-sign 56% (n=18) | high: med -0.000 same-sign 61% (n=18)
+  lam-1        d~0.5006  low: med -0.010 same-sign 61% (n=18) | high: med -0.001 same-sign 72% (n=18)
+  omega1       d~0.1226  low: med -0.433 same-sign 100% (n=18) | high: med -0.030 same-sign 100% (n=18)
+  prime        d~0.1226  low: med -0.433 same-sign 100% (n=18) | high: med -0.030 same-sign 100% (n=18)
+  rough100     d~0.2444  low: med -0.644 same-sign 100% (n=18) | high: med -0.057 same-sign 100% (n=18)
+  rough1000    d~0.1722  low: med -0.567 same-sign 100% (n=18) | high: med -0.040 same-sign 100% (n=18)
+  smooth_u1.5  d~0.5710  low: med -0.243 same-sign 100% (n=18) | high: med -0.005 same-sign 78% (n=18)
+  smooth_u2    d~0.2868  low: med -0.490 same-sign 100% (n=18) | high: med -0.011 same-sign 94% (n=18)
+  smooth_u3    d~0.0442  low: med -0.569 same-sign 100% (n=18) | high: med +0.015 same-sign 94% (n=18)
+  mod3_1       d~0.2963  low: med -0.670 same-sign 100% (n=18) | high: med -0.034 same-sign 94% (n=18)
+  mod3_2       d~0.2963  low: med -0.676 same-sign 100% (n=18) | high: med -0.032 same-sign 89% (n=18)
+  mod4_1       d~0.5000  low: med -0.483 same-sign 100% (n=18) | high: med +0.008 same-sign 56% (n=18)
+  mod4_3       d~0.5000  low: med -0.481 same-sign 100% (n=18) | high: med +0.009 same-sign 56% (n=18)
+  mod5_1       d~0.1920  low: med -0.738 same-sign 100% (n=18) | high: med +0.014 same-sign 67% (n=18)
+  mod5_2       d~0.1921  low: med -0.742 same-sign 100% (n=18) | high: med -0.018 same-sign 67% (n=18)
+  mod5_3       d~0.1920  low: med -0.749 same-sign 100% (n=18) | high: med -0.018 same-sign 67% (n=18)
+  mod5_4       d~0.1920  low: med -0.742 same-sign 100% (n=18) | high: med +0.016 same-sign 67% (n=18)
+  mod8_1       d~0.2500  low: med -0.715 same-sign 100% (n=18) | high: med +0.010 same-sign 94% (n=18)
+  mod8_3       d~0.2500  low: med -0.710 same-sign 100% (n=18) | high: med +0.003 same-sign 56% (n=18)
+  mod8_5       d~0.2500  low: med -0.716 same-sign 100% (n=18) | high: med -0.003 same-sign 56% (n=18)
+  mod8_7       d~0.2500  low: med -0.711 same-sign 100% (n=18) | high: med +0.012 same-sign 83% (n=18)
+  omega2       d~0.2801  low: med -0.211 same-sign 100% (n=18) | high: med -0.022 same-sign 94% (n=18)
+  omega3       d~0.2696  low: med -0.214 same-sign 100% (n=18) | high: med +0.001 same-sign 56% (n=18)
+  omega4       d~0.1738  low: med -0.279 same-sign 100% (n=18) | high: med -0.011 same-sign 100% (n=18)
+  omega5       d~0.0888  low: med -0.324 same-sign 100% (n=18) | high: med -0.023 same-sign 100% (n=18)
+  squarefree   d~0.7038  low: med -0.274 same-sign 100% (n=18) | high: med -0.028 same-sign 100% (n=18)
+
+=== controls: hash-thinning (should give |D| < 0.07)
+  x7 ring 0 d=0.6: median +0.003, 90th pct |D| 0.032
+  x7 ring 0 d=0.3: median +0.003, 90th pct |D| 0.067
+  x7 ring 0 d=0.15: median +0.004, 90th pct |D| 0.096
+  x7 ring 0 d=0.05: median +0.007, 90th pct |D| 0.102
+  x7 ring 0 d=0.01: median -0.035, 90th pct |D| 0.109
+  x7 ring 1 d=0.6: median +0.004, 90th pct |D| 0.038
+  x7 ring 1 d=0.3: median -0.006, 90th pct |D| 0.067
+  x7 ring 1 d=0.15: median -0.006, 90th pct |D| 0.088
+  x7 ring 1 d=0.05: median +0.012, 90th pct |D| 0.088
+  x7 ring 1 d=0.01: median -0.005, 90th pct |D| 0.099
+  x8 ring 0 d=0.6: median +0.003, 90th pct |D| 0.044
+  x8 ring 0 d=0.3: median -0.004, 90th pct |D| 0.053
+  x8 ring 0 d=0.15: median -0.011, 90th pct |D| 0.072
+  x8 ring 0 d=0.05: median -0.001, 90th pct |D| 0.086
+  x8 ring 0 d=0.01: median -0.010, 90th pct |D| 0.084
+  x8 ring 1 d=0.6: median -0.001, 90th pct |D| 0.035
+  x8 ring 1 d=0.3: median -0.013, 90th pct |D| 0.062
+  x8 ring 1 d=0.15: median -0.002, 90th pct |D| 0.075
+  x8 ring 1 d=0.05: median -0.009, 90th pct |D| 0.074
+  x8 ring 1 d=0.01: median -0.001, 90th pct |D| 0.085
+
+=== registered bets
+B1 omega2 x8 ring 0: D <= -0.10 in 100% of discovery fields, median -0.206 -> PASS
+B1 omega3 x8 ring 0: D <= -0.10 in 100% of discovery fields, median -0.224 -> PASS
+B1 omega2 x8 ring 1: D <= -0.10 in 94% of discovery fields, median -0.211 -> PASS
+B1 omega3 x8 ring 1: D <= -0.10 in 100% of discovery fields, median -0.214 -> PASS
+B1 overall: PASS
+B2 mod3_1: |D| < 0.05 in 0% of combos (need 90%), |D| >= 0.10 in 100% -> VIOLATED
+B2 mod3_2: |D| < 0.05 in 0% of combos (need 90%), |D| >= 0.10 in 100% -> VIOLATED
+B2 mod4_1: |D| < 0.05 in 0% of combos (need 90%), |D| >= 0.10 in 100% -> VIOLATED
+B2 mod4_3: |D| < 0.05 in 0% of combos (need 90%), |D| >= 0.10 in 100% -> VIOLATED
+B2 mod5_1: |D| < 0.05 in 0% of combos (need 90%), |D| >= 0.10 in 100% -> VIOLATED
+B2 mod5_2: |D| < 0.05 in 0% of combos (need 90%), |D| >= 0.10 in 100% -> VIOLATED
+B2 mod5_3: |D| < 0.05 in 0% of combos (need 90%), |D| >= 0.10 in 100% -> VIOLATED
+B2 mod5_4: |D| < 0.05 in 0% of combos (need 90%), |D| >= 0.10 in 100% -> VIOLATED
+B2 mod8_1: |D| < 0.05 in 0% of combos (need 90%), |D| >= 0.10 in 100% -> VIOLATED
+B2 mod8_3: |D| < 0.05 in 0% of combos (need 90%), |D| >= 0.10 in 100% -> VIOLATED
+B2 mod8_5: |D| < 0.05 in 0% of combos (need 90%), |D| >= 0.10 in 100% -> VIOLATED
+B2 mod8_7: |D| < 0.05 in 0% of combos (need 90%), |D| >= 0.10 in 100% -> VIOLATED
+B2 overall: FAIL: mod3_1,mod3_2,mod4_1,mod4_3,mod5_1,mod5_2,mod5_3,mod5_4,mod8_1,mod8_3,mod8_5,mod8_7
+B3 squarefree x7 ring 0: med -0.254 same-sign 100% (n=18) -> PASS
+B3 squarefree x8 ring 0: med -0.277 same-sign 100% (n=18) -> PASS
+B3 squarefree x7 ring 1: med -0.251 same-sign 100% (n=18) -> PASS
+B3 squarefree x8 ring 1: med -0.274 same-sign 100% (n=18) -> PASS
+
+=== flags (discovery median |D| >= 0.10, same sign in >= 80%, not a bet / known set), with hold-out replication
+FLAG x7 ring 0 mod3_1 low: discovery median -0.663 (100%); hold-out median -0.668 (100%) -> REPLICATED
+FLAG x7 ring 0 mod3_2 low: discovery median -0.660 (100%); hold-out median -0.658 (100%) -> REPLICATED
+FLAG x7 ring 0 mod4_1 low: discovery median -0.473 (100%); hold-out median -0.471 (100%) -> REPLICATED
+FLAG x7 ring 0 mod4_3 low: discovery median -0.473 (100%); hold-out median -0.467 (100%) -> REPLICATED
+FLAG x7 ring 0 mod5_1 low: discovery median -0.731 (100%); hold-out median -0.723 (100%) -> REPLICATED
+FLAG x7 ring 0 mod5_2 low: discovery median -0.688 (100%); hold-out median -0.706 (100%) -> REPLICATED
+FLAG x7 ring 0 mod5_3 low: discovery median -0.693 (100%); hold-out median -0.700 (100%) -> REPLICATED
+FLAG x7 ring 0 mod5_4 low: discovery median -0.726 (100%); hold-out median -0.725 (100%) -> REPLICATED
+FLAG x7 ring 0 mod8_1 low: discovery median -0.646 (100%); hold-out median -0.665 (100%) -> REPLICATED
+FLAG x7 ring 0 mod8_3 low: discovery median -0.647 (100%); hold-out median -0.664 (100%) -> REPLICATED
+FLAG x7 ring 0 mod8_5 low: discovery median -0.646 (100%); hold-out median -0.685 (100%) -> REPLICATED
+FLAG x7 ring 0 mod8_7 low: discovery median -0.647 (100%); hold-out median -0.672 (100%) -> REPLICATED
+FLAG x7 ring 0 omega4 low: discovery median -0.242 (100%); hold-out median -0.231 (100%) -> REPLICATED
+FLAG x7 ring 0 omega5 low: discovery median -0.255 (100%); hold-out median -0.278 (100%) -> REPLICATED
+FLAG x7 ring 1 mod3_1 low: discovery median -0.644 (100%); hold-out median -0.652 (100%) -> REPLICATED
+FLAG x7 ring 1 mod3_2 low: discovery median -0.631 (100%); hold-out median -0.653 (100%) -> REPLICATED
+FLAG x7 ring 1 mod4_1 low: discovery median -0.467 (100%); hold-out median -0.461 (100%) -> REPLICATED
+FLAG x7 ring 1 mod4_3 low: discovery median -0.467 (100%); hold-out median -0.465 (100%) -> REPLICATED
+FLAG x7 ring 1 mod5_1 low: discovery median -0.651 (100%); hold-out median -0.668 (100%) -> REPLICATED
+FLAG x7 ring 1 mod5_2 low: discovery median -0.637 (100%); hold-out median -0.681 (100%) -> REPLICATED
+FLAG x7 ring 1 mod5_3 low: discovery median -0.644 (100%); hold-out median -0.673 (100%) -> REPLICATED
+FLAG x7 ring 1 mod5_4 low: discovery median -0.667 (100%); hold-out median -0.670 (100%) -> REPLICATED
+FLAG x7 ring 1 mod8_1 low: discovery median -0.537 (100%); hold-out median -0.622 (100%) -> REPLICATED
+FLAG x7 ring 1 mod8_3 low: discovery median -0.555 (100%); hold-out median -0.641 (100%) -> REPLICATED
+FLAG x7 ring 1 mod8_5 low: discovery median -0.559 (100%); hold-out median -0.641 (100%) -> REPLICATED
+FLAG x7 ring 1 mod8_7 low: discovery median -0.528 (100%); hold-out median -0.613 (100%) -> REPLICATED
+FLAG x7 ring 1 omega4 low: discovery median -0.209 (100%); hold-out median -0.236 (100%) -> REPLICATED
+FLAG x7 ring 1 omega5 low: discovery median -0.236 (100%); hold-out median -0.225 (100%) -> REPLICATED
+FLAG x8 ring 0 mod3_1 low: discovery median -0.678 (100%); hold-out median -0.691 (100%) -> REPLICATED
+FLAG x8 ring 0 mod3_2 low: discovery median -0.681 (100%); hold-out median -0.688 (100%) -> REPLICATED
+FLAG x8 ring 0 mod4_1 low: discovery median -0.488 (100%); hold-out median -0.486 (100%) -> REPLICATED
+FLAG x8 ring 0 mod4_3 low: discovery median -0.484 (100%); hold-out median -0.486 (100%) -> REPLICATED
+FLAG x8 ring 0 mod5_1 low: discovery median -0.754 (100%); hold-out median -0.756 (100%) -> REPLICATED
+FLAG x8 ring 0 mod5_2 low: discovery median -0.750 (100%); hold-out median -0.774 (100%) -> REPLICATED
+FLAG x8 ring 0 mod5_3 low: discovery median -0.756 (100%); hold-out median -0.776 (100%) -> REPLICATED
+FLAG x8 ring 0 mod5_4 low: discovery median -0.760 (100%); hold-out median -0.764 (100%) -> REPLICATED
+FLAG x8 ring 0 mod8_1 low: discovery median -0.714 (100%); hold-out median -0.717 (100%) -> REPLICATED
+FLAG x8 ring 0 mod8_3 low: discovery median -0.715 (100%); hold-out median -0.712 (100%) -> REPLICATED
+FLAG x8 ring 0 mod8_5 low: discovery median -0.719 (100%); hold-out median -0.717 (100%) -> REPLICATED
+FLAG x8 ring 0 mod8_7 low: discovery median -0.715 (100%); hold-out median -0.717 (100%) -> REPLICATED
+FLAG x8 ring 0 omega4 low: discovery median -0.301 (100%); hold-out median -0.304 (100%) -> REPLICATED
+FLAG x8 ring 0 omega5 low: discovery median -0.318 (100%); hold-out median -0.338 (100%) -> REPLICATED
+FLAG x8 ring 1 mod3_1 low: discovery median -0.670 (100%); hold-out median -0.690 (100%) -> REPLICATED
+FLAG x8 ring 1 mod3_2 low: discovery median -0.676 (100%); hold-out median -0.688 (100%) -> REPLICATED
+FLAG x8 ring 1 mod4_1 low: discovery median -0.483 (100%); hold-out median -0.482 (100%) -> REPLICATED
+FLAG x8 ring 1 mod4_3 low: discovery median -0.481 (100%); hold-out median -0.481 (100%) -> REPLICATED
+FLAG x8 ring 1 mod5_1 low: discovery median -0.738 (100%); hold-out median -0.758 (100%) -> REPLICATED
+FLAG x8 ring 1 mod5_2 low: discovery median -0.742 (100%); hold-out median -0.762 (100%) -> REPLICATED
+FLAG x8 ring 1 mod5_3 low: discovery median -0.749 (100%); hold-out median -0.764 (100%) -> REPLICATED
+FLAG x8 ring 1 mod5_4 low: discovery median -0.742 (100%); hold-out median -0.761 (100%) -> REPLICATED
+FLAG x8 ring 1 mod8_1 low: discovery median -0.715 (100%); hold-out median -0.716 (100%) -> REPLICATED
+FLAG x8 ring 1 mod8_3 low: discovery median -0.710 (100%); hold-out median -0.716 (100%) -> REPLICATED
+FLAG x8 ring 1 mod8_5 low: discovery median -0.716 (100%); hold-out median -0.713 (100%) -> REPLICATED
+FLAG x8 ring 1 mod8_7 low: discovery median -0.711 (100%); hold-out median -0.715 (100%) -> REPLICATED
+FLAG x8 ring 1 omega4 low: discovery median -0.279 (100%); hold-out median -0.283 (100%) -> REPLICATED
+FLAG x8 ring 1 omega5 low: discovery median -0.324 (100%); hold-out median -0.310 (100%) -> REPLICATED
+  covariates for x7 ring 0 mod3_1 low: lnD: +0.12, R: -0.11, rho: -0.65
+  covariates for x7 ring 0 mod3_2 low: lnD: +0.13, R: -0.10, rho: -0.63
+  covariates for x7 ring 0 mod4_1 low: lnD: -0.18, R: +0.08, rho: -0.36
+  covariates for x7 ring 0 mod4_3 low: lnD: +0.09, R: +0.07, rho: -0.04
+  covariates for x7 ring 0 mod5_1 low: lnD: +0.42, R: +0.19, rho: -0.19
+  covariates for x7 ring 0 mod5_2 low: lnD: +0.47, R: +0.14, rho: -0.20
+  covariates for x7 ring 0 mod5_3 low: lnD: +0.40, R: +0.13, rho: -0.33
+  covariates for x7 ring 0 mod5_4 low: lnD: +0.47, R: +0.20, rho: -0.21
+  covariates for x7 ring 0 mod8_1 low: lnD: +0.41, R: +0.18, rho: -0.22
+  covariates for x7 ring 0 mod8_3 low: lnD: +0.47, R: +0.05, rho: -0.11
+  covariates for x7 ring 0 mod8_5 low: lnD: +0.30, R: -0.07, rho: -0.16
+  covariates for x7 ring 0 mod8_7 low: lnD: +0.37, R: +0.08, rho: -0.16
+  covariates for x7 ring 0 omega4 low: lnD: +0.37, R: +0.17, rho: +0.41
+  covariates for x7 ring 0 omega5 low: lnD: +0.24, R: -0.00, rho: +0.42
+  covariates for x7 ring 1 mod3_1 low: lnD: +0.04, R: -0.19, rho: -0.74
+  covariates for x7 ring 1 mod3_2 low: lnD: +0.09, R: -0.16, rho: -0.66
+  covariates for x7 ring 1 mod4_1 low: lnD: +0.58, R: +0.36, rho: -0.08
+  covariates for x7 ring 1 mod4_3 low: lnD: +0.47, R: +0.27, rho: +0.03
+  covariates for x7 ring 1 mod5_1 low: lnD: +0.46, R: +0.09, rho: -0.23
+  covariates for x7 ring 1 mod5_2 low: lnD: +0.47, R: -0.02, rho: -0.33
+  covariates for x7 ring 1 mod5_3 low: lnD: +0.47, R: +0.02, rho: -0.32
+  covariates for x7 ring 1 mod5_4 low: lnD: +0.44, R: +0.06, rho: -0.19
+  covariates for x7 ring 1 mod8_1 low: lnD: +0.53, R: -0.08, rho: -0.15
+  covariates for x7 ring 1 mod8_3 low: lnD: +0.38, R: -0.24, rho: -0.05
+  covariates for x7 ring 1 mod8_5 low: lnD: +0.41, R: -0.15, rho: -0.19
+  covariates for x7 ring 1 mod8_7 low: lnD: +0.54, R: -0.06, rho: -0.12
+  covariates for x7 ring 1 omega4 low: lnD: +0.33, R: +0.06, rho: +0.42
+  covariates for x7 ring 1 omega5 low: lnD: +0.45, R: +0.26, rho: +0.39
+  covariates for x8 ring 0 mod3_1 low: lnD: +0.06, R: -0.18, rho: -0.65
+  covariates for x8 ring 0 mod3_2 low: lnD: -0.06, R: -0.27, rho: -0.70
+  covariates for x8 ring 0 mod4_1 low: lnD: +0.05, R: +0.18, rho: +0.13
+  covariates for x8 ring 0 mod4_3 low: lnD: +0.28, R: +0.21, rho: +0.24
+  covariates for x8 ring 0 mod5_1 low: lnD: +0.13, R: +0.09, rho: -0.18
+  covariates for x8 ring 0 mod5_2 low: lnD: +0.22, R: +0.10, rho: -0.18
+  covariates for x8 ring 0 mod5_3 low: lnD: +0.29, R: +0.17, rho: -0.19
+  covariates for x8 ring 0 mod5_4 low: lnD: +0.17, R: +0.03, rho: -0.21
+  covariates for x8 ring 0 mod8_1 low: lnD: +0.15, R: +0.26, rho: -0.01
+  covariates for x8 ring 0 mod8_3 low: lnD: +0.13, R: +0.02, rho: -0.06
+  covariates for x8 ring 0 mod8_5 low: lnD: +0.54, R: +0.41, rho: +0.01
+  covariates for x8 ring 0 mod8_7 low: lnD: +0.52, R: +0.50, rho: +0.19
+  covariates for x8 ring 0 omega4 low: lnD: +0.46, R: +0.20, rho: +0.45
+  covariates for x8 ring 0 omega5 low: lnD: +0.46, R: +0.25, rho: +0.35
+  covariates for x8 ring 1 mod3_1 low: lnD: +0.12, R: -0.13, rho: -0.66
+  covariates for x8 ring 1 mod3_2 low: lnD: +0.12, R: -0.13, rho: -0.71
+  covariates for x8 ring 1 mod4_1 low: lnD: +0.57, R: +0.49, rho: +0.02
+  covariates for x8 ring 1 mod4_3 low: lnD: +0.34, R: +0.11, rho: -0.09
+  covariates for x8 ring 1 mod5_1 low: lnD: +0.21, R: +0.03, rho: -0.22
+  covariates for x8 ring 1 mod5_2 low: lnD: +0.25, R: +0.14, rho: -0.18
+  covariates for x8 ring 1 mod5_3 low: lnD: +0.36, R: +0.17, rho: -0.22
+  covariates for x8 ring 1 mod5_4 low: lnD: +0.13, R: -0.04, rho: -0.27
+  covariates for x8 ring 1 mod8_1 low: lnD: +0.30, R: +0.28, rho: +0.05
+  covariates for x8 ring 1 mod8_3 low: lnD: +0.41, R: +0.29, rho: -0.00
+  covariates for x8 ring 1 mod8_5 low: lnD: +0.56, R: +0.36, rho: -0.10
+  covariates for x8 ring 1 mod8_7 low: lnD: +0.39, R: +0.14, rho: -0.02
+  covariates for x8 ring 1 omega4 low: lnD: +0.37, R: +0.15, rho: +0.27
+  covariates for x8 ring 1 omega5 low: lnD: +0.30, R: +0.17, rho: +0.40

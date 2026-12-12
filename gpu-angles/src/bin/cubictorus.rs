@@ -45,7 +45,8 @@ fn main() {
     let check = args.iter().any(|a| a == "--check");
     let smooth_ys: Vec<u64> = arg(&args, "--smooth", "").split(',').filter(|t| !t.is_empty()).map(|t| t.parse().unwrap()).collect(); // I30: y-smooth counts per cell -> <stem>_sm.bin ([ring][ys][cells] u32); implies the pass-2 (all-count) output
     let hash_ds: Vec<f64> = arg(&args, "--hash-control", "").split(',').filter(|t| !t.is_empty()).map(|t| t.parse().unwrap()).collect(); // I30 control: keep a point if splitmix(norm) < d -> <stem>_hc.bin
-    let liouville = args.iter().any(|a| a == "--liouville") || args.iter().any(|a| a == "--smooth") || args.iter().any(|a| a == "--hash-control"); // I24: also write [ring][all, sum of lambda(N)][cells] (u32 / i32) to <stem>_lam.bin
+    let sweep = args.iter().any(|a| a == "--sweep"); // I31: many set histograms from one factorisation per point -> <stem>_sw.bin ([ring][set][cells] u32) and <stem>_sw.json (set names)
+    let liouville = args.iter().any(|a| a == "--liouville") || args.iter().any(|a| a == "--smooth") || args.iter().any(|a| a == "--hash-control") || args.iter().any(|a| a == "--sweep"); // I24: also write [ring][all, sum of lambda(N)][cells] (u32 / i32) to <stem>_lam.bin
     let raw_last = args.iter().any(|a| a == "--raw-last"); // store the LAST z set unthinned (raw rough candidates) for conditional-probability tests
     let threads: usize = arg(&args, "--threads", "0").parse().unwrap();
     let threads = if threads == 0 { thread::available_parallelism().map(|n| n.get()).unwrap_or(8) } else { threads };
@@ -460,6 +461,15 @@ fn main() {
         let ny = smooth_ys.len();
         let nh = hash_ds.len();
         let hc: Vec<AtomicU32> = (0..rings1 * nh.max(1) * cells).map(|_| AtomicU32::new(0)).collect();
+        // I31 sweep sets (fixed by the registration): index -> name
+        let mut sw_names: Vec<String> = vec!["all".into(), "prime".into(), "rough100".into(), "rough1000".into(), "smooth_u1.5".into(), "smooth_u2".into(), "smooth_u3".into()];
+        for k in 1..=5 { sw_names.push(format!("omega{k}")); }
+        sw_names.push("squarefree".into()); sw_names.push("lam+1".into()); sw_names.push("lam-1".into());
+        let res_classes: Vec<(u64, u64)> = vec![(3, 1), (3, 2), (4, 1), (4, 3), (5, 1), (5, 2), (5, 3), (5, 4), (8, 1), (8, 3), (8, 5), (8, 7)];
+        for (q, a) in &res_classes { sw_names.push(format!("mod{q}_{a}")); }
+        let nsw = if sweep { sw_names.len() } else { 0 };
+        let sw_y: Vec<u64> = [1.5f64, 2.0, 3.0].iter().map(|u| (x as f64).powf(1.0 / u).round() as u64).collect();
+        let sw: Vec<AtomicU32> = (0..rings1 * nsw.max(1) * cells).map(|_| AtomicU32::new(0)).collect();
         let sm: Vec<AtomicU32> = (0..rings1 * ny.max(1) * cells).map(|_| AtomicU32::new(0)).collect();
         let next = AtomicU64::new(0);
         let mf = m as f64;
@@ -475,6 +485,31 @@ fn main() {
                         let cell = r * cells + iu * m + iv;
                         all[cell].fetch_add(1, Ordering::Relaxed);
                         lam[cell].fetch_add(if omega(n) % 2 == 0 { 1 } else { -1 }, Ordering::Relaxed);
+                        if nsw > 0 {
+                            let (mut t, mut om, mut sqf, mut lp, mut first) = (n, 0u32, true, 1u64, 0u64);
+                            while t > 1 {
+                                let mut pp = spf[((t - 1) / 2) as usize] as u64;
+                                if pp == 0 { pp = t; }
+                                om += 1; if first == 0 { first = pp; } if pp > lp { lp = pp; }
+                                t /= pp;
+                                if t % pp == 0 { sqf = false; }
+                            }
+                            let base = (r * nsw) * cells + iu * m + iv;
+                            let mut put = |j: usize| { sw[base + j * cells].fetch_add(1, Ordering::Relaxed); };
+                            put(0);
+                            if n > 1 {
+                                if om == 1 { put(1); }
+                                if first > 100 { put(2); }
+                                if first > 1000 { put(3); }
+                                if lp <= sw_y[0] { put(4); }
+                                if lp <= sw_y[1] { put(5); }
+                                if lp <= sw_y[2] { put(6); }
+                                if (1..=5).contains(&om) { put(6 + om as usize); }
+                                if sqf { put(12); }
+                                put(if om % 2 == 0 { 13 } else { 14 });
+                            }
+                            for (ci, (q, a)) in res_classes.iter().enumerate() { if n % q == *a { put(15 + ci); } }
+                        }
                         if nh > 0 {
                             let mut z = n.wrapping_add(0x9E3779B97F4A7C15);
                             z = (z ^ (z >> 30)).wrapping_mul(0xBF58476D1CE4E5B9);
@@ -496,6 +531,16 @@ fn main() {
             }
         });
         eprintln!("[{:.0}s] liouville pass done", t0.elapsed().as_secs_f64());
+        if nsw > 0 {
+            std::fs::create_dir_all(&out_dir).unwrap();
+            let stem = format!("{out_dir}/hist_CT{field}_{:.0e}", x as f64).replace("e+", "e");
+            let mut raw: Vec<u8> = Vec::with_capacity(rings1 * nsw * cells * 4);
+            for v in sw.iter() { raw.extend_from_slice(&v.load(Ordering::Relaxed).to_le_bytes()); }
+            std::fs::write(format!("{stem}_sw.bin"), raw).unwrap();
+            let names = sw_names.iter().map(|n| format!("\"{n}\"")).collect::<Vec<_>>().join(", ");
+            std::fs::write(format!("{stem}_sw.json"), format!("{{\"sets\": [{names}], \"smooth_y\": {sw_y:?}, \"rings\": {rings1}, \"m\": {m}}}")).unwrap();
+            eprintln!("sweep histograms ({nsw} sets) written to {stem}_sw.bin");
+        }
         if nh > 0 {
             std::fs::create_dir_all(&out_dir).unwrap();
             let stem = format!("{out_dir}/hist_CT{field}_{:.0e}", x as f64).replace("e+", "e");

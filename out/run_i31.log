@@ -1,0 +1,361 @@
+=== field 321 X=1e7 2026-12-12T11:49:37-05:00
+[0s] pass 1 done
+[1s] liouville pass done
+sweep histograms (27 sets) written to out/i31/f321_x7/hist_CT321_1e7_sw.bin
+done: 664679 prime-norm points counted, 664679 binned (match); total 1s -> out/i31/f321_x7/hist_CT321_1e7.bin
+=== field 321 X=1e8 2026-12-12T11:49:38-05:00
+[2s] pass 1 done
+[6s] liouville pass done
+sweep histograms (27 sets) written to out/i31/f321_x8/hist_CT321_1e8_sw.bin
+done: 5760862 prime-norm points counted, 5760862 binned (match); total 6s -> out/i31/f321_x8/hist_CT321_1e8.bin
+=== field 469 X=1e7 2026-12-12T11:49:43-05:00
+[0s] pass 1 done
+[1s] liouville pass done
+sweep histograms (27 sets) written to out/i31/f469_x7/hist_CT469_1e7_sw.bin
+done: 664458 prime-norm points counted, 664458 binned (match); total 1s -> out/i31/f469_x7/hist_CT469_1e7.bin
+=== field 469 X=1e8 2026-12-12T11:49:44-05:00
+[2s] pass 1 done
+[5s] liouville pass done
+sweep histograms (27 sets) written to out/i31/f469_x8/hist_CT469_1e8_sw.bin
+done: 5761173 prime-norm points counted, 5761173 binned (match); total 5s -> out/i31/f469_x8/hist_CT469_1e8.bin
+=== field 473 X=1e7 2026-12-12T11:49:49-05:00
+[0s] pass 1 done
+[1s] liouville pass done
+sweep histograms (27 sets) written to out/i31/f473_x7/hist_CT473_1e7_sw.bin
+done: 664149 prime-norm points counted, 664149 binned (match); total 1s -> out/i31/f473_x7/hist_CT473_1e7.bin
+=== field 473 X=1e8 2026-12-12T11:49:50-05:00
+[2s] pass 1 done
+[5s] liouville pass done
+sweep histograms (27 sets) written to out/i31/f473_x8/hist_CT473_1e8_sw.bin
+done: 5760554 prime-norm points counted, 5760554 binned (match); total 6s -> out/i31/f473_x8/hist_CT473_1e8.bin
+=== field 733 X=1e7 2026-12-12T11:49:55-05:00
+[1s] pass 1 done
+[2s] liouville pass done
+sweep histograms (27 sets) written to out/i31/f733_x7/hist_CT733_1e7_sw.bin
+done: 664364 prime-norm points counted, 664364 binned (match); total 2s -> out/i31/f733_x7/hist_CT733_1e7.bin
+=== field 733 X=1e8 2026-12-12T11:49:58-05:00
+[8s] pass 1 done
+[13s] liouville pass done
+sweep histograms (27 sets) written to out/i31/f733_x8/hist_CT733_1e8_sw.bin
+done: 5761038 prime-norm points counted, 5761038 binned (match); total 13s -> out/i31/f733_x8/hist_CT733_1e8.bin
+=== field 785 X=1e7 2026-12-12T11:50:11-05:00
+[0s] pass 1 done
+[1s] liouville pass done
+sweep histograms (27 sets) written to out/i31/f785_x7/hist_CT785_1e7_sw.bin
+done: 664297 prime-norm points counted, 664297 binned (match); total 1s -> out/i31/f785_x7/hist_CT785_1e7.bin
+=== field 785 X=1e8 2026-12-12T11:50:12-05:00
+[3s] pass 1 done
+[6s] liouville pass done
+sweep histograms (27 sets) written to out/i31/f785_x8/hist_CT785_1e8_sw.bin
+done: 5761607 prime-norm points counted, 5761607 binned (match); total 6s -> out/i31/f785_x8/hist_CT785_1e8.bin
+=== field 993 X=1e7 2026-12-12T11:50:18-05:00
+[1s] pass 1 done
+[1s] liouville pass done
+sweep histograms (27 sets) written to out/i31/f993_x7/hist_CT993_1e7_sw.bin
+done: 664118 prime-norm points counted, 664118 binned (match); total 1s -> out/i31/f993_x7/hist_CT993_1e7.bin
+=== field 993 X=1e8 2026-12-12T11:50:19-05:00
+[4s] pass 1 done
+[8s] liouville pass done
+sweep histograms (27 sets) written to out/i31/f993_x8/hist_CT993_1e8_sw.bin
+done: 5759948 prime-norm points counted, 5759948 binned (match); total 8s -> out/i31/f993_x8/hist_CT993_1e8.bin
+=== field 1101 X=1e7 2026-12-12T11:50:28-05:00
+[3s] pass 1 done
+[4s] liouville pass done
+sweep histograms (27 sets) written to out/i31/f1101_x7/hist_CT1101_1e7_sw.bin
+done: 664706 prime-norm points counted, 664706 binned (match); total 5s -> out/i31/f1101_x7/hist_CT1101_1e7.bin
+=== field 1101 X=1e8 2026-12-12T11:50:32-05:00
+[15s] pass 1 done
+[24s] liouville pass done
+sweep histograms (27 sets) written to out/i31/f1101_x8/hist_CT1101_1e8_sw.bin
+done: 5762148 prime-norm points counted, 5762148 binned (match); total 24s -> out/i31/f1101_x8/hist_CT1101_1e8.bin
+=== field 1345 X=1e7 2026-12-12T11:50:56-05:00
+[0s] pass 1 done
+[1s] liouville pass done
+sweep histograms (27 sets) written to out/i31/f1345_x7/hist_CT1345_1e7_sw.bin
+done: 664800 prime-norm points counted, 664800 binned (match); total 1s -> out/i31/f1345_x7/hist_CT1345_1e7.bin
+=== field 1345 X=1e8 2026-12-12T11:50:57-05:00
+[3s] pass 1 done
+[6s] liouville pass done
+sweep histograms (27 sets) written to out/i31/f1345_x8/hist_CT1345_1e8_sw.bin
+done: 5760580 prime-norm points counted, 5760580 binned (match); total 6s -> out/i31/f1345_x8/hist_CT1345_1e8.bin
+=== field 1373 X=1e7 2026-12-12T11:51:03-05:00
+[3s] pass 1 done
+[5s] liouville pass done
+sweep histograms (27 sets) written to out/i31/f1373_x7/hist_CT1373_1e7_sw.bin
+done: 664125 prime-norm points counted, 664125 binned (match); total 5s -> out/i31/f1373_x7/hist_CT1373_1e7.bin
+=== field 1373 X=1e8 2026-12-12T11:51:08-05:00
+[17s] pass 1 done
+[27s] liouville pass done
+sweep histograms (27 sets) written to out/i31/f1373_x8/hist_CT1373_1e8_sw.bin
+done: 5760376 prime-norm points counted, 5760376 binned (match); total 27s -> out/i31/f1373_x8/hist_CT1373_1e8.bin
+=== field 1901 X=1e7 2026-12-12T11:51:36-05:00
+[5s] pass 1 done
+[7s] liouville pass done
+sweep histograms (27 sets) written to out/i31/f1901_x7/hist_CT1901_1e7_sw.bin
+done: 664316 prime-norm points counted, 664316 binned (match); total 7s -> out/i31/f1901_x7/hist_CT1901_1e7.bin
+=== field 1901 X=1e8 2026-12-12T11:51:43-05:00
+[23s] pass 1 done
+[37s] liouville pass done
+sweep histograms (27 sets) written to out/i31/f1901_x8/hist_CT1901_1e8_sw.bin
+done: 5761882 prime-norm points counted, 5761882 binned (match); total 37s -> out/i31/f1901_x8/hist_CT1901_1e8.bin
+=== field 2101 X=1e7 2026-12-12T11:52:20-05:00
+[12s] pass 1 done
+[18s] liouville pass done
+sweep histograms (27 sets) written to out/i31/f2101_x7/hist_CT2101_1e7_sw.bin
+done: 663830 prime-norm points counted, 663830 binned (match); total 18s -> out/i31/f2101_x7/hist_CT2101_1e7.bin
+=== field 2101 X=1e8 2026-12-12T11:52:38-05:00
+[56s] pass 1 done
+[85s] liouville pass done
+sweep histograms (27 sets) written to out/i31/f2101_x8/hist_CT2101_1e8_sw.bin
+done: 5761658 prime-norm points counted, 5761658 binned (match); total 85s -> out/i31/f2101_x8/hist_CT2101_1e8.bin
+=== field 2177 X=1e7 2026-12-12T11:54:03-05:00
+[1s] pass 1 done
+[2s] liouville pass done
+sweep histograms (27 sets) written to out/i31/f2177_x7/hist_CT2177_1e7_sw.bin
+done: 664772 prime-norm points counted, 664772 binned (match); total 2s -> out/i31/f2177_x7/hist_CT2177_1e7.bin
+=== field 2177 X=1e8 2026-12-12T11:54:05-05:00
+[5s] pass 1 done
+[10s] liouville pass done
+sweep histograms (27 sets) written to out/i31/f2177_x8/hist_CT2177_1e8_sw.bin
+done: 5761116 prime-norm points counted, 5761116 binned (match); total 10s -> out/i31/f2177_x8/hist_CT2177_1e8.bin
+=== field 2233 X=1e7 2026-12-12T11:54:15-05:00
+[1s] pass 1 done
+[1s] liouville pass done
+sweep histograms (27 sets) written to out/i31/f2233_x7/hist_CT2233_1e7_sw.bin
+done: 664945 prime-norm points counted, 664945 binned (match); total 1s -> out/i31/f2233_x7/hist_CT2233_1e7.bin
+=== field 2233 X=1e8 2026-12-12T11:54:16-05:00
+[4s] pass 1 done
+[8s] liouville pass done
+sweep histograms (27 sets) written to out/i31/f2233_x8/hist_CT2233_1e8_sw.bin
+done: 5760772 prime-norm points counted, 5760772 binned (match); total 8s -> out/i31/f2233_x8/hist_CT2233_1e8.bin
+=== field 2505 X=1e7 2026-12-12T11:54:25-05:00
+[27s] pass 1 done
+[41s] liouville pass done
+sweep histograms (27 sets) written to out/i31/f2505_x7/hist_CT2505_1e7_sw.bin
+done: 664506 prime-norm points counted, 664506 binned (match); total 41s -> out/i31/f2505_x7/hist_CT2505_1e7.bin
+=== field 2505 X=1e8 2026-12-12T11:55:06-05:00
+[127s] pass 1 done
+[197s] liouville pass done
+sweep histograms (27 sets) written to out/i31/f2505_x8/hist_CT2505_1e8_sw.bin
+done: 5760979 prime-norm points counted, 5760979 binned (match); total 197s -> out/i31/f2505_x8/hist_CT2505_1e8.bin
+=== field 2557 X=1e7 2026-12-12T11:58:23-05:00
+[4s] pass 1 done
+[6s] liouville pass done
+sweep histograms (27 sets) written to out/i31/f2557_x7/hist_CT2557_1e7_sw.bin
+done: 664401 prime-norm points counted, 664401 binned (match); total 6s -> out/i31/f2557_x7/hist_CT2557_1e7.bin
+=== field 2557 X=1e8 2026-12-12T11:58:29-05:00
+[19s] pass 1 done
+[31s] liouville pass done
+sweep histograms (27 sets) written to out/i31/f2557_x8/hist_CT2557_1e8_sw.bin
+done: 5760971 prime-norm points counted, 5760971 binned (match); total 31s -> out/i31/f2557_x8/hist_CT2557_1e8.bin
+=== field 2713 X=1e7 2026-12-12T11:58:59-05:00
+[15s] pass 1 done
+[23s] liouville pass done
+sweep histograms (27 sets) written to out/i31/f2713_x7/hist_CT2713_1e7_sw.bin
+done: 664373 prime-norm points counted, 664373 binned (match); total 23s -> out/i31/f2713_x7/hist_CT2713_1e7.bin
+=== field 2713 X=1e8 2026-12-12T11:59:22-05:00
+[71s] pass 1 done
+[110s] liouville pass done
+sweep histograms (27 sets) written to out/i31/f2713_x8/hist_CT2713_1e8_sw.bin
+done: 5761500 prime-norm points counted, 5761500 binned (match); total 110s -> out/i31/f2713_x8/hist_CT2713_1e8.bin
+=== field 2857 X=1e7 2026-12-12T12:01:12-05:00
+[0s] pass 1 done
+[0s] liouville pass done
+sweep histograms (27 sets) written to out/i31/f2857_x7/hist_CT2857_1e7_sw.bin
+done: 663712 prime-norm points counted, 663712 binned (match); total 0s -> out/i31/f2857_x7/hist_CT2857_1e7.bin
+=== field 2857 X=1e8 2026-12-12T12:01:13-05:00
+[2s] pass 1 done
+[4s] liouville pass done
+sweep histograms (27 sets) written to out/i31/f2857_x8/hist_CT2857_1e8_sw.bin
+done: 5760403 prime-norm points counted, 5760403 binned (match); total 4s -> out/i31/f2857_x8/hist_CT2857_1e8.bin
+=== field 2941 X=1e7 2026-12-12T12:01:17-05:00
+[33s] pass 1 done
+[50s] liouville pass done
+sweep histograms (27 sets) written to out/i31/f2941_x7/hist_CT2941_1e7_sw.bin
+done: 664650 prime-norm points counted, 664650 binned (match); total 50s -> out/i31/f2941_x7/hist_CT2941_1e7.bin
+=== field 2941 X=1e8 2026-12-12T12:02:07-05:00
+[155s] pass 1 done
+[234s] liouville pass done
+sweep histograms (27 sets) written to out/i31/f2941_x8/hist_CT2941_1e8_sw.bin
+done: 5761528 prime-norm points counted, 5761528 binned (match); total 234s -> out/i31/f2941_x8/hist_CT2941_1e8.bin
+=== field 2993 X=1e7 2026-12-12T12:06:01-05:00
+[3s] pass 1 done
+[4s] liouville pass done
+sweep histograms (27 sets) written to out/i31/f2993_x7/hist_CT2993_1e7_sw.bin
+done: 664687 prime-norm points counted, 664687 binned (match); total 4s -> out/i31/f2993_x7/hist_CT2993_1e7.bin
+=== field 2993 X=1e8 2026-12-12T12:06:05-05:00
+[12s] pass 1 done
+[21s] liouville pass done
+sweep histograms (27 sets) written to out/i31/f2993_x8/hist_CT2993_1e8_sw.bin
+done: 5758159 prime-norm points counted, 5758159 binned (match); total 21s -> out/i31/f2993_x8/hist_CT2993_1e8.bin
+=== field 3021 X=1e7 2026-12-12T12:06:26-05:00
+[64s] pass 1 done
+[100s] liouville pass done
+sweep histograms (27 sets) written to out/i31/f3021_x7/hist_CT3021_1e7_sw.bin
+done: 664289 prime-norm points counted, 664289 binned (match); total 100s -> out/i31/f3021_x7/hist_CT3021_1e7.bin
+=== field 3021 X=1e8 2026-12-12T12:08:06-05:00
+[291s] pass 1 done
+[429s] liouville pass done
+sweep histograms (27 sets) written to out/i31/f3021_x8/hist_CT3021_1e8_sw.bin
+done: 5760492 prime-norm points counted, 5760492 binned (match); total 429s -> out/i31/f3021_x8/hist_CT3021_1e8.bin
+=== field 3137 X=1e7 2026-12-12T12:15:16-05:00
+[2s] pass 1 done
+[3s] liouville pass done
+sweep histograms (27 sets) written to out/i31/f3137_x7/hist_CT3137_1e7_sw.bin
+done: 664552 prime-norm points counted, 664552 binned (match); total 3s -> out/i31/f3137_x7/hist_CT3137_1e7.bin
+=== field 3137 X=1e8 2026-12-12T12:15:19-05:00
+[10s] pass 1 done
+[17s] liouville pass done
+sweep histograms (27 sets) written to out/i31/f3137_x8/hist_CT3137_1e8_sw.bin
+done: 5760281 prime-norm points counted, 5760281 binned (match); total 17s -> out/i31/f3137_x8/hist_CT3137_1e8.bin
+=== field 3281 X=1e7 2026-12-12T12:15:36-05:00
+[2s] pass 1 done
+[3s] liouville pass done
+sweep histograms (27 sets) written to out/i31/f3281_x7/hist_CT3281_1e7_sw.bin
+done: 664711 prime-norm points counted, 664711 binned (match); total 3s -> out/i31/f3281_x7/hist_CT3281_1e7.bin
+=== field 3281 X=1e8 2026-12-12T12:15:40-05:00
+[11s] pass 1 done
+[18s] liouville pass done
+sweep histograms (27 sets) written to out/i31/f3281_x8/hist_CT3281_1e8_sw.bin
+done: 5761661 prime-norm points counted, 5761661 binned (match); total 18s -> out/i31/f3281_x8/hist_CT3281_1e8.bin
+=== field 3569 X=1e7 2026-12-12T12:15:58-05:00
+[2s] pass 1 done
+[3s] liouville pass done
+sweep histograms (27 sets) written to out/i31/f3569_x7/hist_CT3569_1e7_sw.bin
+done: 664527 prime-norm points counted, 664527 binned (match); total 3s -> out/i31/f3569_x7/hist_CT3569_1e7.bin
+=== field 3569 X=1e8 2026-12-12T12:16:00-05:00
+[8s] pass 1 done
+[15s] liouville pass done
+sweep histograms (27 sets) written to out/i31/f3569_x8/hist_CT3569_1e8_sw.bin
+done: 5762046 prime-norm points counted, 5762046 binned (match); total 15s -> out/i31/f3569_x8/hist_CT3569_1e8.bin
+=== field 3873 X=1e7 2026-12-12T12:16:15-05:00
+[69s] pass 1 done
+[103s] liouville pass done
+sweep histograms (27 sets) written to out/i31/f3873_x7/hist_CT3873_1e7_sw.bin
+done: 664088 prime-norm points counted, 664088 binned (match); total 104s -> out/i31/f3873_x7/hist_CT3873_1e7.bin
+=== field 3873 X=1e8 2026-12-12T12:17:59-05:00
+[317s] pass 1 done
+[479s] liouville pass done
+sweep histograms (27 sets) written to out/i31/f3873_x8/hist_CT3873_1e8_sw.bin
+done: 5761988 prime-norm points counted, 5761988 binned (match); total 479s -> out/i31/f3873_x8/hist_CT3873_1e8.bin
+=== field 4065 X=1e7 2026-12-12T12:25:57-05:00
+[20s] pass 1 done
+[31s] liouville pass done
+sweep histograms (27 sets) written to out/i31/f4065_x7/hist_CT4065_1e7_sw.bin
+done: 664906 prime-norm points counted, 664906 binned (match); total 31s -> out/i31/f4065_x7/hist_CT4065_1e7.bin
+=== field 4065 X=1e8 2026-12-12T12:26:28-05:00
+[95s] pass 1 done
+[146s] liouville pass done
+sweep histograms (27 sets) written to out/i31/f4065_x8/hist_CT4065_1e8_sw.bin
+done: 5760642 prime-norm points counted, 5760642 binned (match); total 146s -> out/i31/f4065_x8/hist_CT4065_1e8.bin
+=== field 4193 X=1e7 2026-12-12T12:28:54-05:00
+[19s] pass 1 done
+[29s] liouville pass done
+sweep histograms (27 sets) written to out/i31/f4193_x7/hist_CT4193_1e7_sw.bin
+done: 664356 prime-norm points counted, 664356 binned (match); total 29s -> out/i31/f4193_x7/hist_CT4193_1e7.bin
+=== field 4193 X=1e8 2026-12-12T12:29:23-05:00
+[88s] pass 1 done
+[135s] liouville pass done
+sweep histograms (27 sets) written to out/i31/f4193_x8/hist_CT4193_1e8_sw.bin
+done: 5761668 prime-norm points counted, 5761668 binned (match); total 135s -> out/i31/f4193_x8/hist_CT4193_1e8.bin
+=== field 4409 X=1e7 2026-12-12T12:31:37-05:00
+[3s] pass 1 done
+[4s] liouville pass done
+sweep histograms (27 sets) written to out/i31/f4409_x7/hist_CT4409_1e7_sw.bin
+done: 664605 prime-norm points counted, 664605 binned (match); total 4s -> out/i31/f4409_x7/hist_CT4409_1e7.bin
+=== field 4409 X=1e8 2026-12-12T12:31:42-05:00
+[13s] pass 1 done
+[22s] liouville pass done
+sweep histograms (27 sets) written to out/i31/f4409_x8/hist_CT4409_1e8_sw.bin
+done: 5760611 prime-norm points counted, 5760611 binned (match); total 22s -> out/i31/f4409_x8/hist_CT4409_1e8.bin
+=== field 4641 X=1e7 2026-12-12T12:32:04-05:00
+[10s] pass 1 done
+[15s] liouville pass done
+sweep histograms (27 sets) written to out/i31/f4641_x7/hist_CT4641_1e7_sw.bin
+done: 664089 prime-norm points counted, 664089 binned (match); total 15s -> out/i31/f4641_x7/hist_CT4641_1e7.bin
+=== field 4641 X=1e8 2026-12-12T12:32:19-05:00
+[47s] pass 1 done
+[75s] liouville pass done
+sweep histograms (27 sets) written to out/i31/f4641_x8/hist_CT4641_1e8_sw.bin
+done: 5760421 prime-norm points counted, 5760421 binned (match); total 75s -> out/i31/f4641_x8/hist_CT4641_1e8.bin
+=== field 4841 X=1e7 2026-12-12T12:33:34-05:00
+[6s] pass 1 done
+[9s] liouville pass done
+sweep histograms (27 sets) written to out/i31/f4841_x7/hist_CT4841_1e7_sw.bin
+done: 664043 prime-norm points counted, 664043 binned (match); total 9s -> out/i31/f4841_x7/hist_CT4841_1e7.bin
+=== field 4841 X=1e8 2026-12-12T12:33:43-05:00
+[29s] pass 1 done
+[46s] liouville pass done
+sweep histograms (27 sets) written to out/i31/f4841_x8/hist_CT4841_1e8_sw.bin
+done: 5761990 prime-norm points counted, 5761990 binned (match); total 46s -> out/i31/f4841_x8/hist_CT4841_1e8.bin
+=== field 4933 X=1e7 2026-12-12T12:34:29-05:00
+[12s] pass 1 done
+[19s] liouville pass done
+sweep histograms (27 sets) written to out/i31/f4933_x7/hist_CT4933_1e7_sw.bin
+done: 664421 prime-norm points counted, 664421 binned (match); total 19s -> out/i31/f4933_x7/hist_CT4933_1e7.bin
+=== field 4933 X=1e8 2026-12-12T12:34:48-05:00
+[59s] pass 1 done
+[90s] liouville pass done
+sweep histograms (27 sets) written to out/i31/f4933_x8/hist_CT4933_1e8_sw.bin
+done: 5761338 prime-norm points counted, 5761338 binned (match); total 90s -> out/i31/f4933_x8/hist_CT4933_1e8.bin
+=== field 5081 X=1e7 2026-12-12T12:36:18-05:00
+[2s] pass 1 done
+[4s] liouville pass done
+sweep histograms (27 sets) written to out/i31/f5081_x7/hist_CT5081_1e7_sw.bin
+done: 664578 prime-norm points counted, 664578 binned (match); total 4s -> out/i31/f5081_x7/hist_CT5081_1e7.bin
+=== field 5081 X=1e8 2026-12-12T12:36:22-05:00
+[13s] pass 1 done
+[21s] liouville pass done
+sweep histograms (27 sets) written to out/i31/f5081_x8/hist_CT5081_1e8_sw.bin
+done: 5760795 prime-norm points counted, 5760795 binned (match); total 21s -> out/i31/f5081_x8/hist_CT5081_1e8.bin
+=== field 5089 X=1e7 2026-12-12T12:36:43-05:00
+[24s] pass 1 done
+[37s] liouville pass done
+sweep histograms (27 sets) written to out/i31/f5089_x7/hist_CT5089_1e7_sw.bin
+done: 664423 prime-norm points counted, 664423 binned (match); total 37s -> out/i31/f5089_x7/hist_CT5089_1e7.bin
+=== field 5089 X=1e8 2026-12-12T12:37:20-05:00
+[105s] pass 1 done
+[162s] liouville pass done
+sweep histograms (27 sets) written to out/i31/f5089_x8/hist_CT5089_1e8_sw.bin
+done: 5760405 prime-norm points counted, 5760405 binned (match); total 163s -> out/i31/f5089_x8/hist_CT5089_1e8.bin
+=== field 5281 X=1e7 2026-12-12T12:40:03-05:00
+[2s] pass 1 done
+[3s] liouville pass done
+sweep histograms (27 sets) written to out/i31/f5281_x7/hist_CT5281_1e7_sw.bin
+done: 664827 prime-norm points counted, 664827 binned (match); total 3s -> out/i31/f5281_x7/hist_CT5281_1e7.bin
+=== field 5281 X=1e8 2026-12-12T12:40:05-05:00
+[8s] pass 1 done
+[14s] liouville pass done
+sweep histograms (27 sets) written to out/i31/f5281_x8/hist_CT5281_1e8_sw.bin
+done: 5760151 prime-norm points counted, 5760151 binned (match); total 14s -> out/i31/f5281_x8/hist_CT5281_1e8.bin
+=== field 5297 X=1e7 2026-12-12T12:40:20-05:00
+[17s] pass 1 done
+[26s] liouville pass done
+sweep histograms (27 sets) written to out/i31/f5297_x7/hist_CT5297_1e7_sw.bin
+done: 664014 prime-norm points counted, 664014 binned (match); total 26s -> out/i31/f5297_x7/hist_CT5297_1e7.bin
+=== field 5297 X=1e8 2026-12-12T12:40:45-05:00
+[80s] pass 1 done
+[124s] liouville pass done
+sweep histograms (27 sets) written to out/i31/f5297_x8/hist_CT5297_1e8_sw.bin
+done: 5760405 prime-norm points counted, 5760405 binned (match); total 125s -> out/i31/f5297_x8/hist_CT5297_1e8.bin
+=== field 5369 X=1e7 2026-12-12T12:42:50-05:00
+[37s] pass 1 done
+[55s] liouville pass done
+sweep histograms (27 sets) written to out/i31/f5369_x7/hist_CT5369_1e7_sw.bin
+done: 664610 prime-norm points counted, 664610 binned (match); total 55s -> out/i31/f5369_x7/hist_CT5369_1e7.bin
+=== field 5369 X=1e8 2026-12-12T12:43:45-05:00
+[171s] pass 1 done
+[258s] liouville pass done
+sweep histograms (27 sets) written to out/i31/f5369_x8/hist_CT5369_1e8_sw.bin
+done: 5760928 prime-norm points counted, 5760928 binned (match); total 258s -> out/i31/f5369_x8/hist_CT5369_1e8.bin
+=== field 5529 X=1e7 2026-12-12T12:48:03-05:00
+[11s] pass 1 done
+[17s] liouville pass done
+sweep histograms (27 sets) written to out/i31/f5529_x7/hist_CT5529_1e7_sw.bin
+done: 664480 prime-norm points counted, 664480 binned (match); total 17s -> out/i31/f5529_x7/hist_CT5529_1e7.bin
+=== field 5529 X=1e8 2026-12-12T12:48:20-05:00
+[52s] pass 1 done
+[80s] liouville pass done
+sweep histograms (27 sets) written to out/i31/f5529_x8/hist_CT5529_1e8_sw.bin
+done: 5759370 prime-norm points counted, 5759370 binned (match); total 80s -> out/i31/f5529_x8/hist_CT5529_1e8.bin
+=== ALL DONE 2026-12-12T12:49:41-05:00
