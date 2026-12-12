@@ -1,0 +1,11 @@
+fit on 18 discovery fields at X=1e8: A = 2.3633, b = 0.407   (coset-independence prediction: A = 1, b = 3 alpha about 1.4)
+P1 hold-out X=1e8: 56% of 432 cases within [0.67, 1.5]; median fitted/measured 1.01
+P2 discovery X=1e7: 56% of 432 cases within [0.67, 1.5]; median fitted/measured 0.94
+P2 hold-out X=1e7: 62% of 432 cases within [0.67, 1.5]; median fitted/measured 1.04
+in-sample discovery X=1e8: 55% of 432 cases within [0.67, 1.5]; median fitted/measured 0.97
+refit all fields at X=1e7: A = 1.1901, b = 0.840
+refit all fields at X=1e8: A = 2.1158, b = 0.471
+P3: b = 0.407 in [1.2, 1.6]? no
+per-q median R (X=1e8 all fields): {3: 2.03, 4: 2.22, 5: 3.63, 8: 4.27}
+P4 Spearman of per-field ln A with: {'lnD': -0.02, 'R': -0.05, 'rho_x8': 0.08}
+per-field ln A: min 0.10 max 1.50 sd 0.29
